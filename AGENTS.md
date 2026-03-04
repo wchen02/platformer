@@ -41,6 +41,7 @@ When implementing or changing gameplay, **read the relevant spec first** and imp
 ### Agents (`.cursor/agents/`)
 
 - **platformer-developer** — Implements and fixes the game following specs; use for building/fixing features
+- **quality-gate-game-director** — Runs quality audits and game-director checks; produces acceptance checklist, QA plan, fun audit rubric, tuning targets, red-flag fixes, and build-hygiene policy. Use before release or when assessing feel and polish.
 - **godot-explorer** — Explores the codebase and answers “where is X?” / “how does Y work?”; use for discovery and onboarding
 
 ## Suggested usage
@@ -51,6 +52,7 @@ When implementing or changing gameplay, **read the relevant spec first** and imp
 - **Add a level** → **/add-level** (or ask to add a level; agent will use the spec).
 - **Need art but never drew** → **/generate-assets** for AI placeholder sprites/tiles; **/generate-audio** for prompts and paths for SFX/BGM.
 - **Run the game** → **/run-game** or open in Godot and press F5.
+- **Quality audit / pre-release check** → Use **quality-gate-game-director** (or "run quality gate") to get the full checklist and fix list.
 
 ## Tech stack
 

@@ -1,13 +1,24 @@
 ; Engine configuration file.
-; Godot 4.x 2D platformer — see specs/04-technical-godot.md
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
 [application]
 
 config/name="Platformer"
-run/main_loop=""
 run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6")
+run/main_loop=""
+
+[autoload]
+
+GameManager="*res://scripts/autoload/game_manager.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
 
 [display]
 
@@ -16,19 +27,12 @@ window/size/viewport_height=360
 
 [physics]
 
-2d/default_gravity=980.0
-2d/default_gravity_vector=Vector2(0, 1)
 2d/physics_layers/layer_0="player"
 2d/physics_layers/layer_1="world"
 2d/physics_layers/layer_2="one_way"
 2d/physics_layers/layer_3="enemies"
 2d/physics_layers/layer_4="projectiles"
 2d/physics_layers/layer_5="collectibles"
-
-[autoload]
-
-GameManager="*res://scripts/autoload/game_manager.gd"
-AudioManager="*res://scripts/autoload/audio_manager.gd"
 
 [rendering]
 
