@@ -22,3 +22,12 @@ func _ready() -> void:
 			camera.limit_right = limit_right
 			camera.limit_top = limit_top
 			camera.limit_bottom = limit_bottom
+	var goal := get_node_or_null("Goal")
+	if goal and goal is Area2D:
+		goal.body_entered.connect(_on_goal_body_entered)
+
+
+func _on_goal_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		# Level complete: restart level (step 9 will add GameManager/next level)
+		get_tree().reload_current_scene()
