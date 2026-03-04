@@ -12,6 +12,12 @@ signal lives_changed(new_lives: int)
 
 const DEFAULT_LIVES := 3
 
+## Ordered level scene paths for progression (specs/03-levels-world.md §1.2).
+const LEVEL_LIST: Array[String] = [
+	"res://scenes/world/level_1_1.tscn",
+	"res://scenes/world/level_1_2.tscn",
+]
+
 var lives: int = DEFAULT_LIVES:
 	set(v):
 		lives = maxi(0, v)
@@ -75,3 +81,15 @@ func reset_for_new_game() -> void:
 ## Set current level path when entering a level (so game over can retry).
 func set_current_level(path: String) -> void:
 	current_level_path = path
+
+
+## Returns the next level path in LEVEL_LIST, or empty string if current is last or not in list.
+func get_next_level_path(current_path: String) -> String:
+	var idx := -1
+	for i in LEVEL_LIST.size():
+		if LEVEL_LIST[i] == current_path:
+			idx = i
+			break
+	if idx < 0 or idx >= LEVEL_LIST.size() - 1:
+		return ""
+	return LEVEL_LIST[idx + 1]

@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://level1_2"]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://question_block" path="res://scenes/blocks/question_block.tscn" id="2_question"]
+[ext_resource type="PackedScene" uid="uid://brick_block" path="res://scenes/blocks/brick.tscn" id="3_brick"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/goomba.tscn" id="4_goomba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(800, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
+size = Vector2(32, 120)
+
+[node name="Level_1_2" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(400, 312)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="Polygon2D" parent="Ground"]
+color = Color(0.35, 0.25, 0.15, 1)
+polygon = PackedVector2Array(-400, -8, 400, -8, 400, 8, -400, 8)
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(80, 288)
+
+[node name="QuestionBlock" parent="." instance=ExtResource("2_question")]
+position = Vector2(320, 288)
+
+[node name="Brick" parent="." instance=ExtResource("3_brick")]
+position = Vector2(480, 288)
+
+[node name="Goomba" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(400, 297)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(784, 260)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("RectangleShape2D_goal")
+
+[node name="Visual" type="Polygon2D" parent="Goal"]
+color = Color(0.2, 0.8, 0.2, 0.5)
+polygon = PackedVector2Array(-16, -60, 16, -60, 16, 60, -16, 60)

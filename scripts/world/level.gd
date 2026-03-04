@@ -66,5 +66,9 @@ func _respawn_player() -> void:
 
 func _on_goal_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		# Level complete: restart level (step 9 will add GameManager/next level)
-		get_tree().reload_current_scene()
+		var current_path := get_tree().current_scene.scene_file_path
+		var next_path := GameManager.get_next_level_path(current_path)
+		if next_path.is_empty():
+			get_tree().reload_current_scene()
+		else:
+			get_tree().change_scene_to_file(next_path)
