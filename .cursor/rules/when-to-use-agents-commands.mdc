@@ -16,6 +16,8 @@ alwaysApply: true
 - **/run-game**: User wants to run or test the game. Reply with how to run (Godot F5 or CLI).
 - **/follow-specs**: User wants to ensure implementation follows specs. Read the relevant spec(s) and implement or plan accordingly.
 - **/add-level**, **/add-enemy**: User wants to add or edit a level or enemy. Follow the workflow in that command file (read specs, then implement).
+- **/generate-assets**: User wants AI-generated placeholder art (sprites, tiles). Use image generation to create assets and save to `assets/art/` per the command file; default set or user-specified.
+- **/generate-audio**: User wants to add SFX and BGM. Provide list, AI prompts for external tools, and paths (`assets/audio/sfx/`, `assets/audio/music/`); explain how to wire in Godot.
 - **/explore-codebase**: User wants an overview or to find something. Summarize structure and key files; use explore subagent for wide exploration if needed.
 
 ## Skill

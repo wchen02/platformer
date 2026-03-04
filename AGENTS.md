@@ -30,6 +30,8 @@ When implementing or changing gameplay, **read the relevant spec first** and imp
 - **/follow-specs** — Reminder to use specs before implementing
 - **/add-level** — Workflow to add or edit a level
 - **/add-enemy** — Workflow to add or edit an enemy
+- **/generate-assets** — AI-generated placeholder sprites and tiles into `assets/art/`
+- **/generate-audio** — List of SFX/BGM to generate with external AI tools and where to put files
 - **/explore-codebase** — Explore structure and find behavior
 
 ### Skills (`.cursor/skills/`)
@@ -47,6 +49,7 @@ When implementing or changing gameplay, **read the relevant spec first** and imp
 - **Implement a feature** → Use **platformer-developer** or say “follow the specs” and use **/follow-specs**.
 - **Find something** → Use **godot-explorer** or **/explore-codebase**.
 - **Add a level** → **/add-level** (or ask to add a level; agent will use the spec).
+- **Need art but never drew** → **/generate-assets** for AI placeholder sprites/tiles; **/generate-audio** for prompts and paths for SFX/BGM.
 - **Run the game** → **/run-game** or open in Godot and press F5.
 
 ## Tech stack
