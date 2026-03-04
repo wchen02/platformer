@@ -190,28 +190,28 @@ position = Vector2(1900, 297)
 position = Vector2(1800, 292)
 
 [node name="Coin1" parent="." instance=ExtResource("6_coin")]
-position = Vector2(220, 296)
+position = Vector2(220, 297)
 
 [node name="Coin2" parent="." instance=ExtResource("6_coin")]
-position = Vector2(420, 296)
+position = Vector2(370, 297)
 
 [node name="Coin3" parent="." instance=ExtResource("6_coin")]
-position = Vector2(560, 240)
+position = Vector2(560, 233)
 
 [node name="Coin4" parent="." instance=ExtResource("6_coin")]
-position = Vector2(820, 296)
+position = Vector2(820, 297)
 
 [node name="Coin5" parent="." instance=ExtResource("6_coin")]
-position = Vector2(1020, 296)
+position = Vector2(1020, 297)
 
 [node name="Coin6" parent="." instance=ExtResource("6_coin")]
-position = Vector2(1400, 296)
+position = Vector2(1400, 297)
 
 [node name="Coin7" parent="." instance=ExtResource("6_coin")]
-position = Vector2(1700, 296)
+position = Vector2(1700, 297)
 
 [node name="Checkpoint" parent="." instance=ExtResource("7_checkpoint")]
-position = Vector2(1200, 288)
+position = Vector2(1100, 288)
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(2384, 260)
