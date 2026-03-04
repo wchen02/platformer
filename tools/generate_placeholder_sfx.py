@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Generate placeholder WAV SFX for the platformer. No external deps. Run from project root."""
+
+import math
+import os
+import wave
+import struct
+
+SAMPLE_RATE = 44100
+AMP = 0.25  # avoid clipping
+
+
+def write_wav(path: str, duration_sec: float, freq_hz: float, envelope: str = "decay") -> None:
+    """Write a 16-bit mono WAV. envelope: 'decay' (fast decay), 'short', 'sustain'."""
+    n = int(SAMPLE_RATE * duration_sec)
+    data = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        s = math.sin(2 * math.pi * freq_hz * t)
+        if envelope == "decay":
+            s *= math.exp(-4 * t / duration_sec)
+        elif envelope == "short":
+            s *= 1.0 if t < duration_sec * 0.3 else max(0, 1 - (t - duration_sec * 0.3) / (duration_sec * 0.2))
+        elif envelope == "sustain":
+            s *= min(1.0, t / 0.02) * max(0, 1 - (t - (duration_sec - 0.05)) / 0.05)
+        sample = int(s * AMP * 32767)
+        sample = max(-32768, min(32767, sample))
+        data.append(sample)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SAMPLE_RATE)
+        w.writeframes(struct.pack(f"<{n}h", *data))
+
+
+def write_two_tone(path: str, duration_sec: float, f1: float, f2: float) -> None:
+    """Two-tone beep (e.g. 1-up, goal)."""
+    n = int(SAMPLE_RATE * duration_sec)
+    mid = n // 2
+    data = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = f1 if i < mid else f2
+        s = math.sin(2 * math.pi * f * t) * math.exp(-2 * t / duration_sec)
+        sample = int(s * AMP * 32767)
+        data.append(max(-32768, min(32767, sample)))
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SAMPLE_RATE)
+        w.writeframes(struct.pack(f"<{n}h", *data))
+
+
+def write_arpeggio(path: str, duration_sec: float, freqs: list[float]) -> None:
+    """Short arpeggio (goal jingle)."""
+    n = int(SAMPLE_RATE * duration_sec)
+    seg = n // len(freqs)
+    data = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        idx = min(i // seg, len(freqs) - 1)
+        f = freqs[idx]
+        s = math.sin(2 * math.pi * f * t) * math.exp(-1.5 * t / duration_sec)
+        sample = int(s * AMP * 32767)
+        data.append(max(-32768, min(32767, sample)))
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SAMPLE_RATE)
+        w.writeframes(struct.pack(f"<{n}h", *data))
+
+
+def main() -> None:
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sfx_dir = os.path.join(root, "assets", "audio", "sfx")
+    music_dir = os.path.join(root, "assets", "audio", "music")
+    os.makedirs(sfx_dir, exist_ok=True)
+    os.makedirs(music_dir, exist_ok=True)
+
+    # Per specs/05-ui-audio.md and wired names in code
+    write_wav(os.path.join(sfx_dir, "jump.wav"), 0.22, 523, "decay")
+    write_wav(os.path.join(sfx_dir, "stomp.wav"), 0.18, 180, "decay")
+    write_wav(os.path.join(sfx_dir, "bump.wav"), 0.12, 150, "short")
+    write_wav(os.path.join(sfx_dir, "break.wav"), 0.25, 120, "decay")
+    write_wav(os.path.join(sfx_dir, "coin.wav"), 0.15, 880, "decay")
+    write_wav(os.path.join(sfx_dir, "powerup.wav"), 0.35, 660, "sustain")
+    write_two_tone(os.path.join(sfx_dir, "1up.wav"), 0.55, 523, 784)
+    write_wav(os.path.join(sfx_dir, "death.wav"), 0.45, 220, "sustain")
+    write_arpeggio(os.path.join(sfx_dir, "goal.wav"), 0.65, [523, 659, 784, 1047])
+    write_wav(os.path.join(sfx_dir, "shoot.wav"), 0.12, 400, "short")
+
+    print("Placeholder SFX written to assets/audio/sfx/")
+    for f in sorted(os.listdir(sfx_dir)):
+        if f.endswith(".wav"):
+            print(f"  {f}")
+
+
+if __name__ == "__main__":
+    main()
