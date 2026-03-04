@@ -74,7 +74,6 @@ func subtract_life() -> bool:
 		return false
 	lives -= 1
 	life_lost.emit()
-	lives_changed.emit(lives)
 	if lives <= 0:
 		save_game()
 		game_over.emit()

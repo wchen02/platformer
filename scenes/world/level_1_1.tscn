@@ -36,7 +36,7 @@ kill_y = 400.0
 
 [node name="GroundLeft" type="StaticBody2D" parent="."]
 position = Vector2(190, 312)
-collision_layer = 2
+collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GroundLeft"]
@@ -48,7 +48,7 @@ polygon = PackedVector2Array(-190, -8, 190, -8, 190, 8, -190, 8)
 
 [node name="GroundMid" type="StaticBody2D" parent="."]
 position = Vector2(812, 312)
-collision_layer = 2
+collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GroundMid"]
@@ -60,7 +60,7 @@ polygon = PackedVector2Array(-368, -8, 368, -8, 368, 8, -368, 8)
 
 [node name="GroundRight" type="StaticBody2D" parent="."]
 position = Vector2(1820, 312)
-collision_layer = 2
+collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GroundRight"]
@@ -72,7 +72,7 @@ polygon = PackedVector2Array(-576, -8, 576, -8, 576, 8, -576, 8)
 
 [node name="PlatformElevated" type="StaticBody2D" parent="."]
 position = Vector2(640, 248)
-collision_layer = 2
+collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformElevated"]
@@ -84,7 +84,7 @@ polygon = PackedVector2Array(-120, -8, 120, -8, 120, 8, -120, 8)
 
 [node name="Pipe1" type="StaticBody2D" parent="."]
 position = Vector2(720, 280)
-collision_layer = 2
+collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe1"]
@@ -96,7 +96,7 @@ polygon = PackedVector2Array(-16, -32, 16, -32, 16, 32, -16, 32)
 
 [node name="Pipe2" type="StaticBody2D" parent="."]
 position = Vector2(1120, 280)
-collision_layer = 2
+collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe2"]
