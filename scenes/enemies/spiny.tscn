@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://spiny01"]
+
+[ext_resource type="Script" path="res://scripts/enemies/spiny.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/spiny.png" id="2_texture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spiny"]
+size = Vector2(16, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ray"]
+size = Vector2(2, 2)
+
+[node name="Spiny" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_spiny")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+centered = true
+position = Vector2(0, 1)
+
+[node name="LeftEdge" type="RayCast2D" parent="."]
+position = Vector2(-7, 6)
+target_position = Vector2(0, 16)
+enabled = true
+collision_mask = 6
+
+[node name="RightEdge" type="RayCast2D" parent="."]
+position = Vector2(7, 6)
+target_position = Vector2(0, 16)
+enabled = true
+collision_mask = 6

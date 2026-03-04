@@ -1,0 +1,78 @@
+extends CharacterBody2D
+## Spiny: patrol like Goomba; stomp does NOT kill (hurts player); only fireball or shell kills.
+## Per specs/02-characters-enemies.md §2.4 (Spiny).
+
+@export var speed: float = 55.0
+@export var stomp_score: int = 100
+@export var death_delay: float = 0.3
+@export var wall_turn_nudge: float = 4.0
+
+var _dead: bool = false
+var _direction: float = -1.0
+
+
+func _ready() -> void:
+	velocity.x = _direction * speed
+	add_to_group("enemy")
+
+
+func _physics_process(delta: float) -> void:
+	if _dead:
+		return
+	velocity.x = _direction * speed
+	velocity.y = move_toward(velocity.y, 400.0, 900.0 * delta)
+	move_and_slide()
+	_check_edges_and_walls()
+	velocity.x = _direction * speed
+
+
+func _check_edges_and_walls() -> void:
+	for i in get_slide_collision_count():
+		var col := get_slide_collision(i)
+		var n := col.get_normal()
+		if abs(n.x) > 0.5:
+			_direction = -_direction
+			global_position.x += _direction * wall_turn_nudge
+			return
+	var check_right: bool = _direction > 0
+	var edge := _get_edge_ray(check_right)
+	if edge and not edge.is_colliding():
+		_direction = -_direction
+
+
+func _get_edge_ray(want_right: bool) -> RayCast2D:
+	var right := get_node_or_null("RightEdge") as RayCast2D
+	var left := get_node_or_null("LeftEdge") as RayCast2D
+	if want_right and right:
+		return right
+	if not want_right and left:
+		return left
+	return null
+
+
+## Spiny cannot be stomped; stomp hurts the player (handled in player _check_stomp).
+func is_stomp_proof() -> bool:
+	return not _dead
+
+
+## Called by shell or fireball; kills Spiny.
+func stomped() -> void:
+	if _dead:
+		return
+	_dead = true
+	GameManager.add_score(stomp_score)
+	collision_layer = 0
+	collision_mask = 0
+	var vis := get_node_or_null("Visual")
+	if vis:
+		vis.visible = false
+	await get_tree().create_timer(death_delay).timeout
+	queue_free()
+
+
+func is_defeated() -> bool:
+	return _dead
+
+
+func hit_by_fireball() -> void:
+	stomped()

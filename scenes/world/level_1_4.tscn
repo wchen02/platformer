@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://level1_4"]
+[gd_scene load_steps=11 format=3 uid="uid://level1_4"]
 
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://level_background" path="res://scenes/world/level_background.tscn" id="1_bg"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://checkpoint_area" path="res://scenes/world/checkpoint.tscn" id="6_checkpoint"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/goal_flag.png" id="7_goal_tex"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/ground.png" id="8_ground"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spiny.tscn" id="9_spiny"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/piranha_plant.tscn" id="10_piranha"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(2600, 16)
@@ -119,6 +121,18 @@ position = Vector2(2160, 297)
 
 [node name="Goomba9" parent="." instance=ExtResource("4_goomba")]
 position = Vector2(2320, 297)
+
+[node name="Spiny" parent="." instance=ExtResource("9_spiny")]
+position = Vector2(920, 297)
+
+[node name="Spiny2" parent="." instance=ExtResource("9_spiny")]
+position = Vector2(1680, 297)
+
+[node name="PiranhaPlant" parent="." instance=ExtResource("10_piranha")]
+position = Vector2(800, 312)
+
+[node name="PiranhaPlant2" parent="." instance=ExtResource("10_piranha")]
+position = Vector2(1440, 312)
 
 [node name="Checkpoint" parent="." instance=ExtResource("6_checkpoint")]
 position = Vector2(1300, 288)

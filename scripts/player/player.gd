@@ -123,6 +123,9 @@ func _check_stomp() -> void:
 			continue
 		if collider.has_method("is_defeated") and collider.is_defeated():
 			continue
+		# Spiny and similar: stomp does not kill, hurts player (spec 02 §2.4)
+		if collider.has_method("is_stomp_proof") and collider.is_stomp_proof():
+			continue
 		if collider.has_method("stomped"):
 			collider.stomped()
 			velocity.y = stomp_bounce_velocity

@@ -44,6 +44,8 @@ Or: `GODOT_HEADLESS=1 godot --path . --headless --quit-after 3` (or `godot4`). S
 | 30 | More content: level_1_4.tscn exists with Spawn and Goal; in GameManager.LEVEL_LIST; level select and next-level flow include 1-4; headless run succeeds. |
 | 31 | Checkpoints: scenes/world/checkpoint.tscn (Area2D, group "checkpoint"); level.gd tracks last checkpoint and respawns at checkpoint or Spawn; at least one Checkpoint in level_1_1..1_4; touching checkpoint sets respawn; headless run succeeds. |
 | 32 | Visual enhancement: scenes/world/level_background.tscn (sky + parallax hills); levels 1_1..1_4 instance LevelBackground; terrain uses ground.png/pipe.png (Sprite2D); assets/art/tiles/ has pipe.png, hills.png; headless run succeeds. |
-| 33+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 33 | More enemy types: Spiny (stomp-proof, fireball/shell kill) and Piranha Plant (emerge on timer); level 1-1 mostly Goomba + 2 Koopas; 1-3 adds Spinies; 1-4 adds Spinies and Piranha Plants; headless run succeeds. |
+| 34 | More content: level_1_5.tscn exists with Spawn, Goal, blocks, checkpoint, full enemy mix (Goomba, Koopa, Spiny, Piranha); in GameManager.LEVEL_LIST; level select and next-level flow include 1-5; headless run succeeds. |
+| 35+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
 | Level design | Coins: placed on ground/terrain (not floating); checkpoints: placed where there is solid ground below (no empty gap). Level 1-1: coins on GroundLeft/GroundMid/GroundRight or elevated platform; checkpoint on GroundMid. |
 | Enemy movement | Goomba and Koopa: check edges/walls after move_and_slide(); set velocity after turn so next frame moves correctly; wall_turn_nudge (e.g. 4 px) when turning at wall to avoid getting stuck; headless run succeeds. |
