@@ -5,6 +5,7 @@ extends Node2D
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const HUD_SCENE := preload("res://scenes/ui/hud.tscn")
 const PAUSE_MENU_SCENE := preload("res://scenes/ui/pause_menu.tscn")
+const LEVEL_COMPLETE_SCENE := preload("res://scenes/ui/level_complete.tscn")
 
 @export var limit_left: int = 0
 @export var limit_right: int = 800
@@ -88,7 +89,10 @@ func _on_goal_body_entered(body: Node2D) -> void:
 		var current_path := get_tree().current_scene.scene_file_path
 		GameManager.on_level_completed(current_path)
 		var next_path := GameManager.get_next_level_path(current_path)
-		if next_path.is_empty():
-			get_tree().reload_current_scene()
-		else:
-			get_tree().change_scene_to_file(next_path)
+		var screen := LEVEL_COMPLETE_SCENE.instantiate()
+		var name_part := current_path.get_file().get_basename()
+		screen.world_name = (name_part.substr(6).replace("_", "-") if name_part.begins_with("level_") else name_part)
+		screen.next_path = next_path
+		screen.current_path = current_path
+		add_child(screen)
+		get_tree().paused = true
