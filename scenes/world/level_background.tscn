@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://level_background"]
+
+[ext_resource type="Texture2D" path="res://assets/art/tiles/hills.png" id="1_hills"]
+
+[node name="LevelBackground" type="Node2D"]
+
+[node name="SkyLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Sky" type="ColorRect" parent="SkyLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0.45, 0.7, 0.98, 1)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="HillsLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.0)
+motion_mirroring = Vector2(512, 0)
+
+[node name="Hills" type="Sprite2D" parent="ParallaxBackground/HillsLayer"]
+texture = ExtResource("1_hills")
+centered = false
+position = Vector2(0, 520)

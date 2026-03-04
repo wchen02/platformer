@@ -1,12 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://level1_3"]
+[gd_scene load_steps=9 format=3 uid="uid://level1_3"]
 
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://level_background" path="res://scenes/world/level_background.tscn" id="1_bg"]
 [ext_resource type="PackedScene" uid="uid://question_block" path="res://scenes/blocks/question_block.tscn" id="2_question"]
 [ext_resource type="PackedScene" uid="uid://brick_block" path="res://scenes/blocks/brick.tscn" id="3_brick"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/goomba.tscn" id="4_goomba"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/koopa.tscn" id="5_koopa"]
 [ext_resource type="PackedScene" uid="uid://checkpoint_area" path="res://scenes/world/checkpoint.tscn" id="6_checkpoint"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/goal_flag.png" id="7_goal_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/ground.png" id="8_ground"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(2400, 16)
@@ -22,6 +24,8 @@ limit_top = 0
 limit_bottom = 720
 kill_y = 400.0
 
+[node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
+
 [node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(1200, 312)
 collision_layer = 2
@@ -30,9 +34,10 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="Visual" type="Polygon2D" parent="Ground"]
-color = Color(0.35, 0.25, 0.15, 1)
-polygon = PackedVector2Array(-1200, -8, 1200, -8, 1200, 8, -1200, 8)
+[node name="Visual" type="Sprite2D" parent="Ground"]
+texture = ExtResource("8_ground")
+centered = true
+scale = Vector2(75.0, 0.5)
 
 [node name="Spawn" type="Marker2D" parent="."]
 position = Vector2(80, 288)

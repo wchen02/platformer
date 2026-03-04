@@ -160,6 +160,24 @@ def main() -> None:
     paste(koopa, rect(4, 6, rgba(80, 50, 30)), 10, 14)
     write_png(os.path.join(chars, "koopa.png"), 16, 20, koopa)
 
+    # --- Pipe 32x64 (terrain element)
+    pipe = rect(32, 64, rgba(30, 140, 50), rgba(20, 100, 35))
+    for x in range(4, 28, 8):
+        paste(pipe, rect(4, 56, rgba(25, 120, 45)), x, 4)
+    write_png(os.path.join(tiles, "pipe.png"), 32, 64, pipe)
+
+    # --- Hills 512x128 (parallax background)
+    hills = fill(512, 128, rgba(0, 0, 0, 0))
+    for start_x in range(0, 520, 160):
+        for i in range(0, 80, 4):
+            x = start_x + i
+            if x >= 512:
+                break
+            h = 60 - i * 2
+            if h > 0:
+                paste(hills, rect(4, h, rgba(70, 130, 70)), x, 128 - h)
+    write_png(os.path.join(tiles, "hills.png"), 512, 128, hills)
+
     # --- Goal: flag pole 32x64 (goal visual in levels)
     goal_pole = fill(32, 64, rgba(0, 0, 0, 0))
     paste(goal_pole, rect(6, 64, rgba(180, 160, 100)), 13, 0)

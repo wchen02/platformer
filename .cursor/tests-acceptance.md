@@ -43,5 +43,6 @@ Or: `GODOT_HEADLESS=1 godot --path . --headless --quit-after 3` (or `godot4`). S
 | 29 | More content: level_1_3.tscn exists with Spawn and Goal; in GameManager.LEVEL_LIST; level select and next-level flow include 1-3; headless run succeeds. |
 | 30 | More content: level_1_4.tscn exists with Spawn and Goal; in GameManager.LEVEL_LIST; level select and next-level flow include 1-4; headless run succeeds. |
 | 31 | Checkpoints: scenes/world/checkpoint.tscn (Area2D, group "checkpoint"); level.gd tracks last checkpoint and respawns at checkpoint or Spawn; at least one Checkpoint in level_1_1..1_4; touching checkpoint sets respawn; headless run succeeds. |
-| 32+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 32 | Visual enhancement: scenes/world/level_background.tscn (sky + parallax hills); levels 1_1..1_4 instance LevelBackground; terrain uses ground.png/pipe.png (Sprite2D); assets/art/tiles/ has pipe.png, hills.png; headless run succeeds. |
+| 33+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
 | Enemy movement | Goomba and Koopa: check edges/walls after move_and_slide(); set velocity after turn so next frame moves correctly; wall_turn_nudge (e.g. 4 px) when turning at wall to avoid getting stuck; headless run succeeds. |
