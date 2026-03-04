@@ -1,0 +1,24 @@
+---
+description: Project context and specs for Super Mario replica (Godot 4)
+alwaysApply: true
+---
+
+# Platformer Project — Overview
+
+This is a **Super Mario–style 2D platformer** in **Godot 4.x** (GDScript). All design and implementation must align with the specs in `specs/`.
+
+## Specs (source of truth)
+
+- **specs/00-overview.md** — Vision, scope, core loop, features
+- **specs/01-mechanics-physics.md** — Movement, jump, gravity, camera, blocks, goal, death
+- **specs/02-characters-enemies.md** — Player states, enemies (Goomba, Koopa), power-ups, scoring
+- **specs/03-levels-world.md** — Level structure, tiles, layers, objects, design guidelines
+- **specs/04-technical-godot.md** — Project structure, scenes, physics layers, groups, signals
+- **specs/05-ui-audio.md** — HUD, menus, SFX, BGM, persistence
+
+## Conventions
+
+- Follow the folder layout in `specs/04-technical-godot.md` (scenes/, scripts/, assets/).
+- Use **GDScript** for gameplay; keep nodes and signals as in the technical spec.
+- When adding mechanics or content, read the relevant spec first and implement to match.
+- Tile size: 16×16 px (or 32×32 if scaled); keep level and collision math consistent.

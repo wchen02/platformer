@@ -1,0 +1,25 @@
+---
+description: Platformer mechanics and spec adherence when editing player, enemies, or levels
+globs: "scenes/**/*.tscn,scripts/**/*.gd,specs/**/*.md"
+alwaysApply: false
+---
+
+# Platformer Mechanics
+
+When editing **player**, **enemies**, **blocks**, **levels**, or **physics**:
+
+1. **Check the spec** for that area:
+   - Movement, jump, gravity, camera → `specs/01-mechanics-physics.md`
+   - Player states (small/big/fire), stomp, power-ups → `specs/02-characters-enemies.md`
+   - Level layout, tiles, objects → `specs/03-levels-world.md`
+   - Nodes, layers, signals → `specs/04-technical-godot.md`
+
+2. **Player**: CharacterBody2D; coyote time and jump buffer for jump; invincibility frames after hit/spawn; state machine for small/big/fire.
+
+3. **Enemies**: Goomba/Koopa turn at edges; stomp = player feet from above; fireball kills; Koopa shell can be kicked (optional).
+
+4. **Blocks**: Head bump from below triggers behavior (? block spawns item, brick breaks when big); use signals or direct calls to spawn items.
+
+5. **Levels**: Use TileMapLayer(s) for terrain; place spawn, goal, enemies, and blocks as nodes; set kill Y and camera limits.
+
+Do not introduce mechanics that contradict the specs unless the spec is updated first.

@@ -1,0 +1,30 @@
+---
+description: Godot 4 and GDScript conventions for this project
+globs: "**/*.gd,**/*.tscn,**/*.tres"
+alwaysApply: false
+---
+
+# Godot 4 & GDScript
+
+## Engine
+
+- Godot **4.x** (4.2+). Use `CharacterBody2D` for player and walking enemies, `Area2D` for collectibles and goal, `StaticBody2D` for blocks.
+- Use **physics layers** and **collision layers/masks** as defined in `specs/04-technical-godot.md` (player, world, one_way, enemies, projectiles, collectibles).
+
+## GDScript style
+
+- Use `snake_case` for variables, functions, and signals; `PascalCase` for class names and node types.
+- Prefer `@export` for designer-tunable values (speed, gravity, damage). Group constants in a single place or autoload when shared.
+- Use **signals** for loose coupling (e.g. player `died`, goal `goal_reached`); autoload (e.g. GameManager) for lives, score, level flow.
+- Keep scripts focused: one main responsibility per script; delegate to child nodes or groups where it makes sense.
+
+## Scenes
+
+- One scene per entity (player, each enemy, each block type, items). Reuse by instancing in levels.
+- Level scenes: root `Node2D`; children for TileMapLayer(s), spawn marker, goal Area2D, and containers for enemies/blocks/collectibles.
+- Set **camera limits** from level data (limit_left, limit_right).
+
+## References
+
+- Physics and tuning numbers: `specs/01-mechanics-physics.md`
+- Node and scene layout: `specs/04-technical-godot.md`

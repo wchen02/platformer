@@ -1,0 +1,21 @@
+# Cursor configuration for Platformer
+
+This folder configures Cursor for the Godot Super Mario–style platformer project.
+
+## Contents
+
+| Path | Purpose |
+|------|--------|
+| **rules/** | Project and file-specific rules (.mdc). Always-apply project overview + Godot/platformer rules. |
+| **commands/** | Chat commands (type `/` in Composer). run-game, follow-specs, add-level, add-enemy, explore-codebase. |
+| **skills/** | Project skill: godot-platformer-specs (specs-first implementation). |
+| **agents/** | Subagents: platformer-developer (implement/fix), godot-explorer (explore/find). |
+
+## Quick reference
+
+- **Specs**: All design is in repo root `specs/` — see `specs/README.md`.
+- **Run game**: `/run-game` or open project in Godot and press F5.
+- **Implement**: Follow specs; use platformer-developer or `/follow-specs` when starting a feature.
+- **Explore**: Use godot-explorer or `/explore-codebase`.
+
+Full agent and workflow overview: **AGENTS.md** in project root.

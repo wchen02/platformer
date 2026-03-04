@@ -1,0 +1,26 @@
+---
+description: When to use subagents, commands, and skills for the platformer project
+alwaysApply: true
+---
+
+# When to use agents, commands, and skills
+
+## Subagents
+
+- **platformer-developer**: Use when the user wants to implement or fix a feature (player, enemies, levels, blocks, UI, game flow). The agent will read specs and implement to match. Invoke explicitly: “Use the platformer-developer to add …” or “Have platformer-developer implement …”
+- **godot-explorer**: Use when the user asks “where is X?”, “how does Y work?”, or wants a codebase tour. Good for discovery and onboarding. For broad multi-file exploration, consider the **explore** subagent (mcp_task with subagent_type=explore) and ask for a summary; for single-symbol or single-file lookups, use grep or semantic search directly.
+
+## Commands (user types `/` in chat)
+
+- **/run-game**: User wants to run or test the game. Reply with how to run (Godot F5 or CLI).
+- **/follow-specs**: User wants to ensure implementation follows specs. Read the relevant spec(s) and implement or plan accordingly.
+- **/add-level**, **/add-enemy**: User wants to add or edit a level or enemy. Follow the workflow in that command file (read specs, then implement).
+- **/explore-codebase**: User wants an overview or to find something. Summarize structure and key files; use explore subagent for wide exploration if needed.
+
+## Skill
+
+- **godot-platformer-specs**: Applied when implementing or changing gameplay, levels, or structure. Ensures the agent opens the right spec and keeps implementation consistent. No need to “invoke” explicitly; it triggers on relevant requests.
+
+## Default behavior
+
+When the user’s request is clearly about implementing, fixing, or adding content: read the relevant spec from `specs/`, then implement. When the request is about finding or understanding code: search or explore, then answer with file paths and a short summary.
