@@ -6,7 +6,7 @@ Run headless test from project root:
 ./scripts/run_headless.sh
 ```
 
-Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit code 0.
+Or: `GODOT_HEADLESS=1 godot --path . --headless --quit-after 3` (or `godot4`). Success = exit code 0; `GODOT_HEADLESS=1` avoids loading title/audio so exit is clean (no resource leak warnings).
 
 ## Step-specific acceptance (blackbox)
 

@@ -19,7 +19,7 @@ This document captures the Quality Gate + Game Director audit deliverables. Use 
 | Secret/hidden collectible per level (optional) | Per-level design | At least one hidden/secret per level | Optional |
 | SFX: jump, stomp, coin, damage, checkpoint | `AudioManager.play_sfx("jump"\|"stomp"\|"coin"\|"death"\|"goal")` called | Calls present; files in `assets/audio/sfx/` or fallback beep | P0 |
 | No copyrighted art/audio | Audit `assets/art/`, `assets/audio/` | Original or placeholder only; no Nintendo assets | P0 |
-| Headless run | `godot --path . --headless --quit-after 3` from project root | Exit code 0, no errors in stderr | P0 |
+| Headless run | `GODOT_HEADLESS=1 godot --path . --headless --quit-after 3` (or `./scripts/run_headless.sh`) from project root | Exit code 0, no errors in stderr | P0 |
 | Main scene set | `project.godot` | `run/main_scene="res://scenes/main.tscn"` | P0 |
 
 ---
@@ -28,7 +28,7 @@ This document captures the Quality Gate + Game Director audit deliverables. Use 
 
 1. **Smoke**
    - Open project in Godot; confirm main scene is `scenes/main.tscn`.
-   - From project root run: `godot --path . --headless --quit-after 3`. Expect exit 0 and no errors in stderr.
+   - From project root run: `GODOT_HEADLESS=1 godot --path . --headless --quit-after 3` (or `./scripts/run_headless.sh`). Expect exit 0 and no errors in stderr.
 
 2. **Core mechanics**
    - Move left/right; confirm acceleration/deceleration and max speed (spec: 180–220 px/s).
@@ -144,7 +144,7 @@ Fix in order: blocking first, then high priority, then medium/polish.
 ## F) Build hygiene
 
 - **Commands**
-  - Headless: from project root run `godot --path . --headless --quit-after 3`; expect exit 0.
+  - Headless: from project root run `GODOT_HEADLESS=1 godot --path . --headless --quit-after 3` or `./scripts/run_headless.sh`; expect exit 0.
   - After editing: run ReadLints on changed `.gd` and `.tscn` and fix reported issues.
 
 - **Structure** (per `specs/04-technical-godot.md`)

@@ -10,6 +10,10 @@ var _sfx_pool: Array[AudioStreamPlayer] = []
 var _bgm_player: AudioStreamPlayer
 var _current_bgm_path: String = ""
 
+## Skip loading/playing audio when GODOT_HEADLESS env is set (CI) to avoid resource leaks on exit.
+func _is_headless() -> bool:
+	return OS.get_environment("GODOT_HEADLESS").is_empty() == false
+
 
 func _ready() -> void:
 	_bgm_player = AudioStreamPlayer.new()
@@ -22,7 +26,7 @@ func _ready() -> void:
 
 ## Play a one-shot SFX by name (e.g. "jump", "stomp"). Tries .ogg then .wav. If file missing, plays fallback beep.
 func play_sfx(name: String) -> void:
-	if name.is_empty():
+	if name.is_empty() or _is_headless():
 		return
 	var path_ogg := SFX_PATH + name + ".ogg"
 	var path_wav := SFX_PATH + name + ".wav"
@@ -41,7 +45,7 @@ func play_sfx(name: String) -> void:
 
 ## Play BGM by filename (e.g. "overworld"). Tries .ogg then .wav. Stops current BGM first. No-op if file missing.
 func play_bgm(name: String) -> void:
-	if name.is_empty():
+	if name.is_empty() or _is_headless():
 		return
 	var path_ogg := MUSIC_PATH + name + ".ogg"
 	var path_wav := MUSIC_PATH + name + ".wav"
@@ -65,6 +69,14 @@ func stop_bgm() -> void:
 	_bgm_player.stop()
 	_bgm_player.stream = null
 	_current_bgm_path = ""
+
+
+## Release all stream references on exit so headless/CI exits without resource leaks.
+func _exit_tree() -> void:
+	stop_bgm()
+	for p in _sfx_pool:
+		p.stop()
+		p.stream = null
 
 
 func _get_idle_sfx_player() -> AudioStreamPlayer:
