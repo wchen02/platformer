@@ -9,6 +9,8 @@ enum State { WALKING, SHELL_IDLE, SHELL_MOVING }
 @export var stomp_score: int = 100
 @export var shell_kill_score: int = 100
 @export var death_delay: float = 0.3
+## Pixels to nudge when turning at wall to avoid getting stuck.
+@export var wall_turn_nudge: float = 4.0
 
 var _state: State = State.WALKING
 var _direction: float = -1.0
@@ -27,20 +29,28 @@ func _physics_process(delta: float) -> void:
 	match _state:
 		State.WALKING:
 			velocity.x = _direction * walk_speed
+		State.SHELL_IDLE:
+			velocity.x = 0
+		State.SHELL_MOVING:
+			velocity.x = _direction * shell_speed
+	move_and_slide()
+	# After move_and_slide so we use this frame's collisions; then set velocity for next frame.
+	match _state:
+		State.WALKING:
 			_check_edges_and_walls()
+			velocity.x = _direction * walk_speed
 		State.SHELL_IDLE:
 			velocity.x = 0
 		State.SHELL_MOVING:
 			_check_shell_collisions()
-			# Bounce shell off walls
 			for i in get_slide_collision_count():
 				var col := get_slide_collision(i)
 				var n := col.get_normal()
 				if abs(n.x) > 0.5:
 					_direction = -_direction
-					velocity.x = _direction * shell_speed
+					global_position.x += _direction * wall_turn_nudge
 					break
-	move_and_slide()
+			velocity.x = _direction * shell_speed
 
 
 func _check_edges_and_walls() -> void:
@@ -49,6 +59,7 @@ func _check_edges_and_walls() -> void:
 		var n := col.get_normal()
 		if abs(n.x) > 0.5:
 			_direction = -_direction
+			global_position.x += _direction * wall_turn_nudge
 			return
 	var check_right: bool = _direction > 0
 	var edge := _get_edge_ray(check_right)

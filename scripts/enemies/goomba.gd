@@ -6,6 +6,8 @@ extends CharacterBody2D
 @export var stomp_score: int = 100
 ## Seconds before removing body after squish.
 @export var death_delay: float = 0.4
+## Pixels to nudge when turning at wall to avoid getting stuck (spec 01 §2.5 corner correction).
+@export var wall_turn_nudge: float = 4.0
 
 var _dead: bool = false
 var _direction: float = -1.0  # -1 = left, 1 = right
@@ -21,17 +23,22 @@ func _physics_process(delta: float) -> void:
 		return
 	velocity.x = _direction * speed
 	velocity.y = move_toward(velocity.y, 400.0, 900.0 * delta)
-	_check_edges_and_walls()
 	move_and_slide()
+	_check_edges_and_walls()
+	# Apply new direction to velocity so next frame we move the right way (avoids 1-frame stick).
+	velocity.x = _direction * speed
 
 
 func _check_edges_and_walls() -> void:
-	# Turn at walls (slide collision)
+	# Turn at walls (use collisions from move_and_slide we just called).
 	for i in get_slide_collision_count():
 		var col := get_slide_collision(i)
 		var n := col.get_normal()
+		# Only turn if we're hitting a vertical surface (wall); ignore floors/ceilings.
 		if abs(n.x) > 0.5:
 			_direction = -_direction
+			# Nudge away from wall so we don't stay wedged and oscillate.
+			global_position.x += _direction * wall_turn_nudge
 			return
 	# Turn at edges: no ground ahead in movement direction
 	var check_right: bool = _direction > 0
