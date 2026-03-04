@@ -2,3 +2,7 @@
 
 # Long-term memory DB (local only)
 .cursor/memory/*.db
+
+.godot
+*.uid
+*.import
