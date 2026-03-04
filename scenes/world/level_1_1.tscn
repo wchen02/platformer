@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://level1_1"]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(800, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
+size = Vector2(32, 120)
+
+[node name="Level_1_1" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(400, 312)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="Polygon2D" parent="Ground"]
+color = Color(0.4, 0.3, 0.2, 1)
+polygon = PackedVector2Array(-400, -8, 400, -8, 400, 8, -400, 8)
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(64, 288)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(784, 260)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("RectangleShape2D_goal")
+
+[node name="Visual" type="Polygon2D" parent="Goal"]
+color = Color(0.2, 0.8, 0.2, 0.5)
+polygon = PackedVector2Array(-16, -60, 16, -60, 16, 60, -16, 60)

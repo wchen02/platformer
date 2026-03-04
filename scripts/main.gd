@@ -7,4 +7,4 @@ const FIRST_LEVEL_PATH := "res://scenes/world/level_1_1.tscn"
 
 func _ready() -> void:
 	if ResourceLoader.exists(FIRST_LEVEL_PATH):
-		get_tree().change_scene_to_file(FIRST_LEVEL_PATH)
+		get_tree().call_deferred("change_scene_to_file", FIRST_LEVEL_PATH)

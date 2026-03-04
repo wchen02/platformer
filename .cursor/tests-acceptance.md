@@ -15,4 +15,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 1 | `project.godot` exists; main scene path in `project.godot` is set and that scene file exists; headless run exits 0. |
 | 2 | Main scene loads; headless run shows no "failed to load" or missing node errors in output. |
 | 3 | Player scene and script exist; if a level exists that uses the player, headless run succeeds (no script/scene errors). |
-| 4+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 4 | Level scene exists; it has spawn and goal (grep or quick read); headless run succeeds when main loads this level. |
+| 5+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
