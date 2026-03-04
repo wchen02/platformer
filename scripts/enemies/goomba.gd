@@ -20,6 +20,7 @@ func _physics_process(delta: float) -> void:
 	if _dead:
 		return
 	velocity.x = _direction * speed
+	velocity.y = move_toward(velocity.y, 400.0, 900.0 * delta)
 	_check_edges_and_walls()
 	move_and_slide()
 

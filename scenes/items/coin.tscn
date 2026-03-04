@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://coin_static01"]
+
+[ext_resource type="Script" path="res://scripts/items/coin.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_coin"]
+size = Vector2(14, 14)
+
+[node name="Coin" type="Area2D" groups=["collectible"]]
+collision_layer = 32
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_coin")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.95, 0.85, 0.2, 1)
+polygon = PackedVector2Array(-6, -6, 6, -6, 6, 6, -6, 6)

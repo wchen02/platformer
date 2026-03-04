@@ -1,13 +1,26 @@
-[gd_scene load_steps=6 format=3 uid="uid://level1_1"]
+[gd_scene load_steps=13 format=3 uid="uid://level1_1"]
 
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://question_block" path="res://scenes/blocks/question_block.tscn" id="2_question"]
 [ext_resource type="PackedScene" uid="uid://brick_block" path="res://scenes/blocks/brick.tscn" id="3_brick"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/goomba.tscn" id="4_goomba"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/koopa.tscn" id="5_koopa"]
+[ext_resource type="PackedScene" uid="uid://coin_static01" path="res://scenes/items/coin.tscn" id="6_coin"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(2400, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_left"]
+size = Vector2(380, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_mid"]
+size = Vector2(736, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_right"]
+size = Vector2(1152, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(240, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe"]
+size = Vector2(32, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
 size = Vector2(32, 120)
@@ -20,17 +33,77 @@ limit_top = 0
 limit_bottom = 720
 kill_y = 400.0
 
-[node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(1200, 312)
+[node name="GroundLeft" type="StaticBody2D" parent="."]
+position = Vector2(190, 312)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
-shape = SubResource("RectangleShape2D_ground")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundLeft"]
+shape = SubResource("RectangleShape2D_ground_left")
 
-[node name="Visual" type="Polygon2D" parent="Ground"]
+[node name="Visual" type="Polygon2D" parent="GroundLeft"]
 color = Color(0.4, 0.3, 0.2, 1)
-polygon = PackedVector2Array(-1200, -8, 1200, -8, 1200, 8, -1200, 8)
+polygon = PackedVector2Array(-190, -8, 190, -8, 190, 8, -190, 8)
+
+[node name="GroundMid" type="StaticBody2D" parent="."]
+position = Vector2(812, 312)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundMid"]
+shape = SubResource("RectangleShape2D_ground_mid")
+
+[node name="Visual" type="Polygon2D" parent="GroundMid"]
+color = Color(0.4, 0.3, 0.2, 1)
+polygon = PackedVector2Array(-368, -8, 368, -8, 368, 8, -368, 8)
+
+[node name="GroundRight" type="StaticBody2D" parent="."]
+position = Vector2(1820, 312)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundRight"]
+shape = SubResource("RectangleShape2D_ground_right")
+
+[node name="Visual" type="Polygon2D" parent="GroundRight"]
+color = Color(0.4, 0.3, 0.2, 1)
+polygon = PackedVector2Array(-576, -8, 576, -8, 576, 8, -576, 8)
+
+[node name="PlatformElevated" type="StaticBody2D" parent="."]
+position = Vector2(640, 248)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformElevated"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Polygon2D" parent="PlatformElevated"]
+color = Color(0.45, 0.35, 0.25, 1)
+polygon = PackedVector2Array(-120, -8, 120, -8, 120, 8, -120, 8)
+
+[node name="Pipe1" type="StaticBody2D" parent="."]
+position = Vector2(720, 280)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe1"]
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="Visual" type="Polygon2D" parent="Pipe1"]
+color = Color(0.15, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-16, -32, 16, -32, 16, 32, -16, 32)
+
+[node name="Pipe2" type="StaticBody2D" parent="."]
+position = Vector2(1120, 280)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe2"]
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="Visual" type="Polygon2D" parent="Pipe2"]
+color = Color(0.15, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-16, -32, 16, -32, 16, 32, -16, 32)
 
 [node name="Spawn" type="Marker2D" parent="."]
 position = Vector2(64, 288)
@@ -104,6 +177,27 @@ position = Vector2(1900, 297)
 
 [node name="Koopa4" parent="." instance=ExtResource("5_koopa")]
 position = Vector2(1800, 292)
+
+[node name="Coin1" parent="." instance=ExtResource("6_coin")]
+position = Vector2(220, 296)
+
+[node name="Coin2" parent="." instance=ExtResource("6_coin")]
+position = Vector2(420, 296)
+
+[node name="Coin3" parent="." instance=ExtResource("6_coin")]
+position = Vector2(560, 240)
+
+[node name="Coin4" parent="." instance=ExtResource("6_coin")]
+position = Vector2(820, 296)
+
+[node name="Coin5" parent="." instance=ExtResource("6_coin")]
+position = Vector2(1020, 296)
+
+[node name="Coin6" parent="." instance=ExtResource("6_coin")]
+position = Vector2(1400, 296)
+
+[node name="Coin7" parent="." instance=ExtResource("6_coin")]
+position = Vector2(1700, 296)
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(2384, 260)

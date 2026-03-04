@@ -23,6 +23,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _dead:
 		return
+	velocity.y = move_toward(velocity.y, 400.0, 900.0 * delta)
 	match _state:
 		State.WALKING:
 			velocity.x = _direction * walk_speed

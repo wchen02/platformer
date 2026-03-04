@@ -24,8 +24,10 @@ polygon = PackedVector2Array(-8, -7, 8, -7, 8, 7, -8, 7)
 position = Vector2(-7, 6)
 target_position = Vector2(0, 16)
 enabled = true
+collision_mask = 6
 
 [node name="RightEdge" type="RayCast2D" parent="."]
 position = Vector2(7, 6)
 target_position = Vector2(0, 16)
 enabled = true
+collision_mask = 6
