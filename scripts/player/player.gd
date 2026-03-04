@@ -20,8 +20,12 @@ signal power_changed(state: String)
 
 var _coyote_timer: float = 0.0
 var _facing_right: bool = true
-## "small" or "big" per spec 02 §1.2; big can break bricks.
+## "small", "big", or "fire" per spec 02 §1.2; fire can shoot fireballs.
 var _power_state: String = "small"
+## Max fireballs on screen (spec 01 §5).
+const MAX_FIREBALLS := 2
+var _fireball_count: int = 0
+var _fireball_scene: PackedScene = preload("res://scenes/projectiles/fireball.tscn")
 
 
 func _physics_process(delta: float) -> void:
@@ -53,6 +57,9 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor() and _coyote_timer > 0:
 		_coyote_timer -= delta
 
+	# Shoot (spec 02 §1.3, §3.2): fire state only, limit 2
+	if _power_state == "fire" and Input.is_action_just_pressed("shoot"):
+		_try_shoot()
 	move_and_slide()
 	_check_stomp()
 	_check_head_bump()
@@ -111,7 +118,44 @@ func _check_enemy_damage() -> void:
 
 
 func is_big() -> bool:
-	return _power_state == "big"
+	return _power_state == "big" or _power_state == "fire"
+
+
+func is_fire() -> bool:
+	return _power_state == "fire"
+
+
+## Called by fire flower when collected. Fire state (big if small); if already fire → 1-up (spec 02 §3.2).
+func collect_fire_flower(_flower: Node) -> void:
+	if _power_state == "fire":
+		GameManager.lives += 1
+		AudioManager.play_sfx("1up")
+		return
+	AudioManager.play_sfx("powerup")
+	if _power_state == "small":
+		_apply_big_collision_and_visual()
+	_power_state = "fire"
+	power_changed.emit("fire")
+
+
+func _try_shoot() -> void:
+	if _fireball_count >= MAX_FIREBALLS:
+		return
+	var level := get_tree().current_scene
+	if not level:
+		return
+	var ball: Node2D = _fireball_scene.instantiate()
+	level.add_child(ball)
+	ball.global_position = global_position + Vector2(12 * (1 if _facing_right else -1), 0)
+	if ball.has_method("setup"):
+		ball.setup(1.0 if _facing_right else -1.0)
+	_fireball_count += 1
+	ball.tree_exiting.connect(_on_fireball_gone)
+	AudioManager.play_sfx("shoot")
+
+
+func _on_fireball_gone() -> void:
+	_fireball_count = maxi(0, _fireball_count - 1)
 
 
 ## Called by mushroom when collected. Grow to big if small; if already big, caller gives score (spec 02 §3.1).

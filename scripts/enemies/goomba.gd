@@ -69,3 +69,8 @@ func stomped() -> void:
 ## Returns true if this enemy is dead (so player doesn't double-score or double-bounce).
 func is_defeated() -> bool:
 	return _dead
+
+
+## Called when hit by fireball (spec 02 §2.1). Same effect as stomp; no player bounce.
+func hit_by_fireball() -> void:
+	stomped()

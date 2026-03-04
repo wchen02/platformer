@@ -54,7 +54,16 @@ var current_level_path: String = ""
 
 
 func _ready() -> void:
+	_ensure_shoot_action()
 	_load_save()
+
+
+func _ensure_shoot_action() -> void:
+	if not InputMap.has_action("shoot"):
+		InputMap.add_action("shoot")
+		var ev := InputEventKey.new()
+		ev.physical_keycode = KEY_X
+		InputMap.action_add_event("shoot", ev)
 
 
 ## Call when player dies. Returns false if game over (lives reached 0), true if respawn allowed.

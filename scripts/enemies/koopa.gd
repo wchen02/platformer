@@ -116,6 +116,11 @@ func is_defeated() -> bool:
 	return _dead
 
 
+## Called when hit by fireball (spec 02 §2.1). Kills Koopa (walking or shell).
+func hit_by_fireball() -> void:
+	_die()
+
+
 func _shrink_visual_to_shell() -> void:
 	var vis := get_node_or_null("Visual")
 	if vis:
