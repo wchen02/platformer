@@ -69,5 +69,6 @@ Specifications are split into the following files:
 | `03-levels-world.md` | Level layout, tiles, objects, goals, secrets. |
 | `04-technical-godot.md` | Godot version, project structure, nodes, signals. |
 | `05-ui-audio.md` | HUD, menus, sound effects, music, accessibility. |
+| `06-implementation-next.md` | Mapping of /next steps to spec sections; path and naming conventions. |
 
 All specs live under `specs/` and should be updated when the design or technical approach changes.

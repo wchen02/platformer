@@ -12,7 +12,7 @@
 
 ### 1.2 World / Progression
 
-- **Level list**: Ordered list of level scene paths or level IDs (e.g. `levels/1_1.tscn`, `levels/1_2.tscn`).
+- **Level list**: Ordered list of level scene paths or level IDs (e.g. `scenes/world/level_1_1.tscn`, `scenes/world/level_1_2.tscn`). See path conventions in `specs/06-implementation-next.md`.
 - **Progression**: Linear (complete 1-1 → 1-2 → …) or via level select screen.
 - **Unlocks**: All levels available from select, or only completed + next (design choice).
 - **No overworld map** in initial spec; can be added later as a separate scene.
@@ -125,9 +125,9 @@ This is a reference only; actual layout is built in Godot with TileMap and scene
 
 ## 6. File & Scene Organization
 
-- **Scenes**: One scene per level, e.g. `levels/world_1_level_1.tscn`.
+- **Scenes**: One scene per level under `scenes/world/`, e.g. `scenes/world/level_1_1.tscn`, `scenes/world/level_1_2.tscn`. See path conventions in `specs/06-implementation-next.md`.
 - **Shared**: Use shared tilesets and object scenes (enemies, blocks, collectibles) so levels only place instances.
-- **Naming**: Consistent names (e.g. `Level_1_1`, `Level_1_2`) for loading and level select.
+- **Naming**: Consistent names (e.g. `level_1_1`, `level_1_2` for files; `Level_1_1` for root node if desired) for loading and level select.
 - **Config**: Level list and metadata (name, thumbnail, unlock) can live in a resource or config file (e.g. `level_list.godot` or JSON).
 
 All level content should align with mechanics (spec 01) and character/enemy behavior (spec 02).
