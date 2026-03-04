@@ -4,6 +4,7 @@ extends Node2D
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const HUD_SCENE := preload("res://scenes/ui/hud.tscn")
+const PAUSE_MENU_SCENE := preload("res://scenes/ui/pause_menu.tscn")
 
 @export var limit_left: int = 0
 @export var limit_right: int = 800
@@ -12,11 +13,15 @@ const HUD_SCENE := preload("res://scenes/ui/hud.tscn")
 ## Y threshold: player below this (higher Y) dies and respawns at Spawn. Per spec 01 §9.
 @export var kill_y: float = 400.0
 
+var _pause_menu: CanvasLayer
+
 
 func _ready() -> void:
 	GameManager.set_current_level(get_tree().current_scene.scene_file_path)
 	var hud := HUD_SCENE.instantiate()
 	add_child(hud)
+	_pause_menu = PAUSE_MENU_SCENE.instantiate()
+	add_child(_pause_menu)
 	var spawn := get_node_or_null("Spawn")
 	if spawn:
 		var player := PLAYER_SCENE.instantiate()
@@ -34,6 +39,14 @@ func _ready() -> void:
 	if goal and goal is Area2D:
 		goal.body_entered.connect(_on_goal_body_entered)
 	AudioManager.play_bgm("overworld")
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and not get_tree().paused:
+		if _pause_menu and not _pause_menu.visible:
+			_pause_menu.visible = true
+			get_tree().paused = true
+			get_viewport().set_input_as_handled()
 
 
 func _process(_delta: float) -> void:

@@ -29,4 +29,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 15 | Mushroom power-up: scene/script; ? block can spawn mushroom; collect → player big (or +score if big); big breaks brick; headless run succeeds. |
 | 16 | AudioManager autoload exists; SFX/BGM wired (jump, stomp, bump, coin, powerup, break, 1up, death, goal; BGM overworld); no crash when audio files missing; headless run succeeds. |
 | 17 | Title screen: scenes/ui/title_screen.tscn exists; main loads title first; key/button starts first level; headless run succeeds. |
-| 18+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 18 | Pause menu: scenes/ui/pause_menu.tscn exists; level instances it; Escape opens menu and pauses; Resume/Restart/Quit to Title work; headless run succeeds. |
+| 19+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
