@@ -20,7 +20,7 @@ func _ready() -> void:
 		_sfx_pool.append(p)
 
 
-## Play a one-shot SFX by name (e.g. "jump", "stomp"). Tries .ogg then .wav. No-op if file missing.
+## Play a one-shot SFX by name (e.g. "jump", "stomp"). Tries .ogg then .wav. If file missing, plays fallback beep.
 func play_sfx(name: String) -> void:
 	if name.is_empty():
 		return
@@ -32,9 +32,9 @@ func play_sfx(name: String) -> void:
 	elif ResourceLoader.exists(path_wav):
 		stream = load(path_wav) as AudioStream
 	if stream == null:
-		return
+		stream = _make_fallback_beep(440.0, 0.08)
 	var player := _get_idle_sfx_player()
-	if player:
+	if player and stream:
 		player.stream = stream
 		player.play()
 
@@ -66,3 +66,25 @@ func _get_idle_sfx_player() -> AudioStreamPlayer:
 		if not p.playing:
 			return p
 	return _sfx_pool[0]
+
+
+## Generate a short fallback beep when SFX file is missing. 16-bit mono, 44100 Hz.
+func _make_fallback_beep(freq_hz: float, duration_sec: float) -> AudioStreamWAV:
+	var mix_rate := 44100
+	var num_samples := int(mix_rate * duration_sec)
+	var data := PackedByteArray()
+	data.resize(num_samples * 2)
+	var amplitude := 0.25 * 32767
+	for i in num_samples:
+		var t := float(i) / float(mix_rate)
+		var s := sin(TAU * freq_hz * t) * amplitude
+		var sample := clampi(int(s), -32768, 32767)
+		var idx := i * 2
+		data[idx] = sample & 0xFF
+		data[idx + 1] = (sample >> 8) & 0xFF
+	var wav := AudioStreamWAV.new()
+	wav.data = data
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = mix_rate
+	wav.stereo = false
+	return wav

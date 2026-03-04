@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://pause_menu_ui"]
+[gd_scene load_steps=3 format=3 uid="uid://pause_menu_ui"]
 
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="2_theme"]
 
 [node name="PauseMenu" type="CanvasLayer" process_mode=2]
 layer = 10
@@ -15,6 +16,7 @@ grow_vertical = 2
 color = Color(0.1, 0.1, 0.15, 0.85)
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
+theme = ExtResource("2_theme")
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -52,6 +54,10 @@ text = "Level Select"
 [node name="OptionsButton" type="Button" parent="PanelContainer/VBox"]
 layout_mode = 2
 text = "Options"
+
+[node name="ControlsButton" type="Button" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "Key Bindings"
 
 [node name="QuitButton" type="Button" parent="PanelContainer/VBox"]
 layout_mode = 2

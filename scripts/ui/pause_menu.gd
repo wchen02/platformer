@@ -4,11 +4,13 @@ extends CanvasLayer
 const TITLE_SCREEN_PATH := "res://scenes/ui/title_screen.tscn"
 const LEVEL_SELECT_PATH := "res://scenes/ui/level_select.tscn"
 const OPTIONS_SCENE := preload("res://scenes/ui/options_menu.tscn")
+const CONTROLS_SCENE := preload("res://scenes/ui/controls_screen.tscn")
 
 @onready var resume_btn: Button = $PanelContainer/VBox/ResumeButton
 @onready var restart_btn: Button = $PanelContainer/VBox/RestartButton
 @onready var level_select_btn: Button = $PanelContainer/VBox/LevelSelectButton
 @onready var options_btn: Button = $PanelContainer/VBox/OptionsButton
+@onready var controls_btn: Button = $PanelContainer/VBox/ControlsButton
 @onready var quit_btn: Button = $PanelContainer/VBox/QuitButton
 
 
@@ -23,6 +25,8 @@ func _ready() -> void:
 		level_select_btn.pressed.connect(_on_level_select_pressed)
 	if options_btn:
 		options_btn.pressed.connect(_on_options_pressed)
+	if controls_btn:
+		controls_btn.pressed.connect(_on_controls_pressed)
 	if quit_btn:
 		quit_btn.pressed.connect(_on_quit_pressed)
 
@@ -52,6 +56,12 @@ func _on_options_pressed() -> void:
 	var opt: Node = OPTIONS_SCENE.instantiate()
 	opt.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	add_child(opt)
+
+
+func _on_controls_pressed() -> void:
+	var ctrl: Node = CONTROLS_SCENE.instantiate()
+	ctrl.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	add_child(ctrl)
 
 
 func _on_quit_pressed() -> void:

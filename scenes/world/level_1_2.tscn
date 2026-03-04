@@ -4,18 +4,21 @@
 [ext_resource type="PackedScene" uid="uid://question_block" path="res://scenes/blocks/question_block.tscn" id="2_question"]
 [ext_resource type="PackedScene" uid="uid://brick_block" path="res://scenes/blocks/brick.tscn" id="3_brick"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/goomba.tscn" id="4_goomba"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/koopa.tscn" id="5_koopa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(800, 16)
+size = Vector2(2400, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
 size = Vector2(32, 120)
 
 [node name="Level_1_2" type="Node2D"]
 script = ExtResource("1_script")
+limit_right = 2400
+kill_y = 400.0
 
 [node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(400, 312)
+position = Vector2(1200, 312)
 collision_layer = 2
 collision_mask = 0
 
@@ -24,7 +27,7 @@ shape = SubResource("RectangleShape2D_ground")
 
 [node name="Visual" type="Polygon2D" parent="Ground"]
 color = Color(0.35, 0.25, 0.15, 1)
-polygon = PackedVector2Array(-400, -8, 400, -8, 400, 8, -400, 8)
+polygon = PackedVector2Array(-1200, -8, 1200, -8, 1200, 8, -1200, 8)
 
 [node name="Spawn" type="Marker2D" parent="."]
 position = Vector2(80, 288)
@@ -35,11 +38,65 @@ position = Vector2(320, 288)
 [node name="Brick" parent="." instance=ExtResource("3_brick")]
 position = Vector2(480, 288)
 
+[node name="QuestionBlock2" parent="." instance=ExtResource("2_question")]
+position = Vector2(640, 288)
+
+[node name="Brick2" parent="." instance=ExtResource("3_brick")]
+position = Vector2(820, 288)
+
+[node name="QuestionBlock3" parent="." instance=ExtResource("2_question")]
+position = Vector2(1000, 288)
+
+[node name="Brick3" parent="." instance=ExtResource("3_brick")]
+position = Vector2(1180, 288)
+
+[node name="QuestionBlock4" parent="." instance=ExtResource("2_question")]
+position = Vector2(1360, 288)
+
+[node name="Brick4" parent="." instance=ExtResource("3_brick")]
+position = Vector2(1540, 288)
+
+[node name="QuestionBlock5" parent="." instance=ExtResource("2_question")]
+position = Vector2(1720, 288)
+
+[node name="Brick5" parent="." instance=ExtResource("3_brick")]
+position = Vector2(1900, 288)
+
+[node name="QuestionBlock6" parent="." instance=ExtResource("2_question")]
+position = Vector2(2080, 288)
+
 [node name="Goomba" parent="." instance=ExtResource("4_goomba")]
 position = Vector2(400, 297)
 
+[node name="Goomba2" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(700, 297)
+
+[node name="Koopa" parent="." instance=ExtResource("5_koopa")]
+position = Vector2(600, 292)
+
+[node name="Goomba3" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(950, 297)
+
+[node name="Koopa2" parent="." instance=ExtResource("5_koopa")]
+position = Vector2(1100, 292)
+
+[node name="Goomba4" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(1300, 297)
+
+[node name="Goomba5" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(1600, 297)
+
+[node name="Koopa3" parent="." instance=ExtResource("5_koopa")]
+position = Vector2(1500, 292)
+
+[node name="Goomba6" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(1900, 297)
+
+[node name="Koopa4" parent="." instance=ExtResource("5_koopa")]
+position = Vector2(2100, 292)
+
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(784, 260)
+position = Vector2(2384, 260)
 collision_layer = 0
 collision_mask = 1
 
