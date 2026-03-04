@@ -14,7 +14,10 @@ size = Vector2(32, 120)
 
 [node name="Level_1_1" type="Node2D"]
 script = ExtResource("1_script")
+limit_left = 0
 limit_right = 2400
+limit_top = 0
+limit_bottom = 720
 kill_y = 400.0
 
 [node name="Ground" type="StaticBody2D" parent="."]

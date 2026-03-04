@@ -37,4 +37,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 23 | Star power-up: scenes/items/star.tscn; ? block can spawn star; collect → temporary invincibility (10–15 s); enemy contact hurts enemy; after expiry return to previous state; headless run succeeds. |
 | 24 | Level select: scenes/ui/level_select.tscn; list from GameManager.LEVEL_LIST; locked vs unlocked (last_level_unlocked); select level → load level (reset); Back → title; title and pause have Level Select; headless run succeeds. |
 | 25 | Quality gate blocking: player has jump_buffer_time (0.08–0.13) and consumes buffer on land; invincibility after respawn/hit (start_invincibility, 2–3 s); variable jump height (reduced gravity while rising + jump held); level calls start_invincibility after respawn; big/fire hit → power-down + invincibility; headless run succeeds. |
-| 26+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 26 | Quality gate high: player collision_mask includes one_way (layer 2, e.g. mask 14); every level sets limit_left/limit_right (and top/bottom); headless run succeeds. |
+| 27+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |

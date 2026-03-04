@@ -10,7 +10,7 @@ const LEVEL_COMPLETE_SCENE := preload("res://scenes/ui/level_complete.tscn")
 @export var limit_left: int = 0
 @export var limit_right: int = 800
 @export var limit_top: int = 0
-@export var limit_bottom: int = 360
+@export var limit_bottom: int = 720
 ## Y threshold: player below this (higher Y) dies and respawns at Spawn. Per spec 01 §9.
 @export var kill_y: float = 400.0
 
