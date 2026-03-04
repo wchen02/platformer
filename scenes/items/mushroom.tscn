@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://mushroom01"]
+[gd_scene load_steps=5 format=3 uid="uid://mushroom01"]
 
 [ext_resource type="Script" path="res://scripts/items/mushroom.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/mushroom.png" id="2_texture"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 14)
@@ -16,9 +17,9 @@ script = ExtResource("1_script")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_body")
 
-[node name="Visual" type="Polygon2D" parent="."]
-color = Color(0.9, 0.2, 0.2, 1)
-polygon = PackedVector2Array(-7, -6, 7, -6, 6, 6, -6, 6)
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+centered = true
 
 [node name="CollectArea" type="Area2D" parent="."]
 collision_layer = 0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://level1_3"]
+[gd_scene load_steps=7 format=3 uid="uid://level1_3"]
 
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://question_block" path="res://scenes/blocks/question_block.tscn" id="2_question"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/goomba.tscn" id="4_goomba"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/koopa.tscn" id="5_koopa"]
 [ext_resource type="PackedScene" uid="uid://checkpoint_area" path="res://scenes/world/checkpoint.tscn" id="6_checkpoint"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/goal_flag.png" id="7_goal_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(2400, 16)
@@ -119,6 +120,7 @@ collision_mask = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
 shape = SubResource("RectangleShape2D_goal")
 
-[node name="Visual" type="Polygon2D" parent="Goal"]
-color = Color(0.2, 0.8, 0.2, 0.5)
-polygon = PackedVector2Array(-16, -60, 16, -60, 16, 60, -16, 60)
+[node name="Visual" type="Sprite2D" parent="Goal"]
+texture = ExtResource("7_goal_tex")
+centered = true
+scale = Vector2(1, 1.875)
