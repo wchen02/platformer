@@ -1,11 +1,23 @@
 # Do the next step (repeatable)
 
-You are helping someone who has **never made a game before**. They will run this command repeatedly. Each time:
+You are helping someone who has **never made a game before**. They will run this command repeatedly. Each time you run in the **vibe coding environment**: use long-term memory, specs, and the step→spec mapping so each assignment is completed effectively. When a step needs graphics or audio, use the asset/audio workflows below so the game gets placeholder art and (where applicable) sound without the user having to create assets by hand.
+
+## Vibe coding environment
+
+- **Memory**: `.cursor/memory/` — At start, read last 15 entries; at end, write step_completed (and optional bug_fix). Keeps context across runs so you don’t redo steps.
+- **Specs**: `specs/` — Single source of truth. **specs/06-implementation-next.md** maps each step to spec sections and path conventions (e.g. `scenes/main.tscn`, `scenes/world/level_1_1.tscn`, `assets/art/`, `assets/audio/`). Read the listed sections before implementing.
+- **Companion commands** (use their workflows inside /next when relevant; you don’t need the user to run them separately):
+  - **generate-assets** (`.cursor/commands/generate-assets.md`): When a step needs sprites or tiles and `assets/art/` has nothing suitable, generate placeholder art with image generation and save to `assets/art/characters/`, `assets/art/tiles/`, `assets/art/items/`, or `assets/art/ui/` per 04-technical-godot; then implement the step using those assets. If art already exists, use it.
+  - **generate-audio** (`.cursor/commands/generate-audio.md`): When a step introduces or expects SFX/BGM (e.g. jump, stomp, coin, goal, BGM), use the same workflow: list required files and paths from 05-ui-audio, provide short AI prompts for external tools if the user will add files, and wire up any files already in `assets/audio/sfx/` or `assets/audio/music/` (AudioStreamPlayer or AudioManager).
+  - **add-level**, **add-enemy**: Follow their workflows when the step is “first level”, “more levels”, or “Goomba” (read specs, then implement).
 
 0. **Load memory** — Run `python .cursor/memory/memory.py read --last 15` from the project root. Use the output to see: which step was last completed, recent bugs/decisions, and which files were touched. Let this inform your Assess and Decide (e.g. don’t redo a step that’s already in memory as completed).
 1. **Assess** — Check what already exists in the project (files and folders). Look for: `project.godot`, `scenes/`, `scripts/`, `assets/`, and key files like `scenes/player/player.tscn`, `scenes/world/level_1_1.tscn`, `scenes/main.tscn`, GameManager autoload, etc. Cross-check with memory: if memory says step N was completed, the corresponding files should exist.
 2. **Decide** — Using the priority list below, pick the **single next step** that is not yet done. The first step that is **not** already recorded as completed in memory and not yet present in the project. Always choose the first incomplete item.
-3. **Implement** — Do that one step fully (create files, wire scenes, follow `specs/`). For which spec sections apply to each step and path conventions (e.g. `scenes/main.tscn`, `scenes/world/level_1_1.tscn`), use **specs/06-implementation-next.md**. Keep the step small enough to complete in one go.
+3. **Implement** — Do that one step fully (create files, wire scenes, follow `specs/`). For which spec sections apply and path conventions, use **specs/06-implementation-next.md**. Use the vibe coding environment effectively:
+   - **Graphics**: If this step needs sprites or tiles (player, level, blocks, HUD, enemies) and there is no suitable art in `assets/art/`, follow **.cursor/commands/generate-assets.md**: generate placeholder images (pixel-style, 16×16 or 32×32 as per spec), save to the correct `assets/art/` subfolder, then build the scene/script to use those textures. If art already exists, use it.
+   - **Audio**: If this step introduces or expects sound (SFX like jump/stomp/coin or BGM), follow **.cursor/commands/generate-audio.md**: ensure required files are listed with paths and AI prompts; if files already exist in `assets/audio/sfx/` or `assets/audio/music/`, add and wire AudioStreamPlayer nodes (or AudioManager) per specs/05-ui-audio.
+   Keep the step small enough to complete in one go.
 4. **Add tests (prevent drift)** — Before running any tests, add or update **runnable tests** that encode this step’s acceptance criteria so future runs can detect regression. Prefer one or more of:
    - **Headless run** as a test: a script or CI step that runs `godot --path . --headless --quit-after 3` and asserts exit code 0 (and optionally no errors in stderr).
    - **Step-specific acceptance tests**: automated checks (e.g. GUT unit/integration tests, or a small test scene that runs in headless) that verify the row for this step in the Blackbox section below (e.g. “main scene path is set”, “level has spawn and goal”). If the project does not yet use GUT or a test scene, add the minimal runnable check (e.g. headless run script) and document the step acceptance so it can be automated later.
@@ -55,11 +67,13 @@ You are helping someone who has **never made a game before**. They will run this
 12. **Goomba** — Add Goomba enemy scene; patrol and stomp to kill. Per `specs/02-characters-enemies.md` and `/add-enemy`.
 13. **More content** — More levels, Koopa, power-ups, sound, title screen — continue in spec order.
 
+**When to use asset/audio workflows during Implement**: Steps 3 (player), 4 (level), 10 (HUD), 11 (blocks), 12 (Goomba) often need graphics—use generate-assets workflow if `assets/art/` has no suitable art. Steps that add sound (e.g. 9+ for UI feedback, 13 for full SFX/BGM) — use generate-audio workflow and wire files from `assets/audio/` when present.
+
 ## Rules
 
 - **Use long-term memory**: At start, run `python .cursor/memory/memory.py read --last 15`. After test-and-fix and blackbox, run `python .cursor/memory/memory.py write ...` for the step you completed (see step 7 above). This keeps context across runs so the next /next knows where we are.
 - Do **only one** numbered step per run. If the user says "do 2 steps" or "continue", you may do two in one run; otherwise stick to one.
-- Prefer **minimal but runnable**: placeholder art (colored rectangles or built-in shapes) is fine so the user can press F5 and see something move.
+- **Use the vibe coding environment**: Rely on specs (and 06-implementation-next) and on the generate-assets / generate-audio workflows when a step needs graphics or audio. Prefer **AI-generated placeholder art** when a step needs sprites/tiles and none exist—follow generate-assets to create and save images, then implement. For sound, follow generate-audio (list + paths + wire if files exist). Fallback: minimal runnable (colored rectangles or built-in shapes) is fine so the user can press F5 and see something move.
 - Always **read the relevant spec** before implementing (e.g. mechanics for player/gravity, technical for project structure).
 - **Never skip adding tests (step 4).** For each step, add runnable tests that encode acceptance before running them; this prevents drift and regression.
 - **Never skip the test-and-fix loop.** Always run the tests added in step 4 (and lints) after implementing, fix any failures, then run blackbox.
