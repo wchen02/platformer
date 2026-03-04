@@ -1,0 +1,16 @@
+# Headless test and step acceptance
+
+Run headless test from project root:
+
+```bash
+./scripts/run_headless.sh
+```
+
+Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit code 0.
+
+## Step-specific acceptance (blackbox)
+
+| Step | Acceptance |
+|------|------------|
+| 1 | `project.godot` exists; main scene path in `project.godot` is set and that scene file exists; headless run exits 0. |
+| 2+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
