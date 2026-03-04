@@ -10,6 +10,8 @@ extends CharacterBody2D
 @export var jump_velocity: float = -300.0
 @export var terminal_velocity: float = 450.0
 @export var coyote_time: float = 0.12
+## Head bump upward speed when hitting block from below (spec 01 §4.2).
+@export var head_bump_velocity: float = -120.0
 
 var _coyote_timer: float = 0.0
 var _facing_right: bool = true
@@ -43,3 +45,17 @@ func _physics_process(delta: float) -> void:
 		_coyote_timer -= delta
 
 	move_and_slide()
+	_check_head_bump()
+
+
+func _check_head_bump() -> void:
+	for i in get_slide_collision_count():
+		var col := get_slide_collision(i)
+		var n := col.get_normal()
+		if n.y <= 0:
+			continue
+		var collider := col.get_collider()
+		if collider != null and collider.has_method("head_bump"):
+			collider.head_bump()
+			velocity.y = head_bump_velocity
+			break

@@ -22,4 +22,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 8 | Kill Y or death zone is implemented; headless run succeeds. |
 | 9 | GameManager autoload exists (lives, score, coins); subtract life on death; game over when lives = 0; game_over scene loads; headless run succeeds. |
 | 10 | HUD scene exists; level instances HUD; HUD shows lives, score, coins from GameManager; headless run succeeds. |
-| 11+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 11 | Question block and brick exist; head bump bounces player; ? block spawns coin (GameManager) and turns used; headless run succeeds. |
+| 12+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |

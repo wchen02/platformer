@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://level1_1"]
+[gd_scene load_steps=5 format=3 uid="uid://level1_1"]
 
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://question_block" path="res://scenes/blocks/question_block.tscn" id="2_question"]
+[ext_resource type="PackedScene" uid="uid://brick_block" path="res://scenes/blocks/brick.tscn" id="3_brick"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(800, 16)
@@ -25,6 +27,12 @@ polygon = PackedVector2Array(-400, -8, 400, -8, 400, 8, -400, 8)
 
 [node name="Spawn" type="Marker2D" parent="."]
 position = Vector2(64, 288)
+
+[node name="QuestionBlock" parent="." instance=ExtResource("2_question")]
+position = Vector2(200, 288)
+
+[node name="Brick" parent="." instance=ExtResource("3_brick")]
+position = Vector2(350, 288)
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(784, 260)

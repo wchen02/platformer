@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://brick_block"]
+
+[ext_resource type="Script" path="res://scripts/blocks/brick.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(32, 32)
+
+[node name="Brick" type="StaticBody2D" groups=["block"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.7, 0.25, 0.2, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
