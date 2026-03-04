@@ -1,1 +1,4 @@
 .vscode
+
+# Long-term memory DB (local only)
+.cursor/memory/*.db

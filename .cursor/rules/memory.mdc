@@ -1,0 +1,26 @@
+---
+description: Long-term memory (SQLite) for /next and vibe coding; when to read and write
+alwaysApply: true
+---
+
+# Long-term memory (SQLite)
+
+The project uses **SQLite-backed long-term memory** so context persists across `/next` runs and sessions. Location: `.cursor/memory/`; DB file: `platformer_memory.db` (gitignored).
+
+## When running `/next`
+
+1. **At the start**: Run `python .cursor/memory/memory.py read --last 15` from the **project root**. Use the output to know which step was last completed, recent bug fixes, and touched files. Let this inform Assess and Decide (do not redo a step already recorded as completed).
+2. **After test-and-fix, before reporting**: Run `python .cursor/memory/memory.py write --type step_completed --summary "…" --step N` (and optional `--details`, `--files`, `--spec`). Optionally add a second `write` with `--type bug_fix` if you fixed a bug during this run.
+3. Run the memory script from the **project root** (workspace path). If the script is not found, ensure you are in the repo root; the agent can still proceed without memory but should note it.
+
+## Memory types
+
+- `step_completed` — A /next priority step was finished (include `--step N`).
+- `bug_fix` — A bug was fixed during test-and-fix (short summary).
+- `decision` — A design or implementation decision to remember.
+- `context` — Other context for future runs.
+- `user_note` — User-provided note (if the user asks to remember something).
+
+## Full docs
+
+See `.cursor/memory/README.md` for init, read, and write usage.

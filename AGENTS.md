@@ -21,6 +21,7 @@ When implementing or changing gameplay, **read the relevant spec first** and imp
 - **project-overview.mdc** — Always on; points to specs and conventions
 - **godot-gdscript.mdc** — Godot 4 / GDScript when editing `.gd`, `.tscn`, `.tres`
 - **platformer-mechanics.mdc** — Mechanics and spec adherence for scenes/scripts/specs
+- **memory.mdc** — Long-term memory (SQLite): load at start of /next, save at end; see `.cursor/memory/`
 
 ### Commands (type `/` in chat)
 

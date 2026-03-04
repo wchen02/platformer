@@ -2,8 +2,9 @@
 
 You are helping someone who has **never made a game before**. They will run this command repeatedly. Each time:
 
-1. **Assess** — Check what already exists in the project (files and folders). Look for: `project.godot`, `scenes/`, `scripts/`, `assets/`, and key files like `scenes/player/player.tscn`, `scenes/world/level_1_1.tscn`, `scenes/main.tscn`, GameManager autoload, etc.
-2. **Decide** — Using the priority list below, pick the **single next step** that is not yet done. Always choose the first incomplete item.
+0. **Load memory** — Run `python .cursor/memory/memory.py read --last 15` from the project root. Use the output to see: which step was last completed, recent bugs/decisions, and which files were touched. Let this inform your Assess and Decide (e.g. don’t redo a step that’s already in memory as completed).
+1. **Assess** — Check what already exists in the project (files and folders). Look for: `project.godot`, `scenes/`, `scripts/`, `assets/`, and key files like `scenes/player/player.tscn`, `scenes/world/level_1_1.tscn`, `scenes/main.tscn`, GameManager autoload, etc. Cross-check with memory: if memory says step N was completed, the corresponding files should exist.
+2. **Decide** — Using the priority list below, pick the **single next step** that is not yet done. The first step that is **not** already recorded as completed in memory and not yet present in the project. Always choose the first incomplete item.
 3. **Implement** — Do that one step fully (create files, wire scenes, follow `specs/`). Keep the step small enough to complete in one go.
 4. **Test and fix (self-feedback loop)** — Before reporting, verify the step works and fix any bugs:
    - **Run the project** if `project.godot` exists: run `godot --path . --headless --quit-after 2` (or `godot4` / full path to Godot executable). If the command is not found, skip the run but still do the checks below.
@@ -11,7 +12,12 @@ You are helping someone who has **never made a game before**. They will run this
    - **Sanity-check**: For the files you added or changed, quickly verify: scene node paths and script references exist; no typos in signal names or group names; exported variables match what the spec expects.
    - If the headless run **fails** (non-zero exit or errors in output): read the error, fix the cause (missing scene, script error, wrong path), then **run again**. Repeat until the run succeeds or no further fix is obvious (then report what's left).
    - If **lints** report issues: fix them and re-check lints until clean or no more fixable issues.
-5. **Report** — Only after testing and fixing: say exactly what you did, what you verified (e.g. "Headless run OK", "Lints clean"), and: **"Run /next again to do the next step."** If something could not be fixed (e.g. Godot not in PATH), say so and still tell the user to run `/next` again.
+5. **Save memory** — Run a write command so the next run remembers this step. Example (adjust step number and summary to what you did):
+   ```bash
+   python .cursor/memory/memory.py write --type step_completed --summary "Created Godot project and folder structure" --step 1 --files "project.godot" --spec "specs/04-technical-godot.md"
+   ```
+   If you fixed bugs during test-and-fix, you can also add a second write with `--type bug_fix` and a short summary. Ensure the script is run from the **project root** (workspace path).
+6. **Report** — Only after testing, fixing, and saving memory: say exactly what you did, what you verified (e.g. "Headless run OK", "Lints clean"), and: **"Run /next again to do the next step."** If something could not be fixed (e.g. Godot not in PATH), say so and still save memory and tell the user to run `/next` again.
 
 ## Priority list (in order — do the first that’s missing)
 
@@ -31,11 +37,12 @@ You are helping someone who has **never made a game before**. They will run this
 
 ## Rules
 
+- **Use long-term memory**: At start, run `python .cursor/memory/memory.py read --last 15`. After test-and-fix and before report, run `python .cursor/memory/memory.py write ...` for the step you completed (see step 5 above). This keeps context across runs so the next /next knows where we are.
 - Do **only one** numbered step per run. If the user says "do 2 steps" or "continue", you may do two in one run; otherwise stick to one.
 - Prefer **minimal but runnable**: placeholder art (colored rectangles or built-in shapes) is fine so the user can press F5 and see something move.
 - Always **read the relevant spec** before implementing (e.g. mechanics for player/gravity, technical for project structure).
 - **Never skip the test-and-fix loop.** Always run tests and lints after implementing, fix any failures, then report. Only say "Run /next again" after verification (or after documenting what couldn't be fixed).
-- After testing and fixing, **always** end with: **"Run /next again to do the next step."**
+- After testing, saving memory, and reporting, **always** end with: **"Run /next again to do the next step."**
 
 ## If the project is already playable
 

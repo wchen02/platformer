@@ -6,8 +6,9 @@ This folder configures Cursor for the Godot Super Mario–style platformer proje
 
 | Path | Purpose |
 |------|--------|
-| **rules/** | Project and file-specific rules (.mdc). Always-apply project overview + Godot/platformer rules. |
+| **rules/** | Project and file-specific rules (.mdc). Always-apply project overview + Godot/platformer + memory rules. |
 | **commands/** | Chat commands (type `/` in Composer). **next** (do next step, repeatable), run-game, follow-specs, add-level, add-enemy, explore-codebase. |
+| **memory/** | Long-term memory (SQLite): `memory.py` for read/write; used by /next to persist context across runs. See memory/README.md. |
 | **skills/** | Project skill: godot-platformer-specs (specs-first implementation). |
 | **agents/** | Subagents: platformer-developer (implement/fix), godot-explorer (explore/find). |
 
