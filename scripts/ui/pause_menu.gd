@@ -2,10 +2,12 @@ extends CanvasLayer
 ## Pause menu. Resume / Restart Level / Options / Quit to Title. Per specs/05-ui-audio.md §2.3, §2.4.
 
 const TITLE_SCREEN_PATH := "res://scenes/ui/title_screen.tscn"
+const LEVEL_SELECT_PATH := "res://scenes/ui/level_select.tscn"
 const OPTIONS_SCENE := preload("res://scenes/ui/options_menu.tscn")
 
 @onready var resume_btn: Button = $PanelContainer/VBox/ResumeButton
 @onready var restart_btn: Button = $PanelContainer/VBox/RestartButton
+@onready var level_select_btn: Button = $PanelContainer/VBox/LevelSelectButton
 @onready var options_btn: Button = $PanelContainer/VBox/OptionsButton
 @onready var quit_btn: Button = $PanelContainer/VBox/QuitButton
 
@@ -17,6 +19,8 @@ func _ready() -> void:
 		resume_btn.pressed.connect(_on_resume_pressed)
 	if restart_btn:
 		restart_btn.pressed.connect(_on_restart_pressed)
+	if level_select_btn:
+		level_select_btn.pressed.connect(_on_level_select_pressed)
 	if options_btn:
 		options_btn.pressed.connect(_on_options_pressed)
 	if quit_btn:
@@ -37,6 +41,11 @@ func _on_resume_pressed() -> void:
 func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _on_level_select_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(LEVEL_SELECT_PATH)
 
 
 func _on_options_pressed() -> void:

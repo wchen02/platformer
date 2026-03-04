@@ -1,0 +1,46 @@
+extends Control
+## Level select screen. Grid/list of levels; locked vs unlocked from GameManager.
+## Per specs/05-ui-audio.md §2.2: click level → load level and start; Back → title.
+
+const TITLE_SCENE := "res://scenes/ui/title_screen.tscn"
+
+
+func _ready() -> void:
+	_build_level_buttons()
+	var back_btn: Button = $VBoxContainer/BackButton
+	if back_btn:
+		back_btn.pressed.connect(_on_back_pressed)
+
+
+func _build_level_buttons() -> void:
+	var list: Control = $VBoxContainer/LevelList
+	if not list:
+		return
+	var unlocked: int = GameManager.last_level_unlocked if GameManager else 0
+	var levels: Array = GameManager.LEVEL_LIST if GameManager else []
+	for i in levels.size():
+		var path: String = levels[i]
+		var label: String = _path_to_level_name(path)
+		var btn: Button = Button.new()
+		btn.text = label if i <= unlocked else label + " (Locked)"
+		btn.disabled = (i > unlocked)
+		btn.pressed.connect(_on_level_pressed.bind(path))
+		list.add_child(btn)
+
+
+func _path_to_level_name(path: String) -> String:
+	# res://scenes/world/level_1_1.tscn -> "1-1"
+	var base: String = path.get_file().get_basename()
+	if base.begins_with("level_"):
+		return base.replace("level_", "").replace("_", "-")
+	return base
+
+
+func _on_level_pressed(level_path: String) -> void:
+	if GameManager:
+		GameManager.reset_for_new_game()
+	get_tree().change_scene_to_file(level_path)
+
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file(TITLE_SCENE)

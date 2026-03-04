@@ -35,4 +35,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 21 | Level complete screen: scenes/ui/level_complete.tscn exists; on goal reached level shows overlay "WORLD X-X CLEAR" (or "LEVEL CLEAR"), score, Next button; Next loads next level or reloads current; headless run succeeds. |
 | 22 | Fire flower power-up: scenes/items/fire_flower.tscn, scenes/projectiles/fireball.tscn; ? block can spawn fire_flower; collect → player fire state (big if small), shoot (X) spawns fireballs; fireballs kill enemies; already fire → 1-up; headless run succeeds. |
 | 23 | Star power-up: scenes/items/star.tscn; ? block can spawn star; collect → temporary invincibility (10–15 s); enemy contact hurts enemy; after expiry return to previous state; headless run succeeds. |
-| 24+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 24 | Level select: scenes/ui/level_select.tscn; list from GameManager.LEVEL_LIST; locked vs unlocked (last_level_unlocked); select level → load level (reset); Back → title; title and pause have Level Select; headless run succeeds. |
+| 25+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |

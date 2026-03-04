@@ -3,14 +3,22 @@ extends Control
 
 
 const OPTIONS_SCENE := preload("res://scenes/ui/options_menu.tscn")
+const LEVEL_SELECT_PATH := "res://scenes/ui/level_select.tscn"
 
 
 func _ready() -> void:
 	if AudioManager:
 		AudioManager.play_bgm("title")
+	var level_btn: Button = $VBoxContainer/LevelSelectButton
+	if level_btn:
+		level_btn.pressed.connect(_on_level_select_pressed)
 	var opts_btn: Button = $VBoxContainer/OptionsButton
 	if opts_btn:
 		opts_btn.pressed.connect(_on_options_pressed)
+
+
+func _on_level_select_pressed() -> void:
+	get_tree().change_scene_to_file(LEVEL_SELECT_PATH)
 
 
 func _input(event: InputEvent) -> void:
