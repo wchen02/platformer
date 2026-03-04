@@ -18,6 +18,7 @@ const SAVE_PATH := "user://save.cfg"
 const LEVEL_LIST: Array[String] = [
 	"res://scenes/world/level_1_1.tscn",
 	"res://scenes/world/level_1_2.tscn",
+	"res://scenes/world/level_1_3.tscn",
 ]
 
 var lives: int = DEFAULT_LIVES:
