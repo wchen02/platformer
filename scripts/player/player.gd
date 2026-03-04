@@ -22,6 +22,10 @@ var _coyote_timer: float = 0.0
 var _facing_right: bool = true
 ## "small", "big", or "fire" per spec 02 §1.2; fire can shoot fireballs.
 var _power_state: String = "small"
+## Star invincibility duration (spec 02 §3.3: 10–15 s); when > 0, enemy contact hurts enemy.
+const STAR_DURATION := 15.0
+var _star_timer: float = 0.0
+var _star_flash_timer: float = 0.0
 ## Max fireballs on screen (spec 01 §5).
 const MAX_FIREBALLS := 2
 var _fireball_count: int = 0
@@ -60,6 +64,19 @@ func _physics_process(delta: float) -> void:
 	# Shoot (spec 02 §1.3, §3.2): fire state only, limit 2
 	if _power_state == "fire" and Input.is_action_just_pressed("shoot"):
 		_try_shoot()
+	# Star invincibility timer (spec 02 §3.3)
+	if _star_timer > 0:
+		_star_timer -= delta
+		_star_flash_timer -= delta
+		if _star_flash_timer <= 0:
+			_star_flash_timer = 0.2
+			var vis := get_node_or_null("Visual") as CanvasItem
+			if vis:
+				vis.modulate = Color(1.2, 1.2, 0.5) if is_equal_approx(vis.modulate.g, 1.0) else Color.WHITE
+	else:
+		var vis := get_node_or_null("Visual") as CanvasItem
+		if vis and vis.modulate != Color.WHITE:
+			vis.modulate = Color.WHITE
 	move_and_slide()
 	_check_stomp()
 	_check_head_bump()
@@ -107,6 +124,11 @@ func _check_enemy_damage() -> void:
 			continue
 		if collider.has_method("is_defeated") and collider.is_defeated():
 			continue
+		# Star invincibility: enemy contact hurts enemy (spec 02 §3.3)
+		if _star_timer > 0:
+			if collider.has_method("hit_by_fireball"):
+				collider.hit_by_fireball()
+			return
 		# Koopa shell idle: kick shell instead of taking damage (spec 02 §2.3)
 		if collider.has_method("is_shell_idle") and collider.is_shell_idle():
 			if collider.has_method("kick_shell"):
@@ -158,6 +180,13 @@ func _on_fireball_gone() -> void:
 	_fireball_count = maxi(0, _fireball_count - 1)
 
 
+## Called by star when collected. Temporary invincibility; enemy contact hurts enemy (spec 02 §3.3).
+func collect_star(_star_node: Node) -> void:
+	_star_timer = STAR_DURATION
+	_star_flash_timer = 0.0
+	AudioManager.play_sfx("powerup")
+
+
 ## Called by mushroom when collected. Grow to big if small; if already big, caller gives score (spec 02 §3.1).
 func collect_mushroom(_mushroom: Node) -> void:
 	AudioManager.play_sfx("powerup")
@@ -184,6 +213,10 @@ func _apply_big_collision_and_visual() -> void:
 
 ## Called on respawn; reset to small state (spec 02 §1.5).
 func reset_to_small() -> void:
+	_star_timer = 0.0
+	var vis := get_node_or_null("Visual") as CanvasItem
+	if vis:
+		vis.modulate = Color.WHITE
 	if _power_state == "small":
 		return
 	_power_state = "small"
