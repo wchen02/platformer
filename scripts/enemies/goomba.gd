@@ -1,0 +1,71 @@
+extends CharacterBody2D
+## Goomba: patrol, turn at edges/walls, stomp kills, add score.
+## Per specs/02-characters-enemies.md §2.2 and specs/04-technical-godot.md §3.4.
+
+@export var speed: float = 60.0
+@export var stomp_score: int = 100
+## Seconds before removing body after squish.
+@export var death_delay: float = 0.4
+
+var _dead: bool = false
+var _direction: float = -1.0  # -1 = left, 1 = right
+
+
+func _ready() -> void:
+	velocity.x = _direction * speed
+	add_to_group("enemy")
+
+
+func _physics_process(delta: float) -> void:
+	if _dead:
+		return
+	velocity.x = _direction * speed
+	_check_edges_and_walls()
+	move_and_slide()
+
+
+func _check_edges_and_walls() -> void:
+	# Turn at walls (slide collision)
+	for i in get_slide_collision_count():
+		var col := get_slide_collision(i)
+		var n := col.get_normal()
+		if abs(n.x) > 0.5:
+			_direction = -_direction
+			return
+	# Turn at edges: no ground ahead in movement direction
+	var check_right: bool = _direction > 0
+	var edge := _get_edge_ray(check_right)
+	if edge and not edge.is_colliding():
+		_direction = -_direction
+
+
+func _get_edge_ray(want_right: bool) -> RayCast2D:
+	var right := get_node_or_null("RightEdge") as RayCast2D
+	var left := get_node_or_null("LeftEdge") as RayCast2D
+	if want_right and right:
+		return right
+	if not want_right and left:
+		return left
+	return null
+
+
+## Called by player when stomped from above. Bounce is applied in player.
+func stomped() -> void:
+	if _dead:
+		return
+	_dead = true
+	GameManager.add_score(stomp_score)
+	# Squish: disable collision and shrink or hide; remove after delay
+	collision_layer = 0
+	collision_mask = 0
+	var vis := get_node_or_null("Visual")
+	if vis:
+		vis.scale.y = 0.3
+		vis.position.y = 6
+	await get_tree().create_timer(death_delay).timeout
+	queue_free()
+
+
+## Returns true if this enemy is dead (so player doesn't double-score or double-bounce).
+func is_defeated() -> bool:
+	return _dead

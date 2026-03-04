@@ -22,6 +22,8 @@ func _ready() -> void:
 		var player := PLAYER_SCENE.instantiate()
 		add_child(player)
 		player.global_position = spawn.global_position
+		if player.has_signal("died"):
+			player.died.connect(_on_player_died)
 		var camera := player.get_node_or_null("Camera2D")
 		if camera:
 			camera.limit_left = limit_left
@@ -39,13 +41,27 @@ func _process(_delta: float) -> void:
 	if player and spawn and player.global_position.y > kill_y:
 		if not GameManager.subtract_life():
 			return
-		player.global_position = spawn.global_position
-		if player is CharacterBody2D:
-			player.velocity = Vector2.ZERO
+		_respawn_player()
 
 
 func _get_player() -> Node2D:
 	return get_tree().get_first_node_in_group("player") as Node2D
+
+
+func _on_player_died() -> void:
+	if not GameManager.subtract_life():
+		return
+	_respawn_player()
+
+
+func _respawn_player() -> void:
+	var player := _get_player()
+	var spawn := get_node_or_null("Spawn")
+	if not player or not spawn:
+		return
+	player.global_position = spawn.global_position
+	if player is CharacterBody2D:
+		player.velocity = Vector2.ZERO
 
 
 func _on_goal_body_entered(body: Node2D) -> void:

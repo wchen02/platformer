@@ -1,6 +1,8 @@
 extends CharacterBody2D
-## Player controller: movement, jump, gravity, world collision.
+## Player controller: movement, jump, gravity, world collision, stomp, enemy damage.
 ## Small state only for v1. See specs/01-mechanics-physics.md and specs/02-characters-enemies.md.
+
+signal died
 
 # Movement (spec 01: run 180-220, gravity 900-1100, jump -280 to -320, terminal 400-500)
 @export var run_speed: float = 200.0
@@ -12,6 +14,8 @@ extends CharacterBody2D
 @export var coyote_time: float = 0.12
 ## Head bump upward speed when hitting block from below (spec 01 §4.2).
 @export var head_bump_velocity: float = -120.0
+## Bounce upward when stomping an enemy (spec 02 §2.1).
+@export var stomp_bounce_velocity: float = -220.0
 
 var _coyote_timer: float = 0.0
 var _facing_right: bool = true
@@ -45,7 +49,28 @@ func _physics_process(delta: float) -> void:
 		_coyote_timer -= delta
 
 	move_and_slide()
+	_check_stomp()
 	_check_head_bump()
+	_check_enemy_damage()
+
+
+func _check_stomp() -> void:
+	for i in get_slide_collision_count():
+		var col := get_slide_collision(i)
+		var n := col.get_normal()
+		# Stomp: hit from above (surface normal points up), moving down
+		if n.y >= 0:
+			continue
+		var collider := col.get_collider()
+		if collider == null or not collider.is_in_group("enemy"):
+			continue
+		if collider.has_method("is_defeated") and collider.is_defeated():
+			continue
+		if collider.has_method("stomped"):
+			collider.stomped()
+			velocity.y = stomp_bounce_velocity
+		return
+	return
 
 
 func _check_head_bump() -> void:
@@ -59,3 +84,15 @@ func _check_head_bump() -> void:
 			collider.head_bump()
 			velocity.y = head_bump_velocity
 			break
+
+
+func _check_enemy_damage() -> void:
+	for i in get_slide_collision_count():
+		var collider := get_slide_collision(i).get_collider()
+		if collider == null or not collider.is_in_group("enemy"):
+			continue
+		if collider.has_method("is_defeated") and collider.is_defeated():
+			continue
+		# Side contact with living enemy -> damage (spec 02 §2.1)
+		died.emit()
+		return
