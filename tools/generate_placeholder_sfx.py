@@ -116,6 +116,8 @@ def main() -> None:
     write_wav(os.path.join(sfx_dir, "death.wav"), 0.45, 220, "sustain")
     write_arpeggio(os.path.join(sfx_dir, "goal.wav"), 0.65, [523, 659, 784, 1047])
     write_wav(os.path.join(sfx_dir, "shoot.wav"), 0.12, 400, "short")
+    # Checkpoint: short save/checkpoint ding (per specs/05 and AUDIO_ASSETS.md)
+    write_two_tone(os.path.join(sfx_dir, "checkpoint.wav"), 0.2, 523, 784)
 
     # BGM: overworld and title (loopable placeholder melodies)
     overworld_melody = [
