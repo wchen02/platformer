@@ -7,10 +7,12 @@ extends CanvasLayer
 
 ## Display name for the level (e.g. "1-1" for "WORLD 1-1 CLEAR").
 var world_name: String = ""
-## Scene path to load when Next is pressed; if empty, reload current scene.
+## Scene path to load when Next is pressed; if empty, go to level select (last level).
 var next_path: String = ""
-## Current level scene path (for reload when there is no next level).
+## Unused; kept for compatibility if level passes it.
 var current_path: String = ""
+
+const LEVEL_SELECT_PATH := "res://scenes/ui/level_select.tscn"
 
 
 func _ready() -> void:
@@ -28,7 +30,6 @@ func _ready() -> void:
 
 func _on_next_pressed() -> void:
 	if next_path.is_empty():
-		if not current_path.is_empty():
-			get_tree().change_scene_to_file(current_path)
+		get_tree().change_scene_to_file(LEVEL_SELECT_PATH)
 	else:
 		get_tree().change_scene_to_file(next_path)
