@@ -44,9 +44,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up"):
 		if is_on_floor():
 			velocity.y = jump_velocity
+			AudioManager.play_sfx("jump")
 		elif _coyote_timer > 0:
 			velocity.y = jump_velocity
 			_coyote_timer = 0
+			AudioManager.play_sfx("jump")
 
 	if not is_on_floor() and _coyote_timer > 0:
 		_coyote_timer -= delta
@@ -72,6 +74,7 @@ func _check_stomp() -> void:
 		if collider.has_method("stomped"):
 			collider.stomped()
 			velocity.y = stomp_bounce_velocity
+			AudioManager.play_sfx("stomp")
 		return
 	return
 
@@ -86,6 +89,7 @@ func _check_head_bump() -> void:
 		if collider != null and collider.has_method("head_bump"):
 			collider.head_bump()
 			velocity.y = head_bump_velocity
+			AudioManager.play_sfx("bump")
 			break
 
 
@@ -112,6 +116,7 @@ func is_big() -> bool:
 
 ## Called by mushroom when collected. Grow to big if small; if already big, caller gives score (spec 02 §3.1).
 func collect_mushroom(_mushroom: Node) -> void:
+	AudioManager.play_sfx("powerup")
 	if _power_state == "big":
 		return
 	_power_state = "big"

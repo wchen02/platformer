@@ -7,6 +7,7 @@ func head_bump() -> void:
 	# Bounce is applied by player. If player is big, break and add score (spec 02 §1.2).
 	var bumper := _get_bumper()
 	if bumper and bumper.has_method("is_big") and bumper.is_big():
+		AudioManager.play_sfx("break")
 		GameManager.add_score(BRICK_SCORE)
 		queue_free()
 

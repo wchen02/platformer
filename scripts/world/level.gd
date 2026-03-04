@@ -33,12 +33,14 @@ func _ready() -> void:
 	var goal := get_node_or_null("Goal")
 	if goal and goal is Area2D:
 		goal.body_entered.connect(_on_goal_body_entered)
+	AudioManager.play_bgm("overworld")
 
 
 func _process(_delta: float) -> void:
 	var player := _get_player()
 	var spawn := get_node_or_null("Spawn")
 	if player and spawn and player.global_position.y > kill_y:
+		AudioManager.play_sfx("death")
 		if not GameManager.subtract_life():
 			return
 		_respawn_player()
@@ -49,6 +51,7 @@ func _get_player() -> Node2D:
 
 
 func _on_player_died() -> void:
+	AudioManager.play_sfx("death")
 	if not GameManager.subtract_life():
 		return
 	_respawn_player()
@@ -68,6 +71,7 @@ func _respawn_player() -> void:
 
 func _on_goal_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
+		AudioManager.play_sfx("goal")
 		var current_path := get_tree().current_scene.scene_file_path
 		var next_path := GameManager.get_next_level_path(current_path)
 		if next_path.is_empty():

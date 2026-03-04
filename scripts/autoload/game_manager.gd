@@ -65,6 +65,7 @@ func add_coin() -> void:
 	if coins >= 100:
 		coins = 0
 		lives += 1
+		AudioManager.play_sfx("1up")
 		lives_changed.emit(lives)
 
 

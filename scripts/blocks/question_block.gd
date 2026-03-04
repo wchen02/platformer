@@ -19,6 +19,7 @@ func head_bump() -> void:
 	if spawn_item == "mushroom":
 		_spawn_mushroom()
 	else:
+		AudioManager.play_sfx("coin")
 		GameManager.add_coin()
 		GameManager.add_score(COIN_SCORE)
 	if visual:

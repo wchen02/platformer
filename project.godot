@@ -28,6 +28,7 @@ window/size/viewport_height=360
 [autoload]
 
 GameManager="*res://scripts/autoload/game_manager.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
 
 [rendering]
 
