@@ -42,6 +42,13 @@ theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
 horizontal_alignment = 1
 
+[node name="HighScoreLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.8, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+text = "High Score: 0"
+horizontal_alignment = 1
+
 [node name="TryAgainButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 text = "Try Again"

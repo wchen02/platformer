@@ -30,4 +30,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 16 | AudioManager autoload exists; SFX/BGM wired (jump, stomp, bump, coin, powerup, break, 1up, death, goal; BGM overworld); no crash when audio files missing; headless run succeeds. |
 | 17 | Title screen: scenes/ui/title_screen.tscn exists; main loads title first; key/button starts first level; headless run succeeds. |
 | 18 | Pause menu: scenes/ui/pause_menu.tscn exists; level instances it; Escape opens menu and pauses; Resume/Restart/Quit to Title work; headless run succeeds. |
-| 19+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 19 | Persistence: GameManager loads save in _ready (high_score, last_level_unlocked, options); save_game() on level complete and game over; high score shown on game over; user://save.cfg written; headless run succeeds. |
+| 20+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |

@@ -4,9 +4,12 @@ extends Control
 
 @onready var try_again_btn: Button = $VBoxContainer/TryAgainButton
 @onready var title_btn: Button = $VBoxContainer/TitleButton
+@onready var high_score_label: Label = $VBoxContainer/HighScoreLabel
 
 
 func _ready() -> void:
+	if high_score_label:
+		high_score_label.text = "High Score: %d" % GameManager.high_score
 	if try_again_btn:
 		try_again_btn.pressed.connect(_on_try_again_pressed)
 	if title_btn:
