@@ -24,7 +24,7 @@ kill_y = 400.0
 
 [node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(1200, 312)
-collision_layer = 1
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]

@@ -39,8 +39,12 @@ func _path_to_level_name(path: String) -> String:
 func _on_level_pressed(level_path: String) -> void:
 	if GameManager:
 		GameManager.reset_for_new_game()
+	call_deferred("_do_change_scene", level_path)
+
+
+func _do_change_scene(level_path: String) -> void:
 	get_tree().change_scene_to_file(level_path)
 
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file(TITLE_SCENE)
+	get_tree().call_deferred("change_scene_to_file", TITLE_SCENE)

@@ -20,7 +20,8 @@ var _last_checkpoint_position: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
-	GameManager.set_current_level(get_tree().current_scene.scene_file_path)
+	var path := get_tree().current_scene.scene_file_path
+	GameManager.set_current_level(path)
 	var hud := HUD_SCENE.instantiate()
 	add_child(hud)
 	_pause_menu = PAUSE_MENU_SCENE.instantiate()

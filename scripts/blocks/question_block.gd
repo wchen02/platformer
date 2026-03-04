@@ -3,7 +3,7 @@ extends StaticBody2D
 
 @export var spawn_item: String = "coin"  # "coin", "mushroom", "fire_flower", or "star"
 
-@onready var visual: Polygon2D = $Visual
+@onready var visual: Sprite2D = $Visual
 
 var _used: bool = false
 
@@ -29,7 +29,7 @@ func head_bump() -> void:
 		GameManager.add_coin()
 		GameManager.add_score(COIN_SCORE)
 	if visual:
-		visual.color = USED_COLOR
+		visual.modulate = USED_COLOR
 
 
 func _spawn_mushroom() -> void:
