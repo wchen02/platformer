@@ -17,3 +17,7 @@ shape = SubResource("RectangleShape2D_player")
 [node name="Visual" type="Polygon2D" parent="."]
 color = Color(0.2, 0.5, 1, 1)
 polygon = PackedVector2Array(-7, -8, 7, -8, 7, 8, -7, 8)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

@@ -16,3 +16,9 @@ func _ready() -> void:
 		var player := PLAYER_SCENE.instantiate()
 		add_child(player)
 		player.global_position = spawn.global_position
+		var camera := player.get_node_or_null("Camera2D")
+		if camera:
+			camera.limit_left = limit_left
+			camera.limit_right = limit_right
+			camera.limit_top = limit_top
+			camera.limit_bottom = limit_bottom

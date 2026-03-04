@@ -17,4 +17,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 3 | Player scene and script exist; if a level exists that uses the player, headless run succeeds (no script/scene errors). |
 | 4 | Level scene exists; it has spawn and goal (grep or quick read); headless run succeeds when main loads this level. |
 | 5 | Running the game (headless) reaches the level and does not error on spawning the player at the spawn point. |
-| 6+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 6 | Camera limits are set (in level or main); headless run succeeds. |
+| 7+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
