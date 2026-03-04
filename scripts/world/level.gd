@@ -8,6 +8,8 @@ const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 @export var limit_right: int = 800
 @export var limit_top: int = 0
 @export var limit_bottom: int = 360
+## Y threshold: player below this (higher Y) dies and respawns at Spawn. Per spec 01 §9.
+@export var kill_y: float = 400.0
 
 
 func _ready() -> void:
@@ -25,6 +27,19 @@ func _ready() -> void:
 	var goal := get_node_or_null("Goal")
 	if goal and goal is Area2D:
 		goal.body_entered.connect(_on_goal_body_entered)
+
+
+func _process(_delta: float) -> void:
+	var player := _get_player()
+	var spawn := get_node_or_null("Spawn")
+	if player and spawn and player.global_position.y > kill_y:
+		player.global_position = spawn.global_position
+		if player is CharacterBody2D:
+			player.velocity = Vector2.ZERO
+
+
+func _get_player() -> Node2D:
+	return get_tree().get_first_node_in_group("player") as Node2D
 
 
 func _on_goal_body_entered(body: Node2D) -> void:

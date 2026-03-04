@@ -19,4 +19,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 5 | Running the game (headless) reaches the level and does not error on spawning the player at the spawn point. |
 | 6 | Camera limits are set (in level or main); headless run succeeds. |
 | 7 | Goal area is present; headless run succeeds (goal trigger not required to fire in headless). |
-| 8+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 8 | Kill Y or death zone is implemented; headless run succeeds. |
+| 9+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
