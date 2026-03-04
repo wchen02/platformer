@@ -62,6 +62,8 @@ func _respawn_player() -> void:
 	player.global_position = spawn.global_position
 	if player is CharacterBody2D:
 		player.velocity = Vector2.ZERO
+	if player.has_method("reset_to_small"):
+		player.reset_to_small()
 
 
 func _on_goal_body_entered(body: Node2D) -> void:

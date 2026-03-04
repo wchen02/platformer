@@ -33,6 +33,10 @@ position = Vector2(64, 288)
 [node name="QuestionBlock" parent="." instance=ExtResource("2_question")]
 position = Vector2(200, 288)
 
+[node name="QuestionBlockMushroom" parent="." instance=ExtResource("2_question")]
+position = Vector2(256, 288)
+spawn_item = "mushroom"
+
 [node name="Brick" parent="." instance=ExtResource("3_brick")]
 position = Vector2(350, 288)
 

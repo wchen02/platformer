@@ -26,4 +26,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 12 | Goomba enemy exists; patrol and turn at edges; stomp kills and bounces player, adds score; side contact damages player (died → respawn); headless run succeeds. |
 | 13 | More content: GameManager has LEVEL_LIST; level_1_2.tscn exists with Spawn and Goal; reaching goal in level_1_1 loads level_1_2; headless run succeeds. |
 | 14 | Koopa enemy: scene and script; first stomp → shell; second stomp or kick shell; moving shell damages player and kills other enemies; headless run succeeds. |
-| 15+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 15 | Mushroom power-up: scene/script; ? block can spawn mushroom; collect → player big (or +score if big); big breaks brick; headless run succeeds. |
+| 16+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |

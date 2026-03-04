@@ -1,8 +1,9 @@
 extends CharacterBody2D
-## Player controller: movement, jump, gravity, world collision, stomp, enemy damage.
-## Small state only for v1. See specs/01-mechanics-physics.md and specs/02-characters-enemies.md.
+## Player controller: movement, jump, gravity, world collision, stomp, enemy damage, small/big state.
+## See specs/01-mechanics-physics.md and specs/02-characters-enemies.md.
 
 signal died
+signal power_changed(state: String)
 
 # Movement (spec 01: run 180-220, gravity 900-1100, jump -280 to -320, terminal 400-500)
 @export var run_speed: float = 200.0
@@ -19,6 +20,8 @@ signal died
 
 var _coyote_timer: float = 0.0
 var _facing_right: bool = true
+## "small" or "big" per spec 02 §1.2; big can break bricks.
+var _power_state: String = "small"
 
 
 func _physics_process(delta: float) -> void:
@@ -101,3 +104,49 @@ func _check_enemy_damage() -> void:
 		# Side contact with living enemy -> damage (spec 02 §2.1)
 		died.emit()
 		return
+
+
+func is_big() -> bool:
+	return _power_state == "big"
+
+
+## Called by mushroom when collected. Grow to big if small; if already big, caller gives score (spec 02 §3.1).
+func collect_mushroom(_mushroom: Node) -> void:
+	if _power_state == "big":
+		return
+	_power_state = "big"
+	_apply_big_collision_and_visual()
+	power_changed.emit("big")
+
+
+func _apply_big_collision_and_visual() -> void:
+	var shape_node := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if shape_node and shape_node.shape is RectangleShape2D:
+		(shape_node.shape as RectangleShape2D).size = Vector2(14, 32)
+	var visual_node := get_node_or_null("Visual") as Polygon2D
+	if visual_node:
+		var poly := PackedVector2Array()
+		poly.push_back(Vector2(-7, -16))
+		poly.push_back(Vector2(7, -16))
+		poly.push_back(Vector2(7, 16))
+		poly.push_back(Vector2(-7, 16))
+		visual_node.polygon = poly
+
+
+## Called on respawn; reset to small state (spec 02 §1.5).
+func reset_to_small() -> void:
+	if _power_state == "small":
+		return
+	_power_state = "small"
+	var shape_node := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if shape_node and shape_node.shape is RectangleShape2D:
+		(shape_node.shape as RectangleShape2D).size = Vector2(14, 16)
+	var visual_node := get_node_or_null("Visual") as Polygon2D
+	if visual_node:
+		var poly := PackedVector2Array()
+		poly.push_back(Vector2(-7, -8))
+		poly.push_back(Vector2(7, -8))
+		poly.push_back(Vector2(7, 8))
+		poly.push_back(Vector2(-7, 8))
+		visual_node.polygon = poly
+	power_changed.emit("small")
