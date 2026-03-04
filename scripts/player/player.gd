@@ -93,6 +93,11 @@ func _check_enemy_damage() -> void:
 			continue
 		if collider.has_method("is_defeated") and collider.is_defeated():
 			continue
+		# Koopa shell idle: kick shell instead of taking damage (spec 02 §2.3)
+		if collider.has_method("is_shell_idle") and collider.is_shell_idle():
+			if collider.has_method("kick_shell"):
+				collider.kick_shell(self)
+			return
 		# Side contact with living enemy -> damage (spec 02 §2.1)
 		died.emit()
 		return

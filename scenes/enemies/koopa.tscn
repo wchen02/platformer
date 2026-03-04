@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://koopa01"]
+
+[ext_resource type="Script" path="res://scripts/enemies/koopa.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_koopa"]
+size = Vector2(16, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ray"]
+size = Vector2(2, 2)
+
+[node name="Koopa" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_koopa")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.2, 0.6, 0.2, 1)
+polygon = PackedVector2Array(-8, -10, 8, -10, 8, 10, -8, 10)
+
+[node name="LeftEdge" type="RayCast2D" parent="."]
+position = Vector2(-7, 10)
+target_position = Vector2(0, 20)
+enabled = true
+
+[node name="RightEdge" type="RayCast2D" parent="."]
+position = Vector2(7, 10)
+target_position = Vector2(0, 20)
+enabled = true
