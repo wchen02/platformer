@@ -13,6 +13,7 @@ const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 
 
 func _ready() -> void:
+	GameManager.set_current_level(get_tree().current_scene.scene_file_path)
 	var spawn := get_node_or_null("Spawn")
 	if spawn:
 		var player := PLAYER_SCENE.instantiate()
@@ -33,6 +34,8 @@ func _process(_delta: float) -> void:
 	var player := _get_player()
 	var spawn := get_node_or_null("Spawn")
 	if player and spawn and player.global_position.y > kill_y:
+		if not GameManager.subtract_life():
+			return
 		player.global_position = spawn.global_position
 		if player is CharacterBody2D:
 			player.velocity = Vector2.ZERO

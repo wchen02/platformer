@@ -25,6 +25,10 @@ window/size/viewport_height=360
 2d/physics_layers/layer_4="projectiles"
 2d/physics_layers/layer_5="collectibles"
 
+[autoload]
+
+GameManager="*res://scripts/autoload/game_manager.gd"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
