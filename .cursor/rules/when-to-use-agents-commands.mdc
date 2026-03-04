@@ -12,7 +12,7 @@ alwaysApply: true
 
 ## Commands (user types `/` in chat)
 
-- **/next**: User wants the agent to decide and do the next step (repeatable). Load long-term memory at start (`python .cursor/memory/memory.py read --last 15`), assess project state, pick the first incomplete item from the priority list, implement, test-and-fix, save memory (`memory.py write ...`), then say "Run /next again." Use this when the user is new to game dev or wants incremental progress.
+- **/next**: User wants the agent to decide and do the next step (repeatable). Load memory → assess → decide → implement → test-and-fix (lints, headless, sanity-check) → **blackbox test and fix** (headless run + step-specific acceptance; fix and re-run until pass) → save memory → report. Use this when the user is new to game dev or wants incremental progress.
 - **/run-game**: User wants to run or test the game. Reply with how to run (Godot F5 or CLI).
 - **/follow-specs**: User wants to ensure implementation follows specs. Read the relevant spec(s) and implement or plan accordingly.
 - **/add-level**, **/add-enemy**: User wants to add or edit a level or enemy. Follow the workflow in that command file (read specs, then implement).

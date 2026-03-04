@@ -12,12 +12,27 @@ You are helping someone who has **never made a game before**. They will run this
    - **Sanity-check**: For the files you added or changed, quickly verify: scene node paths and script references exist; no typos in signal names or group names; exported variables match what the spec expects.
    - If the headless run **fails** (non-zero exit or errors in output): read the error, fix the cause (missing scene, script error, wrong path), then **run again**. Repeat until the run succeeds or no further fix is obvious (then report what's left).
    - If **lints** report issues: fix them and re-check lints until clean or no more fixable issues.
-5. **Save memory** — Run a write command so the next run remembers this step. Example (adjust step number and summary to what you did):
+5. **Blackbox test and fix** — After the self-feedback loop, run **blackbox tests** (behavior from the outside, no code inspection) and fix any issues before saving memory or reporting:
+   - **Run the game**: Execute `godot --path . --headless --quit-after 3` (or `godot4`). The game must start and run for a few seconds without crash or errors in stderr. If it fails, fix the cause and re-run until it passes or the failure is documented.
+   - **Step-specific acceptance** (verify from observable behavior or project state; use the row that matches the step you just did):
+     - **Step 1**: `project.godot` exists; main scene path in `project.godot` is set and that scene file exists; headless run exits 0.
+     - **Step 2**: Main scene loads; headless run shows no "failed to load" or missing node errors in output.
+     - **Step 3**: Player scene and script exist; if a level exists that uses the player, headless run succeeds (no script/scene errors).
+     - **Step 4**: Level scene exists; it has spawn and goal (grep or quick read); headless run succeeds when main loads this level.
+     - **Step 5**: Running the game (headless) reaches the level and does not error on spawning the player at the spawn point.
+     - **Step 6**: Camera limits are set (in level or main); headless run succeeds.
+     - **Step 7**: Goal area is present; headless run succeeds (goal trigger not required to fire in headless).
+     - **Step 8**: Kill Y or death zone is implemented; headless run succeeds.
+     - **Steps 9+**: Headless run succeeds; any new scenes/scripts referenced by main or level exist and load without error.
+   - If the project has **automated tests** (e.g. GUT, or a test scene that runs in headless), run them and fix failures before proceeding.
+   - If any blackbox check **fails**: fix the underlying issue (scene path, missing node, script error, etc.), then **re-run blackbox** (headless + step acceptance). Repeat until all blackbox checks pass or you document what could not be fixed.
+   - Only after blackbox passes (or is documented as blocked) proceed to Save memory and Report.
+6. **Save memory** — Run a write command so the next run remembers this step. Example (adjust step number and summary to what you did):
    ```bash
    python .cursor/memory/memory.py write --type step_completed --summary "Created Godot project and folder structure" --step 1 --files "project.godot" --spec "specs/04-technical-godot.md"
    ```
-   If you fixed bugs during test-and-fix, you can also add a second write with `--type bug_fix` and a short summary. Ensure the script is run from the **project root** (workspace path).
-6. **Report** — Only after testing, fixing, and saving memory: say exactly what you did, what you verified (e.g. "Headless run OK", "Lints clean"), and: **"Run /next again to do the next step."** If something could not be fixed (e.g. Godot not in PATH), say so and still save memory and tell the user to run `/next` again.
+   If you fixed bugs during test-and-fix or blackbox, you can also add a second write with `--type bug_fix` and a short summary. Ensure the script is run from the **project root** (workspace path).
+7. **Report** — Only after test-and-fix, blackbox test-and-fix, and saving memory: say exactly what you did, what you verified (e.g. "Headless run OK", "Lints clean", "Blackbox: step acceptance passed"), and: **"Run /next again to do the next step."** If something could not be fixed (e.g. Godot not in PATH), say so and still save memory and tell the user to run `/next` again.
 
 ## Priority list (in order — do the first that’s missing)
 
@@ -37,12 +52,13 @@ You are helping someone who has **never made a game before**. They will run this
 
 ## Rules
 
-- **Use long-term memory**: At start, run `python .cursor/memory/memory.py read --last 15`. After test-and-fix and before report, run `python .cursor/memory/memory.py write ...` for the step you completed (see step 5 above). This keeps context across runs so the next /next knows where we are.
+- **Use long-term memory**: At start, run `python .cursor/memory/memory.py read --last 15`. After test-and-fix and blackbox, run `python .cursor/memory/memory.py write ...` for the step you completed (see step 6 above). This keeps context across runs so the next /next knows where we are.
 - Do **only one** numbered step per run. If the user says "do 2 steps" or "continue", you may do two in one run; otherwise stick to one.
 - Prefer **minimal but runnable**: placeholder art (colored rectangles or built-in shapes) is fine so the user can press F5 and see something move.
 - Always **read the relevant spec** before implementing (e.g. mechanics for player/gravity, technical for project structure).
-- **Never skip the test-and-fix loop.** Always run tests and lints after implementing, fix any failures, then report. Only say "Run /next again" after verification (or after documenting what couldn't be fixed).
-- After testing, saving memory, and reporting, **always** end with: **"Run /next again to do the next step."**
+- **Never skip the test-and-fix loop.** Always run tests and lints after implementing, fix any failures, then run blackbox.
+- **Never skip the blackbox test-and-fix loop.** After test-and-fix, run headless and step-specific acceptance; fix any failures and re-run until blackbox passes (or document what's blocked). Only then save memory and report.
+- Only say "Run /next again" after test-and-fix, blackbox, and saving memory. After that, **always** end with: **"Run /next again to do the next step."**
 
 ## If the project is already playable
 

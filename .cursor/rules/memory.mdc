@@ -10,7 +10,7 @@ The project uses **SQLite-backed long-term memory** so context persists across `
 ## When running `/next`
 
 1. **At the start**: Run `python .cursor/memory/memory.py read --last 15` from the **project root**. Use the output to know which step was last completed, recent bug fixes, and touched files. Let this inform Assess and Decide (do not redo a step already recorded as completed).
-2. **After test-and-fix, before reporting**: Run `python .cursor/memory/memory.py write --type step_completed --summary "…" --step N` (and optional `--details`, `--files`, `--spec`). Optionally add a second `write` with `--type bug_fix` if you fixed a bug during this run.
+2. **After test-and-fix and blackbox test-and-fix, before reporting**: Run `python .cursor/memory/memory.py write --type step_completed --summary "…" --step N` (and optional `--details`, `--files`, `--spec`). Optionally add a second `write` with `--type bug_fix` if you fixed a bug during test-and-fix or blackbox.
 3. Run the memory script from the **project root** (workspace path). If the script is not found, ensure you are in the repo root; the agent can still proceed without memory but should note it.
 
 ## Memory types
