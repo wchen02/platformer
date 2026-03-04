@@ -29,6 +29,7 @@ func _ready() -> void:
 
 
 func _on_next_pressed() -> void:
+	get_tree().paused = false
 	if next_path.is_empty():
 		get_tree().change_scene_to_file(LEVEL_SELECT_PATH)
 	else:

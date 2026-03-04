@@ -42,4 +42,5 @@ Or: `GODOT_HEADLESS=1 godot --path . --headless --quit-after 3` (or `godot4`). S
 | 28 | Placeholder BGM: AudioManager play_bgm tries .ogg then .wav; assets/audio/music/ has overworld.wav and title.wav; level and title play BGM when files present; headless run succeeds. |
 | 29 | More content: level_1_3.tscn exists with Spawn and Goal; in GameManager.LEVEL_LIST; level select and next-level flow include 1-3; headless run succeeds. |
 | 30 | More content: level_1_4.tscn exists with Spawn and Goal; in GameManager.LEVEL_LIST; level select and next-level flow include 1-4; headless run succeeds. |
-| 31+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 31 | Checkpoints: scenes/world/checkpoint.tscn (Area2D, group "checkpoint"); level.gd tracks last checkpoint and respawns at checkpoint or Spawn; at least one Checkpoint in level_1_1..1_4; touching checkpoint sets respawn; headless run succeeds. |
+| 32+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |

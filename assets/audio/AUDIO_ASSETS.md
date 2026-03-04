@@ -25,6 +25,7 @@ Per `specs/05-ui-audio.md`. Place generated or sourced files here. Playback is w
 | 1-up | `1up.ogg` | Extra life | Celebratory 8-bit 1-up jingle, 0.5–1 second. |
 | Death | `death.ogg` | Player death | Short 8-bit death sound, 0.4 seconds, clear and sad. |
 | Goal | `goal.ogg` | Reach goal | Short 8-bit victory jingle, 0.5–1 second. |
+| Checkpoint | `checkpoint.ogg` | Touch checkpoint | Short 8-bit save/checkpoint ding, 0.2 seconds. |
 
 ---
 
@@ -50,6 +51,7 @@ Per `specs/05-ui-audio.md`. Place generated or sourced files here. Playback is w
   - `AudioManager.play_sfx("1up")` — extra life (100 coins)
   - `AudioManager.play_sfx("death")` — player death
   - `AudioManager.play_sfx("goal")` — reach goal
+  - `AudioManager.play_sfx("checkpoint")` — touch checkpoint (fallback beep if file missing)
   - `AudioManager.play_bgm("overworld")` — level start
 - Once you add files to `assets/audio/sfx/` and `assets/audio/music/` with the filenames above, they will play automatically. No extra wiring needed.
 

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://brick_block" path="res://scenes/blocks/brick.tscn" id="3_brick"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/goomba.tscn" id="4_goomba"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/koopa.tscn" id="5_koopa"]
+[ext_resource type="PackedScene" uid="uid://checkpoint_area" path="res://scenes/world/checkpoint.tscn" id="6_checkpoint"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(2600, 16)
@@ -112,6 +113,9 @@ position = Vector2(2160, 297)
 
 [node name="Goomba9" parent="." instance=ExtResource("4_goomba")]
 position = Vector2(2320, 297)
+
+[node name="Checkpoint" parent="." instance=ExtResource("6_checkpoint")]
+position = Vector2(1300, 288)
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(2584, 260)

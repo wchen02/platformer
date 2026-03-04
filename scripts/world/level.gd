@@ -15,6 +15,8 @@ const LEVEL_COMPLETE_SCENE := preload("res://scenes/ui/level_complete.tscn")
 @export var kill_y: float = 400.0
 
 var _pause_menu: CanvasLayer
+var _has_checkpoint: bool = false
+var _last_checkpoint_position: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -39,6 +41,9 @@ func _ready() -> void:
 	var goal := get_node_or_null("Goal")
 	if goal and goal is Area2D:
 		goal.body_entered.connect(_on_goal_body_entered)
+	for checkpoint in get_tree().get_nodes_in_group("checkpoint"):
+		if checkpoint is Area2D:
+			checkpoint.body_entered.connect(_on_checkpoint_body_entered.bind(checkpoint))
 	AudioManager.play_bgm("overworld")
 
 
@@ -71,12 +76,22 @@ func _on_player_died() -> void:
 	_respawn_player()
 
 
+func _on_checkpoint_body_entered(body: Node2D, checkpoint_node: Area2D) -> void:
+	if body.is_in_group("player"):
+		_has_checkpoint = true
+		_last_checkpoint_position = checkpoint_node.global_position
+		AudioManager.play_sfx("checkpoint")
+
+
 func _respawn_player() -> void:
 	var player := _get_player()
 	var spawn := get_node_or_null("Spawn")
 	if not player or not spawn:
 		return
-	player.global_position = spawn.global_position
+	if _has_checkpoint:
+		player.global_position = _last_checkpoint_position
+	else:
+		player.global_position = spawn.global_position
 	if player is CharacterBody2D:
 		player.velocity = Vector2.ZERO
 	if player.has_method("reset_to_small"):
