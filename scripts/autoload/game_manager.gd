@@ -140,6 +140,31 @@ func _apply_options(cfg: ConfigFile) -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 
+## Apply volume (0..1 linear) and fullscreen, then save. For Options menu (specs/05-ui-audio.md §2.4).
+func apply_and_save_options(volume_linear: float, fullscreen: bool) -> void:
+	if AudioServer.bus_count > 0:
+		var db: float = -80.0 if volume_linear <= 0.0 else linear_to_db(clampf(volume_linear, 0.0, 1.0))
+		AudioServer.set_bus_volume_db(0, db)
+	if fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	save_game()
+
+
+## Current master volume as linear 0..1 (for Options slider).
+func get_volume_linear() -> float:
+	if AudioServer.bus_count <= 0:
+		return 1.0
+	var db: float = AudioServer.get_bus_volume_db(0)
+	return 0.0 if db <= -80.0 else db_to_linear(db)
+
+
+## Whether window is fullscreen (for Options toggle).
+func is_fullscreen() -> bool:
+	return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+
+
 ## Call on level complete or game over. Writes high_score, last_level_unlocked, and optional options.
 func save_game() -> void:
 	# Update high score from current run
@@ -149,7 +174,7 @@ func save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("game", "high_score", _high_score_storage)
 	cfg.set_value("game", "last_level_unlocked", last_level_unlocked)
-	# Persist current options so load can reapply (volume/fullscreen from options menu later)
+	# Persist current options so load can reapply (volume/fullscreen from options menu)
 	var vol_db := 0.0
 	if AudioServer.bus_count > 0:
 		vol_db = AudioServer.get_bus_volume_db(0)

@@ -31,4 +31,5 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 17 | Title screen: scenes/ui/title_screen.tscn exists; main loads title first; key/button starts first level; headless run succeeds. |
 | 18 | Pause menu: scenes/ui/pause_menu.tscn exists; level instances it; Escape opens menu and pauses; Resume/Restart/Quit to Title work; headless run succeeds. |
 | 19 | Persistence: GameManager loads save in _ready (high_score, last_level_unlocked, options); save_game() on level complete and game over; high score shown on game over; user://save.cfg written; headless run succeeds. |
-| 20+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 20 | Options menu: scenes/ui/options_menu.tscn exists; volume slider and fullscreen toggle; GameManager apply_and_save_options / get_volume_linear / is_fullscreen; accessible from title and pause; Back closes overlay; headless run succeeds. |
+| 21+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |

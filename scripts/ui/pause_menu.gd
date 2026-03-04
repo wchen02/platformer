@@ -1,11 +1,12 @@
 extends CanvasLayer
-## Pause menu. Resume / Restart Level / Quit to Title. Per specs/05-ui-audio.md §2.3.
-## Root has process_mode = PROCESS_MODE_WHEN_PAUSED so it receives input while tree is paused.
+## Pause menu. Resume / Restart Level / Options / Quit to Title. Per specs/05-ui-audio.md §2.3, §2.4.
 
 const TITLE_SCREEN_PATH := "res://scenes/ui/title_screen.tscn"
+const OPTIONS_SCENE := preload("res://scenes/ui/options_menu.tscn")
 
 @onready var resume_btn: Button = $PanelContainer/VBox/ResumeButton
 @onready var restart_btn: Button = $PanelContainer/VBox/RestartButton
+@onready var options_btn: Button = $PanelContainer/VBox/OptionsButton
 @onready var quit_btn: Button = $PanelContainer/VBox/QuitButton
 
 
@@ -16,6 +17,8 @@ func _ready() -> void:
 		resume_btn.pressed.connect(_on_resume_pressed)
 	if restart_btn:
 		restart_btn.pressed.connect(_on_restart_pressed)
+	if options_btn:
+		options_btn.pressed.connect(_on_options_pressed)
 	if quit_btn:
 		quit_btn.pressed.connect(_on_quit_pressed)
 
@@ -34,6 +37,12 @@ func _on_resume_pressed() -> void:
 func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _on_options_pressed() -> void:
+	var opt: Node = OPTIONS_SCENE.instantiate()
+	opt.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	add_child(opt)
 
 
 func _on_quit_pressed() -> void:
