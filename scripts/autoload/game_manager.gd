@@ -21,6 +21,7 @@ const LEVEL_LIST: Array[String] = [
 	"res://scenes/world/level_1_3.tscn",
 	"res://scenes/world/level_1_4.tscn",
 	"res://scenes/world/level_1_5.tscn",
+	"res://scenes/world/level_1_6.tscn",
 ]
 
 var lives: int = DEFAULT_LIVES:

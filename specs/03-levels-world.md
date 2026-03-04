@@ -93,7 +93,7 @@ Item type can be set per block instance (e.g. export variable or metadata).
 ### 4.2 Difficulty Curve
 
 - **1-1**: Tutorial-like; few enemies, clear platforms, one or two ? blocks.
-- **Later levels**: More enemies, longer pits, more blocks, tighter timing. No sudden spikes without warning.
+- **Later levels**: Each level should be more difficult than the previous; terrain should be more complicated (more gaps, elevated platforms, pipes, stepped sections, tighter enemy placement). More enemies, longer pits, more blocks, tighter timing. No sudden spikes without warning.
 
 ### 4.3 Secrets (Optional)
 
