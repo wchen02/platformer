@@ -16,6 +16,15 @@ var _direction: float = -1.0  # -1 = left, 1 = right
 func _ready() -> void:
 	velocity.x = _direction * speed
 	add_to_group("enemy")
+	_scale_visual_to_collision()
+
+
+func _scale_visual_to_collision() -> void:
+	var vis := get_node_or_null("Visual") as Sprite2D
+	if vis and vis.texture:
+		var tex_size := vis.texture.get_size()
+		if tex_size.x > 0 and tex_size.y > 0:
+			vis.scale = Vector2(16, 14) / tex_size
 
 
 func _physics_process(delta: float) -> void:

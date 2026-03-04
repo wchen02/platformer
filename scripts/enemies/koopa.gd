@@ -19,7 +19,16 @@ var _dead: bool = false
 
 func _ready() -> void:
 	add_to_group("enemy")
+	_scale_visual_to_collision()
 	velocity.x = _direction * walk_speed
+
+
+func _scale_visual_to_collision() -> void:
+	var vis := get_node_or_null("Visual") as Sprite2D
+	if vis and vis.texture:
+		var tex_size := vis.texture.get_size()
+		if tex_size.x > 0 and tex_size.y > 0:
+			vis.scale = Vector2(16, 20) / tex_size
 
 
 func _physics_process(delta: float) -> void:

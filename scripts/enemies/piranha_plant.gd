@@ -17,6 +17,7 @@ var _dead: bool = false
 
 func _ready() -> void:
 	add_to_group("enemy")
+	_scale_visual_to_collision()
 	_y_hidden = global_position.y
 	_y_emerged = _y_hidden - emerge_height
 	# Start hidden; wait then emerge
@@ -25,6 +26,14 @@ func _ready() -> void:
 	set_collision_layer_value(3, false)
 	set_collision_mask_value(0, false)
 	set_collision_mask_value(4, false)
+
+
+func _scale_visual_to_collision() -> void:
+	var vis := get_node_or_null("Visual") as Sprite2D
+	if vis and vis.texture:
+		var tex_size := vis.texture.get_size()
+		if tex_size.x > 0 and tex_size.y > 0:
+			vis.scale = Vector2(16, 32) / tex_size
 
 
 func _physics_process(delta: float) -> void:

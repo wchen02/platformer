@@ -49,3 +49,4 @@ Or: `GODOT_HEADLESS=1 godot --path . --headless --quit-after 3` (or `godot4`). S
 | 35+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
 | Level design | Coins: placed on ground/terrain (not floating); checkpoints: placed where there is solid ground below (no empty gap). Level 1-1: coins on GroundLeft/GroundMid/GroundRight or elevated platform; checkpoint on GroundMid. |
 | Enemy movement | Goomba and Koopa: check edges/walls after move_and_slide(); set velocity after turn so next frame moves correctly; wall_turn_nudge (e.g. 4 px) when turning at wall to avoid getting stuck; headless run succeeds. |
+| Enemy sprite scale | All enemies (Goomba, Koopa, Spiny, Piranha Plant): Visual Sprite2D scaled in _ready to match collision size (16×14, 16×20, 16×14, 16×32) so sprites display at correct in-game size regardless of texture resolution; headless run succeeds. |
