@@ -70,6 +70,34 @@ def write_arpeggio(path: str, duration_sec: float, freqs: list[float]) -> None:
         w.writeframes(struct.pack(f"<{n}h", *data))
 
 
+def write_bgm_loop(path: str, duration_sec: float, freqs_sequence: list[tuple[float, float]]) -> None:
+    """Write a short BGM loop: list of (freq_hz, duration_sec). Quiet, no harsh envelope."""
+    n = int(SAMPLE_RATE * duration_sec)
+    data = []
+    pos = 0.0
+    amp_bgm = 0.12
+    for (freq, seg_dur) in freqs_sequence:
+        seg_samples = int(SAMPLE_RATE * seg_dur)
+        for i in range(seg_samples):
+            t = (pos + i) / SAMPLE_RATE
+            s = math.sin(2 * math.pi * freq * t) * amp_bgm
+            sample = int(s * 32767)
+            data.append(max(-32768, min(32767, sample)))
+        pos += seg_dur
+    # pad or trim to exact duration
+    current = len(data)
+    target = int(SAMPLE_RATE * duration_sec)
+    if current < target:
+        data.extend([0] * (target - current))
+    else:
+        data = data[:target]
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SAMPLE_RATE)
+        w.writeframes(struct.pack(f"<{len(data)}h", *data))
+
+
 def main() -> None:
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sfx_dir = os.path.join(root, "assets", "audio", "sfx")
@@ -89,8 +117,24 @@ def main() -> None:
     write_arpeggio(os.path.join(sfx_dir, "goal.wav"), 0.65, [523, 659, 784, 1047])
     write_wav(os.path.join(sfx_dir, "shoot.wav"), 0.12, 400, "short")
 
+    # BGM: overworld and title (loopable placeholder melodies)
+    overworld_melody = [
+        (392, 0.4), (392, 0.4), (440, 0.4), (523, 0.4),
+        (440, 0.4), (523, 0.4), (587, 0.5), (523, 0.4),
+        (392, 0.4), (440, 0.4), (523, 0.4), (440, 0.4),
+        (392, 0.4), (523, 0.4), (440, 0.5), (392, 0.5),
+    ]
+    total_overworld = sum(d for _, d in overworld_melody)
+    write_bgm_loop(os.path.join(music_dir, "overworld.wav"), total_overworld, overworld_melody)
+    title_melody = [(330, 0.5), (392, 0.5), (440, 0.6), (392, 0.5)]
+    write_bgm_loop(os.path.join(music_dir, "title.wav"), sum(d for _, d in title_melody), title_melody)
+
     print("Placeholder SFX written to assets/audio/sfx/")
     for f in sorted(os.listdir(sfx_dir)):
+        if f.endswith(".wav"):
+            print(f"  {f}")
+    print("Placeholder BGM written to assets/audio/music/")
+    for f in sorted(os.listdir(music_dir)):
         if f.endswith(".wav"):
             print(f"  {f}")
 

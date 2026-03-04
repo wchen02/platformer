@@ -2,7 +2,7 @@
 
 Per `specs/05-ui-audio.md`. Place generated or sourced files here. Playback is wired via **AudioManager** autoload; if a file is missing, that sound is simply skipped (no crash).
 
-**Placeholder SFX:** The project includes procedurally generated placeholder WAV files in `assets/audio/sfx/` (jump, stomp, bump, break, coin, powerup, 1up, death, goal, shoot). To regenerate them, run from project root: `python3 tools/generate_placeholder_sfx.py`. Replace with real SFX when ready.
+**Placeholder SFX:** The project includes procedurally generated placeholder WAV files in `assets/audio/sfx/` (jump, stomp, bump, break, coin, powerup, 1up, death, goal, shoot). **Placeholder BGM:** `assets/audio/music/` has overworld.wav and title.wav (short loopable melodies). AudioManager plays .ogg or .wav for BGM. To regenerate all placeholders, run from project root: `python3 tools/generate_placeholder_sfx.py`. Replace with real SFX/BGM when ready.
 
 ## Paths
 

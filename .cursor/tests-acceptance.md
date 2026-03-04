@@ -38,4 +38,6 @@ Or: `godot --path . --headless --quit-after 3` (or `godot4`). Success = exit cod
 | 24 | Level select: scenes/ui/level_select.tscn; list from GameManager.LEVEL_LIST; locked vs unlocked (last_level_unlocked); select level → load level (reset); Back → title; title and pause have Level Select; headless run succeeds. |
 | 25 | Quality gate blocking: player has jump_buffer_time (0.08–0.13) and consumes buffer on land; invincibility after respawn/hit (start_invincibility, 2–3 s); variable jump height (reduced gravity while rising + jump held); level calls start_invincibility after respawn; big/fire hit → power-down + invincibility; headless run succeeds. |
 | 26 | Quality gate high: player collision_mask includes one_way (layer 2, e.g. mask 14); every level sets limit_left/limit_right (and top/bottom); headless run succeeds. |
-| 27+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |
+| 27 | Placeholder SFX in assets/audio/sfx/ (jump, stomp, bump, break, coin, powerup, 1up, death, goal, shoot); headless run succeeds. |
+| 28 | Placeholder BGM: AudioManager play_bgm tries .ogg then .wav; assets/audio/music/ has overworld.wav and title.wav; level and title play BGM when files present; headless run succeeds. |
+| 29+ | See `.cursor/commands/next.md` §6 Blackbox test and fix. |

@@ -39,18 +39,24 @@ func play_sfx(name: String) -> void:
 		player.play()
 
 
-## Play BGM by filename (e.g. "overworld"). Stops current BGM first. No-op if file missing.
+## Play BGM by filename (e.g. "overworld"). Tries .ogg then .wav. Stops current BGM first. No-op if file missing.
 func play_bgm(name: String) -> void:
 	if name.is_empty():
 		return
 	var path_ogg := MUSIC_PATH + name + ".ogg"
-	if not ResourceLoader.exists(path_ogg):
+	var path_wav := MUSIC_PATH + name + ".wav"
+	var path_to_use := ""
+	if ResourceLoader.exists(path_ogg):
+		path_to_use = path_ogg
+	elif ResourceLoader.exists(path_wav):
+		path_to_use = path_wav
+	if path_to_use.is_empty():
 		return
 	stop_bgm()
-	var stream := load(path_ogg) as AudioStream
+	var stream := load(path_to_use) as AudioStream
 	if stream == null:
 		return
-	_current_bgm_path = path_ogg
+	_current_bgm_path = path_to_use
 	_bgm_player.stream = stream
 	_bgm_player.play()
 
