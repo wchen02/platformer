@@ -81,6 +81,8 @@ func _respawn_player() -> void:
 		player.velocity = Vector2.ZERO
 	if player.has_method("reset_to_small"):
 		player.reset_to_small()
+	if player.has_method("start_invincibility"):
+		player.start_invincibility()
 
 
 func _on_goal_body_entered(body: Node2D) -> void:

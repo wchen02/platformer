@@ -13,12 +13,19 @@ signal power_changed(state: String)
 @export var jump_velocity: float = -300.0
 @export var terminal_velocity: float = 450.0
 @export var coyote_time: float = 0.12
+## Jump buffer: if jump pressed slightly before landing, queue one jump (spec 01 §2.2; quality gate E#1).
+@export var jump_buffer_time: float = 0.1
+## Invincibility duration after respawn or power-down (spec 01 §9; quality gate E#2).
+@export var invincibility_duration: float = 2.5
 ## Head bump upward speed when hitting block from below (spec 01 §4.2).
 @export var head_bump_velocity: float = -120.0
 ## Bounce upward when stomping an enemy (spec 02 §2.1).
 @export var stomp_bounce_velocity: float = -220.0
 
 var _coyote_timer: float = 0.0
+var _jump_buffer_timer: float = 0.0
+## When > 0, enemy contact does not damage (respawn/hit invincibility; quality gate E#2).
+var _invincibility_timer: float = 0.0
 var _facing_right: bool = true
 ## "small", "big", or "fire" per spec 02 §1.2; fire can shoot fireballs.
 var _power_state: String = "small"
@@ -33,9 +40,23 @@ var _fireball_scene: PackedScene = preload("res://scenes/projectiles/fireball.ts
 
 
 func _physics_process(delta: float) -> void:
-	# Gravity (spec 01 §2.3)
+	# Jump buffer consume: decrement each frame (quality gate E#1)
+	if _jump_buffer_timer > 0:
+		_jump_buffer_timer -= delta
+		if _jump_buffer_timer < 0:
+			_jump_buffer_timer = 0
+	# Invincibility timer (quality gate E#2)
+	if _invincibility_timer > 0:
+		_invincibility_timer -= delta
+		if _invincibility_timer < 0:
+			_invincibility_timer = 0
+
+	# Gravity (spec 01 §2.3); variable jump height: reduced gravity while rising and jump held (spec 01 §2.2; quality gate E#3)
+	var grav_scale := 1.0
+	if not is_on_floor() and velocity.y < 0 and (Input.is_action_pressed("ui_accept") or Input.is_action_pressed("ui_up")):
+		grav_scale = 0.5
 	if not is_on_floor():
-		velocity.y = move_toward(velocity.y, terminal_velocity, gravity_amount * delta)
+		velocity.y = move_toward(velocity.y, terminal_velocity, gravity_amount * grav_scale * delta)
 	else:
 		_coyote_timer = coyote_time
 
@@ -48,7 +69,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, accel * delta)
 
-	# Jump (spec 01 §2.2; coyote time for v1)
+	# Jump (spec 01 §2.2; coyote time + jump buffer — quality gate E#1)
 	if Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up"):
 		if is_on_floor():
 			velocity.y = jump_velocity
@@ -57,6 +78,13 @@ func _physics_process(delta: float) -> void:
 			velocity.y = jump_velocity
 			_coyote_timer = 0
 			AudioManager.play_sfx("jump")
+		else:
+			_jump_buffer_timer = jump_buffer_time
+	# Consume jump buffer when landing
+	if is_on_floor() and _jump_buffer_timer > 0:
+		velocity.y = jump_velocity
+		_jump_buffer_timer = 0
+		AudioManager.play_sfx("jump")
 
 	if not is_on_floor() and _coyote_timer > 0:
 		_coyote_timer -= delta
@@ -129,12 +157,18 @@ func _check_enemy_damage() -> void:
 			if collider.has_method("hit_by_fireball"):
 				collider.hit_by_fireball()
 			return
+		# Respawn/hit invincibility: no damage (quality gate E#2)
+		if _invincibility_timer > 0:
+			return
 		# Koopa shell idle: kick shell instead of taking damage (spec 02 §2.3)
 		if collider.has_method("is_shell_idle") and collider.is_shell_idle():
 			if collider.has_method("kick_shell"):
 				collider.kick_shell(self)
 			return
-		# Side contact with living enemy -> damage (spec 02 §2.1)
+		# Side contact with living enemy -> damage or power-down (spec 02 §2.1; quality gate E#2)
+		if is_big() or is_fire():
+			_power_down()
+			return
 		died.emit()
 		return
 
@@ -232,3 +266,14 @@ func reset_to_small() -> void:
 		poly.push_back(Vector2(-7, 8))
 		visual_node.polygon = poly
 	power_changed.emit("small")
+
+
+## Start invincibility after respawn or power-down (spec 01 §9; quality gate E#2).
+func start_invincibility() -> void:
+	_invincibility_timer = invincibility_duration
+
+
+## Power-down on hit when big/fire: become small and brief invincibility (spec 02 §1.2; quality gate E#7).
+func _power_down() -> void:
+	start_invincibility()
+	reset_to_small()

@@ -13,11 +13,12 @@ This folder contains the full design and technical specifications for a Super Ma
 | **[04-technical-godot.md](04-technical-godot.md)** | Godot version, project structure, scenes, physics layers, groups, signals, export |
 | **[05-ui-audio.md](05-ui-audio.md)** | HUD, menus (title, pause, game over, level complete), SFX, BGM, persistence |
 | **[06-implementation-next.md](06-implementation-next.md)** | Mapping of /next command steps to spec sections; path and naming conventions |
+| **[07-quality-gate.md](07-quality-gate.md)** | Quality Gate audit: acceptance checklist (A), QA plan (B), fun rubric (C), tuning targets (D), red flags and fixes (E), build hygiene (F). Use with /next to fix issues. |
 
 ## How to Use
 
 1. **Before coding**: Read 00 (overview) and 04 (technical) to understand scope and project layout.
-2. **Using /next**: Use 06 (implementation-next) to see which spec sections apply to each step and the canonical paths (e.g. `scenes/main.tscn`, `scenes/world/level_1_1.tscn`).
+2. **Using /next**: Use 06 (implementation-next) to see which spec sections apply to each step and the canonical paths (e.g. `scenes/main.tscn`, `scenes/world/level_1_1.tscn`). Use 07 (quality-gate) to fix red flags and meet acceptance criteria.
 3. **Implementing gameplay**: Follow 01 (mechanics) and 02 (characters/enemies) for movement, collisions, and behavior.
 4. **Building levels**: Use 03 (levels/world) for tile layers, object placement, and design rules. Level scenes live under `scenes/world/` (e.g. `level_1_1.tscn`).
 5. **Polish**: Use 05 (UI/audio) for HUD, menus, sounds, and music.
