@@ -3,6 +3,7 @@ extends Node2D
 ## Instances player at Spawn on ready. Step 6 will use limit_left/limit_right when camera is added.
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
+const HUD_SCENE := preload("res://scenes/ui/hud.tscn")
 
 @export var limit_left: int = 0
 @export var limit_right: int = 800
@@ -14,6 +15,8 @@ const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 
 func _ready() -> void:
 	GameManager.set_current_level(get_tree().current_scene.scene_file_path)
+	var hud := HUD_SCENE.instantiate()
+	add_child(hud)
 	var spawn := get_node_or_null("Spawn")
 	if spawn:
 		var player := PLAYER_SCENE.instantiate()
