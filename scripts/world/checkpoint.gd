@@ -1,5 +1,5 @@
-extends Area2D
-## Checkpoint area: level script connects body_entered and sets respawn position.
+extends Node2D
+## Checkpoint marker: invisible, no collision. Level triggers on progress (player x passes this x).
 ## Per specs/03-levels-world.md: optional checkpoint for longer levels.
 
 func _ready() -> void:
