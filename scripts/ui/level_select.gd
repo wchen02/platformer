@@ -22,6 +22,18 @@ func _build_level_buttons() -> void:
 	gen_btn.text = "Generated level (random)"
 	gen_btn.pressed.connect(_on_generated_level_pressed)
 	list.add_child(gen_btn)
+	# Buttons for saved generated levels (e.g. from tools/generate_level.sh)
+	var generated_paths: Array[String] = _get_generated_level_paths()
+	for path in generated_paths:
+		var btn: Button = Button.new()
+		var name_for_label: String = path.get_file().get_basename()
+		# generated_level_100 -> "Generated 100", generated_level -> "Generated"
+		if name_for_label.begins_with("generated_level_"):
+			btn.text = "Generated " + name_for_label.substr(16)
+		else:
+			btn.text = name_for_label
+		btn.pressed.connect(_on_level_pressed.bind(path))
+		list.add_child(btn)
 	var unlocked: int = GameManager.last_level_unlocked if GameManager else 0
 	var levels: Array = GameManager.LEVEL_LIST if GameManager else []
 	for i in levels.size():
@@ -32,6 +44,22 @@ func _build_level_buttons() -> void:
 		btn.disabled = (i > unlocked)
 		btn.pressed.connect(_on_level_pressed.bind(path))
 		list.add_child(btn)
+
+
+func _get_generated_level_paths() -> Array[String]:
+	var out: Array[String] = []
+	var dir := DirAccess.open("res://scenes/world/")
+	if not dir:
+		return out
+	dir.list_dir_begin()
+	var file_name := dir.get_next()
+	while file_name != "":
+		if not dir.current_is_dir() and file_name.begins_with("generated_level") and file_name.ends_with(".tscn"):
+			out.append("res://scenes/world/" + file_name)
+		file_name = dir.get_next()
+	dir.list_dir_end()
+	out.sort()
+	return out
 
 
 func _path_to_level_name(path: String) -> String:
