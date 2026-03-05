@@ -107,12 +107,14 @@ position = Vector2(600, 672)
 
 [node name="QuestionBlock3" parent="." instance=ExtResource("2_question")]
 position = Vector2(2400, 864)
+spawn_item = "star"
 
 [node name="Brick3" parent="." instance=ExtResource("3_brick")]
 position = Vector2(2040, 816)
 
 [node name="QuestionBlock4" parent="." instance=ExtResource("2_question")]
 position = Vector2(3840, 864)
+spawn_item = "1up"
 
 [node name="Brick4" parent="." instance=ExtResource("3_brick")]
 position = Vector2(2040, 720)

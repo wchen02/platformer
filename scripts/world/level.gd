@@ -15,6 +15,7 @@ const LEVEL_COMPLETE_SCENE := preload("res://scenes/ui/level_complete.tscn")
 @export var kill_y: float = 400.0
 
 var _pause_menu: CanvasLayer
+var _hud: CanvasLayer
 var _has_checkpoint: bool = false
 var _last_checkpoint_position: Vector2 = Vector2.ZERO
 ## Rightmost checkpoint x we've passed; progress-based (no collision).
@@ -25,6 +26,7 @@ func _ready() -> void:
 	var path := get_tree().current_scene.scene_file_path
 	GameManager.set_current_level(path)
 	var hud := HUD_SCENE.instantiate()
+	_hud = hud
 	add_child(hud)
 	_pause_menu = PAUSE_MENU_SCENE.instantiate()
 	add_child(_pause_menu)
@@ -35,6 +37,9 @@ func _ready() -> void:
 		player.global_position = spawn.global_position
 		if player.has_signal("died"):
 			player.died.connect(_on_player_died)
+		if player.has_signal("power_changed") and _hud.has_method("set_power_state"):
+			player.power_changed.connect(_hud.set_power_state)
+			_hud.set_power_state("small")
 		var camera := player.get_node_or_null("Camera2D")
 		if camera:
 			camera.limit_left = limit_left

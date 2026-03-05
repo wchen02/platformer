@@ -6,6 +6,8 @@ extends CanvasLayer
 @onready var score_label: Label = $MarginContainer/VBox/ScoreLabel
 @onready var coins_label: Label = $MarginContainer/VBox/CoinsLabel
 @onready var world_label: Label = $MarginContainer/VBox/WorldLabel
+@onready var power_icon: Label = $MarginContainer/VBox/PowerStateRow/PowerIcon
+@onready var shoot_hint: Label = $MarginContainer/VBox/PowerStateRow/ShootHint
 
 
 func _ready() -> void:
@@ -45,3 +47,19 @@ func _update_world() -> void:
 			world_label.text = "WORLD %s" % rest.replace("_", "-")
 		else:
 			world_label.text = "LEVEL %s" % name_part
+
+
+## Called when player power state changes (small/big/fire). Shows power icon and shoot hint when fire.
+func set_power_state(state: String) -> void:
+	if power_icon:
+		match state:
+			"small":
+				power_icon.text = "POWER: Small"
+			"big":
+				power_icon.text = "POWER: Big"
+			"fire":
+				power_icon.text = "POWER: Fire"
+			_:
+				power_icon.text = "POWER: %s" % state
+	if shoot_hint:
+		shoot_hint.visible = (state == "fire")

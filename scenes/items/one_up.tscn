@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://one_up01"]
+
+[ext_resource type="Script" path="res://scripts/items/one_up.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/mushroom.png" id="2_texture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(42, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(48, 48)
+
+[node name="OneUp" type="CharacterBody2D" groups=["powerup"]]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+centered = true
+modulate = Color(0.35, 1, 0.35, 1)
+
+[node name="CollectArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+monitoring = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectArea"]
+shape = SubResource("RectangleShape2D_area")

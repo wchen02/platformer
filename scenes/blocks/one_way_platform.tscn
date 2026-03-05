@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://one_way_platform"]
+
+[ext_resource type="Texture2D" path="res://assets/art/tiles/ground.png" id="1_ground"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(192, 32)
+
+[node name="OneWayPlatform" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+one_way_collision = true
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_ground")
+centered = true
+scale = Vector2(2.0, 0.5)

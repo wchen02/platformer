@@ -15,7 +15,7 @@ anchor_right = 0.0
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 220.0
-offset_bottom = 140.0
+offset_bottom = 165.0
 grow_horizontal = 2
 
 [node name="VBox" type="VBoxContainer" parent="MarginContainer"]
@@ -45,3 +45,20 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.95, 0.9, 1)
 theme_override_font_sizes/font_size = 18
 text = "COINS × 00"
+
+[node name="PowerStateRow" type="HBoxContainer" parent="MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PowerIcon" type="Label" parent="MarginContainer/VBox/PowerStateRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "POWER: Small"
+
+[node name="ShootHint" type="Label" parent="MarginContainer/VBox/PowerStateRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.85, 0.5, 1)
+theme_override_font_sizes/font_size = 12
+text = "(X Shoot)"

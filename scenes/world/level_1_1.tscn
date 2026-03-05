@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://level1_1"]
+[gd_scene load_steps=17 format=3 uid="uid://level1_1"]
 
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://level_background" path="res://scenes/world/level_background.tscn" id="1_bg"]
@@ -11,9 +11,13 @@
 [ext_resource type="Texture2D" path="res://assets/art/tiles/goal_flag.png" id="8_goal_tex"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/ground.png" id="9_ground"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/pipe.png" id="10_pipe"]
+[ext_resource type="PackedScene" uid="uid://hidden_block" path="res://scenes/blocks/hidden_block.tscn" id="11_hidden"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_intro"]
+size = Vector2(400, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_left"]
-size = Vector2(1140, 96)
+size = Vector2(708, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_mid"]
 size = Vector2(2208, 96)
@@ -40,8 +44,21 @@ kill_y = 1200.0
 
 [node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
 
+[node name="GroundIntro" type="StaticBody2D" parent="."]
+position = Vector2(200, 960)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundIntro"]
+shape = SubResource("RectangleShape2D_ground_intro")
+
+[node name="Visual" type="Sprite2D" parent="GroundIntro"]
+texture = ExtResource("9_ground")
+centered = true
+scale = Vector2(4.16667, 1.0)
+
 [node name="GroundLeft" type="StaticBody2D" parent="."]
-position = Vector2(570, 960)
+position = Vector2(786, 960)
 collision_layer = 2
 collision_mask = 0
 
@@ -51,7 +68,7 @@ shape = SubResource("RectangleShape2D_ground_left")
 [node name="Visual" type="Sprite2D" parent="GroundLeft"]
 texture = ExtResource("9_ground")
 centered = true
-scale = Vector2(11.875, 1.0)
+scale = Vector2(7.375, 1.0)
 
 [node name="GroundMid" type="StaticBody2D" parent="."]
 position = Vector2(2436, 960)
@@ -126,6 +143,14 @@ position = Vector2(600, 864)
 position = Vector2(768, 864)
 spawn_item = "mushroom"
 
+[node name="QuestionBlockFireFlower" parent="." instance=ExtResource("2_question")]
+position = Vector2(936, 864)
+spawn_item = "fire_flower"
+
+[node name="HiddenBlock1" parent="." instance=ExtResource("11_hidden")]
+position = Vector2(416, 768)
+spawn_item = "mushroom"
+
 [node name="Brick" parent="." instance=ExtResource("3_brick")]
 position = Vector2(1050, 768)
 
@@ -160,7 +185,7 @@ position = Vector2(6000, 768)
 position = Vector2(3396, 720)
 
 [node name="Goomba" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(840, 891)
+position = Vector2(500, 891)
 
 [node name="Goomba2" parent="." instance=ExtResource("4_goomba")]
 position = Vector2(1500, 891)
