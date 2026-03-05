@@ -186,7 +186,7 @@ position = Vector2(840, 288)
 position = Vector2(1000, 288)
 
 [node name="PiranhaPlant" parent="." instance=ExtResource("11_piranha")]
-position = Vector2(1120, 312)
+position = Vector2(1120, 248)
 
 [node name="QuestionBlock5" parent="." instance=ExtResource("2_question")]
 position = Vector2(1280, 288)
@@ -195,7 +195,7 @@ position = Vector2(1280, 288)
 position = Vector2(1440, 288)
 
 [node name="PiranhaPlant2" parent="." instance=ExtResource("11_piranha")]
-position = Vector2(1560, 312)
+position = Vector2(1560, 248)
 
 [node name="QuestionBlock6" parent="." instance=ExtResource("2_question")]
 position = Vector2(1680, 288)

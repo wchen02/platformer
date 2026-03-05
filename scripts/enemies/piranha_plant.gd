@@ -18,9 +18,11 @@ var _dead: bool = false
 func _ready() -> void:
 	add_to_group("enemy")
 	_scale_visual_to_collision()
-	_y_hidden = global_position.y
-	_y_emerged = _y_hidden - emerge_height
-	# Start hidden; wait then emerge
+	# Level position = where plant should be when surfaced above ground (emerged).
+	_y_emerged = global_position.y
+	_y_hidden = _y_emerged + emerge_height  # Hidden = inside pipe (below)
+	# Start hidden (inside pipe); wait then emerge
+	global_position.y = _y_hidden
 	_timer = hide_duration * 0.5
 	# Collision off until first emerge
 	set_collision_layer_value(3, false)
