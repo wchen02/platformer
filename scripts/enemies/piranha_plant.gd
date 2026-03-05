@@ -1,16 +1,32 @@
 extends CharacterBody2D
-## Piranha Plant: emerges from pipe on timer; fireball or stomp kills. Damages player on contact when emerged.
+## Piranha Plant: emerges from pipe on timer; fireball or stomp kills. Damages player on contact when up.
+## Four-phase cycle (Super Mario style): HIDDEN -> EMERGING -> UP -> HIDING -> repeat.
 ## Per specs/02-characters-enemies.md §2.4 (Piranha Plant).
 
+enum State {
+	HIDDEN,
+	EMERGING,
+	UP,
+	HIDING
+}
+
 @export var emerge_height: float = 32.0
-@export var emerge_duration: float = 2.0
-@export var hide_duration: float = 2.0
+## Seconds the plant stays visible at the top before going down.
+@export var up_duration: float = 2.0
+## Seconds to stay hidden (in pipe) before each emerge (after first cycle).
+@export var hide_duration: float = 0.5
+## Seconds to stay hidden before first emerge.
+@export var initial_hide_time: float = 0.5
+## Duration of the animation from pipe to top.
+@export var emerge_anim_duration: float = 0.3
+## Duration of the animation from top to pipe.
+@export var hide_anim_duration: float = 0.3
 @export var stomp_score: int = 100
 @export var death_delay: float = 0.3
 
 var _y_hidden: float = 0.0
 var _y_emerged: float = 0.0
-var _emerged: bool = false
+var _state: State = State.HIDDEN
 var _timer: float = 0.0
 var _dead: bool = false
 
@@ -18,16 +34,12 @@ var _dead: bool = false
 func _ready() -> void:
 	add_to_group("enemy")
 	_scale_visual_to_collision()
-	# Level position = where plant should be when surfaced above ground (emerged).
 	_y_emerged = global_position.y
-	_y_hidden = _y_emerged + emerge_height  # Hidden = inside pipe (below)
-	# Start hidden (inside pipe); wait then emerge
+	_y_hidden = _y_emerged + emerge_height
 	global_position.y = _y_hidden
-	_timer = hide_duration * 0.5
-	# Collision off until first emerge
-	set_collision_layer_value(3, false)
-	set_collision_mask_value(0, false)
-	set_collision_mask_value(4, false)
+	_state = State.HIDDEN
+	_timer = initial_hide_time
+	_set_collision_enabled(false)
 
 
 func _scale_visual_to_collision() -> void:
@@ -38,32 +50,47 @@ func _scale_visual_to_collision() -> void:
 			vis.scale = Vector2(16, 32) / tex_size
 
 
+func _set_collision_enabled(enabled: bool) -> void:
+	set_collision_layer_value(3, enabled)
+	set_collision_mask_value(0, enabled)
+	set_collision_mask_value(4, enabled)
+
+
 func _physics_process(delta: float) -> void:
 	if _dead:
 		return
 	velocity = Vector2.ZERO
 	_timer -= delta
-	if _emerged:
-		if _timer <= 0:
-			_emerged = false
-			_timer = hide_duration
-	else:
-		if _timer <= 0:
-			_emerged = true
-			_timer = emerge_duration
-	# Lerp position for smooth emerge/hide
-	var t: float
-	if _emerged:
-		t = 1.0 - (_timer / emerge_duration) if emerge_duration > 0 else 1.0
-	else:
-		t = 1.0 - (_timer / hide_duration) if hide_duration > 0 else 0.0
-	global_position.y = lerpf(_y_hidden, _y_emerged, t)
-	# Only collide when emerged so player can pass when it's down
-	set_collision_layer_value(3, _emerged)
-	set_collision_mask_value(0, _emerged)
-	set_collision_mask_value(4, _emerged)
-	if _emerged:
-		_check_overlap_player()
+
+	match _state:
+		State.HIDDEN:
+			global_position.y = _y_hidden
+			if _timer <= 0:
+				_state = State.EMERGING
+				_timer = emerge_anim_duration
+
+		State.EMERGING:
+			var t_emerge := 1.0 - (_timer / emerge_anim_duration) if emerge_anim_duration > 0 else 1.0
+			global_position.y = lerpf(_y_hidden, _y_emerged, t_emerge)
+			if _timer <= 0:
+				_state = State.UP
+				_timer = up_duration
+				_set_collision_enabled(true)
+
+		State.UP:
+			global_position.y = _y_emerged
+			_check_overlap_player()
+			if _timer <= 0:
+				_state = State.HIDING
+				_timer = hide_anim_duration
+				_set_collision_enabled(false)
+
+		State.HIDING:
+			var t_hide := 1.0 - (_timer / hide_anim_duration) if hide_anim_duration > 0 else 1.0
+			global_position.y = lerpf(_y_emerged, _y_hidden, t_hide)
+			if _timer <= 0:
+				_state = State.HIDDEN
+				_timer = hide_duration
 
 
 func _check_overlap_player() -> void:
@@ -83,11 +110,11 @@ func _check_overlap_player() -> void:
 			return
 
 
-## Called by player stomp or fireball/shell.
+## Called by player stomp or fireball/shell. Only kill when fully up.
 func stomped() -> void:
 	if _dead:
 		return
-	if not _emerged:
+	if _state != State.UP:
 		return
 	_dead = true
 	GameManager.add_score(stomp_score)
@@ -105,5 +132,5 @@ func is_defeated() -> bool:
 
 
 func hit_by_fireball() -> void:
-	if _emerged:
+	if _state == State.UP:
 		stomped()
