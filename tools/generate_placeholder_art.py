@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Generate placeholder PNG sprites for the platformer. No external deps. Run from project root.
-Output: assets/art/characters/, tiles/, items/, ui/ — 16x16 and 32x32 per specs."""
+
+Targets gameplay visuals (player, enemies, terrain, items) at 3x resolution (48x48, 96x96, etc.)
+for more detailed sprites and better visuals. UI assets stay minimal. Paths per specs/04-technical-godot.md.
+Output: assets/art/characters/, tiles/, items/, ui/."""
 
 import os
 import struct
@@ -71,6 +74,91 @@ def paste(dest: list[bytes], src: list[bytes], dx: int, dy: int) -> None:
         dest[dy + y] = bytes(row)
 
 
+def darken(c: bytes, factor: float) -> bytes:
+    """Return rgba bytes darkened by factor (0=black, 1=unchanged)."""
+    r, g, b, a = c[0], c[1], c[2], c[3]
+    return bytes([max(0, int(r * factor)), max(0, int(g * factor)), max(0, int(b * factor)), a])
+
+
+def lighten(c: bytes, factor: float) -> bytes:
+    """Return rgba bytes lightened toward white; factor 0=unchanged, 1=white."""
+    r, g, b, a = c[0], c[1], c[2], c[3]
+    def blend(v: int) -> int:
+        return min(255, int(v + (255 - v) * factor))
+    return bytes([blend(r), blend(g), blend(b), a])
+
+
+# Gameplay palette: consistent colors for characters, tiles, items (used by scenes/player, scenes/enemies, etc.)
+class Pal:
+    # Player
+    cap = rgba(200, 60, 60)
+    cap_dark = rgba(160, 40, 40)
+    cap_highlight = rgba(255, 100, 100)
+    skin = rgba(255, 220, 180)
+    skin_shadow = rgba(220, 180, 140)
+    skin_highlight = rgba(255, 235, 210)
+    overalls = rgba(40, 80, 200)
+    overalls_stripe = rgba(255, 255, 255)
+    overalls_shadow = rgba(30, 60, 160)
+    shoe = rgba(60, 40, 30)
+    shoe_dark = rgba(40, 25, 20)
+    eye = rgba(30, 20, 15)
+    # Enemies
+    goomba_brown = rgba(140, 70, 40)
+    goomba_brown_dark = rgba(100, 50, 25)
+    goomba_eye = rgba(40, 25, 15)
+    goomba_belly = rgba(100, 55, 35)
+    koopa_shell = rgba(60, 160, 60)
+    koopa_shell_dark = rgba(40, 120, 40)
+    koopa_shell_light = rgba(100, 200, 100)
+    koopa_body = rgba(50, 140, 50)
+    koopa_leg = rgba(80, 50, 30)
+    spiny_shell = rgba(120, 90, 70)
+    spiny_shell_dark = rgba(80, 60, 50)
+    spiny_shell_light = rgba(160, 130, 100)
+    spiny_spine = rgba(60, 45, 35)
+    piranha_stem = rgba(40, 120, 50)
+    piranha_stem_dark = rgba(30, 90, 40)
+    piranha_head = rgba(50, 140, 60)
+    piranha_mouth = rgba(180, 50, 50)
+    piranha_mouth_dark = rgba(140, 30, 30)
+    # Tiles
+    qblock_fill = rgba(220, 180, 80)
+    qblock_border = rgba(180, 140, 40)
+    qblock_highlight = rgba(255, 230, 160)
+    qblock_shadow = rgba(140, 110, 50)
+    brick_fill = rgba(180, 80, 70)
+    brick_border = rgba(120, 50, 45)
+    brick_mortar = rgba(100, 45, 40)
+    brick_highlight = rgba(200, 100, 90)
+    ground_grass = rgba(100, 140, 80)
+    ground_grass_dark = rgba(60, 90, 50)
+    ground_dirt = rgba(80, 120, 60)
+    ground_line = rgba(50, 75, 40)
+    pipe_green = rgba(30, 140, 50)
+    pipe_green_dark = rgba(20, 100, 35)
+    pipe_stripe = rgba(25, 120, 45)
+    hills_green = rgba(70, 130, 70)
+    goal_pole = rgba(180, 160, 100)
+    goal_pole_shine = rgba(220, 200, 140)
+    goal_flag = rgba(220, 50, 50)
+    goal_flag_shadow = rgba(180, 30, 30)
+    # Items
+    coin_gold = rgba(255, 210, 50)
+    coin_highlight = rgba(255, 240, 180)
+    coin_shadow = rgba(180, 140, 30)
+    mushroom_cap = rgba(200, 50, 50)
+    mushroom_cap_dark = rgba(160, 30, 30)
+    mushroom_cap_spot = rgba(255, 100, 100)
+    mushroom_stem = rgba(255, 230, 200)
+    mushroom_stem_shadow = rgba(220, 200, 170)
+    fire_flower_center = rgba(255, 100, 30)
+    fire_flower_petal = rgba(255, 180, 50)
+    fire_flower_petal_light = rgba(255, 220, 120)
+    star_yellow = rgba(255, 220, 60)
+    star_highlight = rgba(255, 245, 180)
+
+
 def main() -> None:
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     chars = os.path.join(root, "assets", "art", "characters")
@@ -80,127 +168,166 @@ def main() -> None:
     for d in (chars, tiles, items, ui):
         os.makedirs(d, exist_ok=True)
 
-    # --- Characters: player small 14x16 (export as 16x16 for Godot centering)
-    # Blue overalls, red cap, skin
-    player = fill(16, 16, rgba(0, 0, 0, 0))
-    paste(player, rect(10, 4, rgba(200, 60, 60)), 3, 0)   # cap
-    paste(player, rect(6, 8, rgba(255, 220, 180)), 5, 4)  # face
-    paste(player, rect(8, 8, rgba(40, 80, 200)), 4, 8)   # body
-    paste(player, rect(4, 4, rgba(60, 40, 30)), 2, 12)    # left leg
-    paste(player, rect(4, 4, rgba(60, 40, 30)), 10, 12)   # right leg
-    write_png(os.path.join(chars, "player_small.png"), 16, 16, player)
+    # --- Characters: player and enemies; used by scenes/player/, scenes/enemies/
+    # Player small form; 48x48; used by player.tscn. Cap brim, face, overalls stripe, legs/shoes, shading.
+    player = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(player, rect(30, 12, Pal.cap_dark), 9, 0)       # cap brim (dark)
+    paste(player, rect(30, 10, Pal.cap), 9, 2)
+    paste(player, rect(12, 4, Pal.cap_highlight), 18, 2)    # cap highlight
+    paste(player, rect(24, 24, Pal.skin), 12, 12)         # face
+    paste(player, rect(8, 6, Pal.skin_highlight), 20, 14) # forehead/nose highlight
+    paste(player, rect(4, 4, Pal.eye), 16, 18)            # left eye
+    paste(player, rect(4, 4, Pal.eye), 28, 18)             # right eye
+    paste(player, rect(24, 14, Pal.overalls), 12, 36)    # body
+    paste(player, rect(6, 14, Pal.overalls_stripe), 21, 36)  # overalls center stripe
+    paste(player, rect(4, 14, Pal.overalls_shadow), 12, 36)
+    paste(player, rect(12, 12, Pal.shoe), 6, 36)         # left leg
+    paste(player, rect(6, 4, Pal.shoe_dark), 6, 44)
+    paste(player, rect(12, 12, Pal.shoe), 30, 36)        # right leg
+    paste(player, rect(6, 4, Pal.shoe_dark), 30, 44)
+    write_png(os.path.join(chars, "player_small.png"), 48, 48, player)
 
-    # --- Tiles: 32x32 question block, brick, ground
-    qblock = rect(32, 32, rgba(220, 180, 80), rgba(180, 140, 40))
-    for i in range(4, 28, 8):
-        for j in range(4, 28, 8):
-            paste(qblock, rect(6, 6, rgba(200, 160, 50)), i, j)
-    paste(qblock, rect(12, 10, rgba(200, 160, 50)), 10, 11)  # ? shape
-    write_png(os.path.join(tiles, "question_block.png"), 32, 32, qblock)
+    # --- Tiles: 96x96 / 96x192 / 1536x384; used by scenes/blocks/, scenes/world/
+    # question_block.png 96x96 — blocks; inner highlight and shadow, bold ?
+    qblock = rect(96, 96, Pal.qblock_fill, Pal.qblock_border)
+    for i in range(12, 84, 24):
+        for j in range(12, 84, 24):
+            paste(qblock, rect(18, 18, Pal.qblock_shadow), i, j)
+    paste(qblock, rect(18, 18, Pal.qblock_highlight), 14, 14)
+    paste(qblock, rect(36, 30, Pal.qblock_highlight), 30, 33)  # ? shape
+    write_png(os.path.join(tiles, "question_block.png"), 96, 96, qblock)
 
-    brick_img = rect(32, 32, rgba(180, 80, 70), rgba(120, 50, 45))
-    for y in range(8, 24, 8):
-        paste(brick_img, rect(28, 4, rgba(140, 60, 55)), 2, y)
-    write_png(os.path.join(tiles, "brick.png"), 32, 32, brick_img)
+    # brick.png 96x96 — brick block; mortar lines, top-edge highlight
+    brick_img = rect(96, 96, Pal.brick_fill, Pal.brick_border)
+    for y in range(24, 72, 24):
+        paste(brick_img, rect(84, 12, Pal.brick_mortar), 6, y)
+    paste(brick_img, rect(84, 4, Pal.brick_highlight), 6, 24)
+    write_png(os.path.join(tiles, "brick.png"), 96, 96, brick_img)
 
-    ground = rect(32, 32, rgba(100, 140, 80), rgba(60, 90, 50))
-    paste(ground, rect(32, 8, rgba(80, 120, 60)), 0, 0)
-    write_png(os.path.join(tiles, "ground.png"), 32, 32, ground)
+    # ground.png 96x96 — grass top, dirt below, dark line
+    ground = rect(96, 96, Pal.ground_grass, Pal.ground_grass_dark)
+    paste(ground, rect(96, 24, Pal.ground_dirt), 0, 0)
+    paste(ground, rect(96, 4, Pal.ground_line), 0, 22)
+    write_png(os.path.join(tiles, "ground.png"), 96, 96, ground)
 
-    # --- Items: coin 16x16, mushroom 16x16
-    def circle_16(r: int, g: int, b: int) -> list[bytes]:
+    # --- Items: 48x48; used by scenes/items/
+    def circle_n(n: int, r: int, g: int, b: int) -> list[bytes]:
+        mid = (n - 1) / 2
+        rad_sq = (n / 2) ** 2
         rows = []
-        for y in range(16):
-            row = bytearray(16 * 4)
-            for x in range(16):
-                if (x - 7.5) ** 2 + (y - 7.5) ** 2 <= 36:
+        for y in range(n):
+            row = bytearray(n * 4)
+            for x in range(n):
+                if (x - mid) ** 2 + (y - mid) ** 2 <= rad_sq:
                     row[x * 4 : x * 4 + 4] = rgba(r, g, b)
                 else:
                     row[x * 4 : x * 4 + 4] = rgba(0, 0, 0, 0)
             rows.append(bytes(row))
         return rows
 
-    coin = circle_16(255, 210, 50)
-    write_png(os.path.join(items, "coin.png"), 16, 16, coin)
+    # coin.png 48x48 — collectible; highlight and shadow
+    coin = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(coin, circle_n(48, Pal.coin_shadow[0], Pal.coin_shadow[1], Pal.coin_shadow[2]), 0, 2)
+    paste(coin, circle_n(48, Pal.coin_gold[0], Pal.coin_gold[1], Pal.coin_gold[2]), 0, 0)
+    paste(coin, rect(16, 16, Pal.coin_highlight), 8, 8)
+    write_png(os.path.join(items, "coin.png"), 48, 48, coin)
 
-    mushroom = fill(16, 16, rgba(0, 0, 0, 0))
-    paste(mushroom, rect(14, 6, rgba(200, 50, 50), rgba(160, 30, 30)), 1, 0)
-    paste(mushroom, rect(12, 10, rgba(255, 230, 200)), 2, 6)
-    paste(mushroom, rect(4, 4, rgba(80, 50, 30)), 2, 10)
-    paste(mushroom, rect(4, 4, rgba(80, 50, 30)), 10, 10)
-    write_png(os.path.join(items, "mushroom.png"), 16, 16, mushroom)
+    # mushroom.png 48x48 — power-up; cap spot, stem shadow
+    mushroom = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(mushroom, rect(42, 18, Pal.mushroom_cap, Pal.mushroom_cap_dark), 3, 0)
+    paste(mushroom, rect(12, 12, Pal.mushroom_cap_spot), 18, 6)
+    paste(mushroom, rect(36, 30, Pal.mushroom_stem), 6, 18)
+    paste(mushroom, rect(12, 30, Pal.mushroom_stem_shadow), 6, 18)
+    paste(mushroom, rect(12, 12, Pal.shoe), 6, 42)
+    paste(mushroom, rect(12, 12, Pal.shoe), 30, 42)
+    write_png(os.path.join(items, "mushroom.png"), 48, 48, mushroom)
 
-    fire_flower = fill(16, 16, rgba(0, 0, 0, 0))
-    paste(fire_flower, rect(6, 10, rgba(255, 100, 30)), 5, 2)
-    paste(fire_flower, rect(4, 4, rgba(255, 180, 50)), 2, 4)
-    paste(fire_flower, rect(4, 4, rgba(255, 180, 50)), 10, 4)
-    paste(fire_flower, rect(4, 4, rgba(255, 180, 50)), 2, 8)
-    paste(fire_flower, rect(4, 4, rgba(255, 180, 50)), 10, 8)
-    write_png(os.path.join(items, "fire_flower.png"), 16, 16, fire_flower)
+    # fire_flower.png 48x48 — power-up; petals highlight, dark center
+    fire_flower = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(fire_flower, rect(18, 30, Pal.fire_flower_center), 15, 6)
+    paste(fire_flower, rect(12, 12, Pal.fire_flower_petal_light), 6, 12)
+    paste(fire_flower, rect(12, 12, Pal.fire_flower_petal_light), 30, 12)
+    paste(fire_flower, rect(12, 12, Pal.fire_flower_petal), 6, 24)
+    paste(fire_flower, rect(12, 12, Pal.fire_flower_petal), 30, 24)
+    write_png(os.path.join(items, "fire_flower.png"), 48, 48, fire_flower)
 
-    star_img = fill(16, 16, rgba(0, 0, 0, 0))
-    paste(star_img, rect(4, 4, rgba(255, 220, 60)), 6, 2)
-    paste(star_img, rect(4, 4, rgba(255, 220, 60)), 2, 6)
-    paste(star_img, rect(4, 4, rgba(255, 220, 60)), 10, 6)
-    paste(star_img, rect(4, 4, rgba(255, 220, 60)), 6, 10)
-    paste(star_img, rect(4, 4, rgba(255, 220, 60)), 6, 6)
-    write_png(os.path.join(items, "star.png"), 16, 16, star_img)
+    # star.png 48x48 — power-up; star points with highlight
+    star_img = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(star_img, rect(12, 12, Pal.star_highlight), 18, 6)
+    paste(star_img, rect(12, 12, Pal.star_yellow), 6, 18)
+    paste(star_img, rect(12, 12, Pal.star_yellow), 30, 18)
+    paste(star_img, rect(12, 12, Pal.star_yellow), 6, 30)
+    paste(star_img, rect(12, 12, Pal.star_yellow), 30, 30)
+    paste(star_img, rect(12, 12, Pal.star_yellow), 18, 18)
+    write_png(os.path.join(items, "star.png"), 48, 48, star_img)
 
-    # --- Enemies: goomba 16x14, koopa 16x20 — save in characters (or tiles); spec says characters for sprites
-    goomba = fill(16, 16, rgba(0, 0, 0, 0))
-    paste(goomba, rect(16, 10, rgba(140, 70, 40), rgba(100, 50, 25)), 0, 2)
-    paste(goomba, rect(6, 4, rgba(40, 25, 15)), 2, 4)
-    paste(goomba, rect(6, 4, rgba(40, 25, 15)), 8, 4)
-    write_png(os.path.join(chars, "goomba.png"), 16, 16, goomba)
+    # --- Enemies: 48x48 / 48x60 / 48x42 / 48x96; used by scenes/enemies/
+    # goomba.png 48x48 — patrol enemy; brow/eyes, underbelly, feet
+    goomba = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(goomba, rect(48, 30, Pal.goomba_brown, Pal.goomba_brown_dark), 0, 6)
+    paste(goomba, rect(24, 12, Pal.goomba_belly), 12, 18)
+    paste(goomba, rect(18, 12, Pal.goomba_eye), 6, 12)
+    paste(goomba, rect(18, 12, Pal.goomba_eye), 24, 12)
+    paste(goomba, rect(12, 8, Pal.shoe_dark), 6, 40)
+    paste(goomba, rect(12, 8, Pal.shoe_dark), 30, 40)
+    write_png(os.path.join(chars, "goomba.png"), 48, 48, goomba)
 
-    koopa = fill(16, 20, rgba(0, 0, 0, 0))
-    paste(koopa, rect(14, 6, rgba(60, 160, 60), rgba(40, 120, 40)), 1, 0)
-    paste(koopa, rect(12, 12, rgba(50, 140, 50)), 2, 6)
-    paste(koopa, rect(4, 6, rgba(80, 50, 30)), 2, 14)
-    paste(koopa, rect(4, 6, rgba(80, 50, 30)), 10, 14)
-    write_png(os.path.join(chars, "koopa.png"), 16, 20, koopa)
+    # koopa.png 48x60 — shell enemy; shell highlight/shadow, head, legs
+    koopa = fill(48, 60, rgba(0, 0, 0, 0))
+    paste(koopa, rect(42, 18, Pal.koopa_shell, Pal.koopa_shell_dark), 3, 0)
+    paste(koopa, rect(18, 12, Pal.koopa_shell_light), 15, 6)
+    paste(koopa, rect(36, 36, Pal.koopa_body), 6, 18)
+    paste(koopa, rect(12, 18, Pal.koopa_leg), 6, 42)
+    paste(koopa, rect(12, 18, Pal.koopa_leg), 30, 42)
+    write_png(os.path.join(chars, "koopa.png"), 48, 60, koopa)
 
-    # Spiny 16x14 — round body with spines on top (stomp-proof enemy)
-    spiny = fill(16, 14, rgba(0, 0, 0, 0))
-    paste(spiny, rect(14, 10, rgba(120, 90, 70), rgba(80, 60, 50)), 1, 2)
-    paste(spiny, rect(2, 2, rgba(60, 45, 35)), 2, 0)
-    paste(spiny, rect(2, 2, rgba(60, 45, 35)), 6, 0)
-    paste(spiny, rect(2, 2, rgba(60, 45, 35)), 10, 0)
-    paste(spiny, rect(2, 2, rgba(60, 45, 35)), 12, 0)
-    write_png(os.path.join(chars, "spiny.png"), 16, 14, spiny)
+    # spiny.png 48x42 — stomp-proof enemy; spines, shell highlight
+    spiny = fill(48, 42, rgba(0, 0, 0, 0))
+    paste(spiny, rect(42, 30, Pal.spiny_shell, Pal.spiny_shell_dark), 3, 6)
+    paste(spiny, rect(12, 12, Pal.spiny_shell_light), 18, 6)
+    paste(spiny, rect(6, 6, Pal.spiny_spine), 6, 0)
+    paste(spiny, rect(6, 6, Pal.spiny_spine), 18, 0)
+    paste(spiny, rect(6, 6, Pal.spiny_spine), 30, 0)
+    paste(spiny, rect(6, 6, Pal.spiny_spine), 36, 0)
+    write_png(os.path.join(chars, "spiny.png"), 48, 42, spiny)
 
-    # Piranha Plant 16x32 — stem + head with mouth
-    piranha_plant = fill(16, 32, rgba(0, 0, 0, 0))
-    paste(piranha_plant, rect(10, 20, rgba(40, 120, 50), rgba(30, 90, 40)), 3, 12)  # stem
-    paste(piranha_plant, rect(14, 10, rgba(50, 140, 60), rgba(35, 100, 45)), 1, 2)   # head
-    paste(piranha_plant, rect(12, 4, rgba(180, 50, 50)), 2, 4)   # mouth/lip
-    write_png(os.path.join(chars, "piranha_plant.png"), 16, 32, piranha_plant)
+    # piranha_plant.png 48x96 — stem, head with mouth
+    piranha_plant = fill(48, 96, rgba(0, 0, 0, 0))
+    paste(piranha_plant, rect(30, 60, Pal.piranha_stem, Pal.piranha_stem_dark), 9, 36)
+    paste(piranha_plant, rect(42, 30, Pal.piranha_head), 3, 6)
+    paste(piranha_plant, rect(36, 12, Pal.piranha_mouth, Pal.piranha_mouth_dark), 6, 12)
+    write_png(os.path.join(chars, "piranha_plant.png"), 48, 96, piranha_plant)
 
-    # --- Pipe 32x64 (terrain element)
-    pipe = rect(32, 64, rgba(30, 140, 50), rgba(20, 100, 35))
-    for x in range(4, 28, 8):
-        paste(pipe, rect(4, 56, rgba(25, 120, 45)), x, 4)
-    write_png(os.path.join(tiles, "pipe.png"), 32, 64, pipe)
+    # pipe.png 96x192 — terrain; vertical stripe shading, rim
+    pipe = rect(96, 192, Pal.pipe_green, Pal.pipe_green_dark)
+    for x in range(12, 84, 24):
+        paste(pipe, rect(12, 168, Pal.pipe_stripe), x, 12)
+    paste(pipe, rect(96, 12, Pal.pipe_green_dark), 0, 0)
+    write_png(os.path.join(tiles, "pipe.png"), 96, 192, pipe)
 
-    # --- Hills 512x128 (parallax background)
-    hills = fill(512, 128, rgba(0, 0, 0, 0))
-    for start_x in range(0, 520, 160):
-        for i in range(0, 80, 4):
+    # hills.png 1536x384 — parallax background; gradient
+    hills = fill(1536, 384, rgba(0, 0, 0, 0))
+    for start_x in range(0, 1560, 480):
+        for i in range(0, 240, 12):
             x = start_x + i
-            if x >= 512:
+            if x >= 1536:
                 break
-            h = 60 - i * 2
+            h = 180 - i
             if h > 0:
-                paste(hills, rect(4, h, rgba(70, 130, 70)), x, 128 - h)
-    write_png(os.path.join(tiles, "hills.png"), 512, 128, hills)
+                paste(hills, rect(12, h, Pal.hills_green), x, 384 - h)
+    write_png(os.path.join(tiles, "hills.png"), 1536, 384, hills)
 
-    # --- Goal: flag pole 32x64 (goal visual in levels)
-    goal_pole = fill(32, 64, rgba(0, 0, 0, 0))
-    paste(goal_pole, rect(6, 64, rgba(180, 160, 100)), 13, 0)
-    paste(goal_pole, rect(24, 16, rgba(220, 50, 50)), 0, 0)
-    write_png(os.path.join(tiles, "goal_flag.png"), 32, 64, goal_pole)
+    # goal_flag.png 96x192 — goal visual; pole shine, flag fold
+    goal_pole = fill(96, 192, rgba(0, 0, 0, 0))
+    paste(goal_pole, rect(18, 192, Pal.goal_pole), 39, 0)
+    paste(goal_pole, rect(12, 192, Pal.goal_pole_shine), 42, 0)
+    paste(goal_pole, rect(72, 48, Pal.goal_flag), 0, 0)
+    paste(goal_pole, rect(24, 48, Pal.goal_flag_shadow), 48, 12)
+    write_png(os.path.join(tiles, "goal_flag.png"), 96, 192, goal_pole)
 
-    # --- UI: coin icon 16x16 for HUD
+    # --- UI: HUD/menus; coin_icon stays 16x16
+    def circle_16(r: int, g: int, b: int) -> list[bytes]:
+        return circle_n(16, r, g, b)
     write_png(os.path.join(ui, "coin_icon.png"), 16, 16, circle_16(255, 210, 50))
 
     print("Placeholder art written:")

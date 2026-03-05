@@ -13,32 +13,32 @@
 [ext_resource type="PackedScene" uid="uid://coin_static01" path="res://scenes/items/coin.tscn" id="10_coin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_left"]
-size = Vector2(440, 16)
+size = Vector2(1320, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_mid"]
-size = Vector2(760, 16)
+size = Vector2(2280, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_right"]
-size = Vector2(1160, 16)
+size = Vector2(3480, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
-size = Vector2(192, 16)
+size = Vector2(576, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
-size = Vector2(32, 120)
+size = Vector2(96, 360)
 
 [node name="Level_1_3" type="Node2D"]
 script = ExtResource("1_script")
 limit_left = 0
-limit_right = 2400
+limit_right = 7200
 limit_top = 0
-limit_bottom = 720
-kill_y = 400.0
+limit_bottom = 2160
+kill_y = 1200.0
 
 [node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
 
 [node name="GroundLeft" type="StaticBody2D" parent="."]
-position = Vector2(220, 312)
+position = Vector2(660, 936)
 collision_layer = 2
 collision_mask = 0
 
@@ -51,7 +51,7 @@ centered = true
 scale = Vector2(13.75, 0.5)
 
 [node name="GroundMid" type="StaticBody2D" parent="."]
-position = Vector2(860, 312)
+position = Vector2(2580, 936)
 collision_layer = 2
 collision_mask = 0
 
@@ -64,7 +64,7 @@ centered = true
 scale = Vector2(23.75, 0.5)
 
 [node name="PlatformElevated" type="StaticBody2D" parent="."]
-position = Vector2(1020, 248)
+position = Vector2(3060, 744)
 collision_layer = 2
 collision_mask = 0
 
@@ -77,7 +77,7 @@ centered = true
 scale = Vector2(6.0, 0.5)
 
 [node name="GroundRight" type="StaticBody2D" parent="."]
-position = Vector2(1880, 312)
+position = Vector2(5640, 936)
 collision_layer = 2
 collision_mask = 0
 
@@ -90,104 +90,104 @@ centered = true
 scale = Vector2(36.25, 0.5)
 
 [node name="Spawn" type="Marker2D" parent="."]
-position = Vector2(80, 288)
+position = Vector2(240, 864)
 
 [node name="Brick" parent="." instance=ExtResource("3_brick")]
-position = Vector2(200, 288)
+position = Vector2(600, 864)
 
 [node name="QuestionBlock" parent="." instance=ExtResource("2_question")]
-position = Vector2(280, 288)
+position = Vector2(840, 864)
 spawn_item = "mushroom"
 
 [node name="QuestionBlock2" parent="." instance=ExtResource("2_question")]
-position = Vector2(560, 288)
+position = Vector2(1680, 864)
 
 [node name="Brick2" parent="." instance=ExtResource("3_brick")]
-position = Vector2(680, 288)
+position = Vector2(2040, 864)
 
 [node name="QuestionBlock3" parent="." instance=ExtResource("2_question")]
-position = Vector2(800, 288)
+position = Vector2(2400, 864)
 
 [node name="Brick3" parent="." instance=ExtResource("3_brick")]
-position = Vector2(920, 288)
+position = Vector2(2760, 864)
 
 [node name="QuestionBlock4" parent="." instance=ExtResource("2_question")]
-position = Vector2(1280, 288)
+position = Vector2(3840, 864)
 
 [node name="Brick4" parent="." instance=ExtResource("3_brick")]
-position = Vector2(1400, 288)
+position = Vector2(4200, 864)
 
 [node name="QuestionBlock5" parent="." instance=ExtResource("2_question")]
-position = Vector2(1560, 288)
+position = Vector2(4680, 864)
 
 [node name="Brick5" parent="." instance=ExtResource("3_brick")]
-position = Vector2(1720, 288)
+position = Vector2(5160, 864)
 
 [node name="QuestionBlock6" parent="." instance=ExtResource("2_question")]
-position = Vector2(1880, 288)
+position = Vector2(5640, 864)
 
 [node name="Brick6" parent="." instance=ExtResource("3_brick")]
-position = Vector2(2040, 288)
+position = Vector2(6120, 864)
 
 [node name="Goomba" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(260, 297)
+position = Vector2(780, 891)
 
 [node name="Koopa" parent="." instance=ExtResource("5_koopa")]
-position = Vector2(340, 292)
+position = Vector2(1020, 876)
 
 [node name="Goomba2" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(600, 297)
+position = Vector2(1800, 891)
 
 [node name="Spiny" parent="." instance=ExtResource("9_spiny")]
-position = Vector2(720, 297)
+position = Vector2(2160, 891)
 
 [node name="Goomba3" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(860, 297)
+position = Vector2(2580, 891)
 
 [node name="Koopa2" parent="." instance=ExtResource("5_koopa")]
-position = Vector2(1080, 292)
+position = Vector2(3240, 876)
 
 [node name="Goomba4" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(1340, 297)
+position = Vector2(4020, 891)
 
 [node name="Spiny2" parent="." instance=ExtResource("9_spiny")]
-position = Vector2(1480, 297)
+position = Vector2(4440, 891)
 
 [node name="Goomba5" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(1640, 297)
+position = Vector2(4920, 891)
 
 [node name="Koopa3" parent="." instance=ExtResource("5_koopa")]
-position = Vector2(1800, 292)
+position = Vector2(5400, 876)
 
 [node name="Goomba6" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(1960, 297)
+position = Vector2(5880, 891)
 
 [node name="Spiny3" parent="." instance=ExtResource("9_spiny")]
-position = Vector2(2120, 297)
+position = Vector2(6360, 891)
 
 [node name="Coin1" parent="." instance=ExtResource("10_coin")]
-position = Vector2(220, 297)
+position = Vector2(660, 891)
 
 [node name="Coin2" parent="." instance=ExtResource("10_coin")]
-position = Vector2(640, 297)
+position = Vector2(1920, 891)
 
 [node name="Coin3" parent="." instance=ExtResource("10_coin")]
-position = Vector2(1020, 233)
+position = Vector2(3060, 699)
 
 [node name="Coin4" parent="." instance=ExtResource("10_coin")]
-position = Vector2(1320, 297)
+position = Vector2(3960, 891)
 
 [node name="Coin5" parent="." instance=ExtResource("10_coin")]
-position = Vector2(1700, 297)
+position = Vector2(5100, 891)
 
 [node name="Coin6" parent="." instance=ExtResource("10_coin")]
-position = Vector2(2100, 297)
+position = Vector2(6300, 891)
 
 [node name="Checkpoint" parent="." instance=ExtResource("6_checkpoint")]
-position = Vector2(1400, 288)
+position = Vector2(4200, 864)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(2384, 260)
+position = Vector2(7152, 780)
 collision_layer = 0
 collision_mask = 1
 

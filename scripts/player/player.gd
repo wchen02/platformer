@@ -5,22 +5,24 @@ extends CharacterBody2D
 signal died
 signal power_changed(state: String)
 
-# Movement (spec 01: run 180-220, gravity 900-1100, jump -280 to -320, terminal 400-500)
-@export var run_speed: float = 200.0
-@export var acceleration: float = 1200.0
+# Movement (spec 01; 3x scale: run/gravity/jump scaled so gameplay matches 3x world)
+@export var run_speed: float = 600.0
+@export var acceleration: float = 3600.0
 @export var air_acceleration_factor: float = 0.75
-@export var gravity_amount: float = 1000.0
-@export var jump_velocity: float = -300.0
-@export var terminal_velocity: float = 450.0
+@export var gravity_amount: float = 3000.0
+@export var jump_velocity: float = -900.0
+@export var terminal_velocity: float = 1350.0
 @export var coyote_time: float = 0.12
 ## Jump buffer: if jump pressed slightly before landing, queue one jump (spec 01 §2.2; quality gate E#1).
 @export var jump_buffer_time: float = 0.1
 ## Invincibility duration after respawn or power-down (spec 01 §9; quality gate E#2).
 @export var invincibility_duration: float = 2.5
 ## Head bump upward speed when hitting block from below (spec 01 §4.2).
-@export var head_bump_velocity: float = -120.0
+@export var head_bump_velocity: float = -360.0
 ## Bounce upward when stomping an enemy (spec 02 §2.1).
-@export var stomp_bounce_velocity: float = -220.0
+@export var stomp_bounce_velocity: float = -660.0
+## World Y the camera stays at (view does not move up/down when jumping). Kept below spawn so player and map stay visible below center. Level can override.
+@export var camera_fixed_world_y: float = 720.0
 
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -106,6 +108,10 @@ func _physics_process(delta: float) -> void:
 		if vis and vis.modulate != Color.WHITE:
 			vis.modulate = Color.WHITE
 	move_and_slide()
+	# Keep camera world Y fixed so the view does not bob when jumping
+	var cam := get_node_or_null("Camera2D") as Node2D
+	if cam:
+		cam.position.y = camera_fixed_world_y - global_position.y
 	_check_stomp()
 	_check_head_bump()
 	_check_enemy_damage()

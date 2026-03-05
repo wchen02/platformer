@@ -2,8 +2,8 @@ extends CharacterBody2D
 ## Star power-up: moves and bounces like mushroom; collect → temporary invincibility, enemies hurt on contact.
 ## Per specs/02-characters-enemies.md §3.3.
 
-const GRAVITY_AMOUNT := 900.0
-const MOVE_SPEED := 80.0
+const GRAVITY_AMOUNT := 2700.0
+const MOVE_SPEED := 240.0
 
 @onready var collect_area: Area2D = $CollectArea
 
@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	velocity.y = move_toward(velocity.y, 400.0, GRAVITY_AMOUNT * delta)
+	velocity.y = move_toward(velocity.y, 1200.0, GRAVITY_AMOUNT * delta)
 	velocity.x = _direction * MOVE_SPEED
 	move_and_slide()
 	_turn_at_wall()

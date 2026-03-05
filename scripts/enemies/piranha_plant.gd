@@ -44,10 +44,12 @@ func _ready() -> void:
 
 func _scale_visual_to_collision() -> void:
 	var vis := get_node_or_null("Visual") as Sprite2D
-	if vis and vis.texture:
+	var col := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if vis and vis.texture and col and col.shape is RectangleShape2D:
+		var col_size := (col.shape as RectangleShape2D).size
 		var tex_size := vis.texture.get_size()
 		if tex_size.x > 0 and tex_size.y > 0:
-			vis.scale = Vector2(16, 32) / tex_size
+			vis.scale = col_size / tex_size
 
 
 func _set_collision_enabled(enabled: bool) -> void:

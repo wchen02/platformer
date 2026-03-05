@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/items/coin.png" id="2_texture"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_coin"]
-size = Vector2(14, 14)
+size = Vector2(42, 42)
 
 [node name="Coin" type="Area2D" groups=["collectible"]]
 collision_layer = 32

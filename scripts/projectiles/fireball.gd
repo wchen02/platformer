@@ -2,7 +2,7 @@ extends Area2D
 ## Fireball: moves horizontally, kills enemies on contact, removed on world hit.
 ## Per specs/01-mechanics-physics.md §5 and specs/02-characters-enemies.md §2.1.
 
-@export var speed: float = 320.0
+@export var speed: float = 960.0
 @export var fireball_score: int = 100
 
 var _direction: float = 1.0  # 1 = right, -1 = left

@@ -2,7 +2,7 @@ extends CharacterBody2D
 ## Spiny: patrol like Goomba; stomp does NOT kill (hurts player); only fireball or shell kills.
 ## Per specs/02-characters-enemies.md §2.4 (Spiny).
 
-@export var speed: float = 55.0
+@export var speed: float = 165.0
 @export var stomp_score: int = 100
 @export var death_delay: float = 0.3
 @export var wall_turn_nudge: float = 4.0
@@ -19,17 +19,19 @@ func _ready() -> void:
 
 func _scale_visual_to_collision() -> void:
 	var vis := get_node_or_null("Visual") as Sprite2D
-	if vis and vis.texture:
+	var col := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if vis and vis.texture and col and col.shape is RectangleShape2D:
+		var col_size := (col.shape as RectangleShape2D).size
 		var tex_size := vis.texture.get_size()
 		if tex_size.x > 0 and tex_size.y > 0:
-			vis.scale = Vector2(16, 14) / tex_size
+			vis.scale = col_size / tex_size
 
 
 func _physics_process(delta: float) -> void:
 	if _dead:
 		return
 	velocity.x = _direction * speed
-	velocity.y = move_toward(velocity.y, 400.0, 900.0 * delta)
+	velocity.y = move_toward(velocity.y, 1200.0, 2700.0 * delta)
 	move_and_slide()
 	_check_edges_and_walls()
 	velocity.x = _direction * speed

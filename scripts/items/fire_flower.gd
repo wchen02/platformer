@@ -2,8 +2,8 @@ extends CharacterBody2D
 ## Fire flower power-up: moves like mushroom, collect → player fire state (big if small); if already fire → 1-up or score.
 ## Per specs/02-characters-enemies.md §3.2.
 
-const GRAVITY_AMOUNT := 900.0
-const MOVE_SPEED := 50.0
+const GRAVITY_AMOUNT := 2700.0
+const MOVE_SPEED := 150.0
 
 @onready var collect_area: Area2D = $CollectArea
 
@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	velocity.y = move_toward(velocity.y, 400.0, GRAVITY_AMOUNT * delta)
+	velocity.y = move_toward(velocity.y, 1200.0, GRAVITY_AMOUNT * delta)
 	velocity.x = _direction * MOVE_SPEED
 	move_and_slide()
 	_turn_at_wall()

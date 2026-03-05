@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/tiles/brick.png" id="2_texture"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
-size = Vector2(32, 32)
+size = Vector2(96, 96)
 
 [node name="Brick" type="StaticBody2D" groups=["block"]]
 collision_layer = 2
