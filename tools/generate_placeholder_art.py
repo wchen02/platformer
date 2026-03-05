@@ -160,6 +160,22 @@ def main() -> None:
     paste(koopa, rect(4, 6, rgba(80, 50, 30)), 10, 14)
     write_png(os.path.join(chars, "koopa.png"), 16, 20, koopa)
 
+    # Spiny 16x14 — round body with spines on top (stomp-proof enemy)
+    spiny = fill(16, 14, rgba(0, 0, 0, 0))
+    paste(spiny, rect(14, 10, rgba(120, 90, 70), rgba(80, 60, 50)), 1, 2)
+    paste(spiny, rect(2, 2, rgba(60, 45, 35)), 2, 0)
+    paste(spiny, rect(2, 2, rgba(60, 45, 35)), 6, 0)
+    paste(spiny, rect(2, 2, rgba(60, 45, 35)), 10, 0)
+    paste(spiny, rect(2, 2, rgba(60, 45, 35)), 12, 0)
+    write_png(os.path.join(chars, "spiny.png"), 16, 14, spiny)
+
+    # Piranha Plant 16x32 — stem + head with mouth
+    piranha_plant = fill(16, 32, rgba(0, 0, 0, 0))
+    paste(piranha_plant, rect(10, 20, rgba(40, 120, 50), rgba(30, 90, 40)), 3, 12)  # stem
+    paste(piranha_plant, rect(14, 10, rgba(50, 140, 60), rgba(35, 100, 45)), 1, 2)   # head
+    paste(piranha_plant, rect(12, 4, rgba(180, 50, 50)), 2, 4)   # mouth/lip
+    write_png(os.path.join(chars, "piranha_plant.png"), 16, 32, piranha_plant)
+
     # --- Pipe 32x64 (terrain element)
     pipe = rect(32, 64, rgba(30, 140, 50), rgba(20, 100, 35))
     for x in range(4, 28, 8):
