@@ -3,6 +3,7 @@ extends Control
 ## Per specs/05-ui-audio.md §2.2: click level → load level and start; Back → title.
 
 const TITLE_SCENE := "res://scenes/ui/title_screen.tscn"
+const GENERATED_LEVEL_HOLDER := "res://scenes/world/generated_level_holder.tscn"
 
 
 func _ready() -> void:
@@ -16,6 +17,11 @@ func _build_level_buttons() -> void:
 	var list: Control = $VBoxContainer/LevelList
 	if not list:
 		return
+	# Button to play a procedurally generated level (random each time)
+	var gen_btn: Button = Button.new()
+	gen_btn.text = "Generated level (random)"
+	gen_btn.pressed.connect(_on_generated_level_pressed)
+	list.add_child(gen_btn)
 	var unlocked: int = GameManager.last_level_unlocked if GameManager else 0
 	var levels: Array = GameManager.LEVEL_LIST if GameManager else []
 	for i in levels.size():
@@ -34,6 +40,12 @@ func _path_to_level_name(path: String) -> String:
 	if base.begins_with("level_"):
 		return base.replace("level_", "").replace("_", "-")
 	return base
+
+
+func _on_generated_level_pressed() -> void:
+	if GameManager:
+		GameManager.reset_for_new_game()
+	call_deferred("_do_change_scene", GENERATED_LEVEL_HOLDER)
 
 
 func _on_level_pressed(level_path: String) -> void:
