@@ -42,6 +42,11 @@ func _check_edges_and_walls() -> void:
 	# Turn at walls (use collisions from move_and_slide we just called).
 	for i in get_slide_collision_count():
 		var col := get_slide_collision(i)
+		var collider := col.get_collider()
+		if collider != null and collider.is_in_group("player"):
+			if collider.has_method("take_damage_from_enemy"):
+				collider.take_damage_from_enemy(self)
+			return
 		var n := col.get_normal()
 		# Only turn if we're hitting a vertical surface (wall); ignore floors/ceilings.
 		if abs(n.x) > 0.5:

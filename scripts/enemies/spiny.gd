@@ -38,6 +38,11 @@ func _physics_process(delta: float) -> void:
 func _check_edges_and_walls() -> void:
 	for i in get_slide_collision_count():
 		var col := get_slide_collision(i)
+		var collider := col.get_collider()
+		if collider != null and collider.is_in_group("player"):
+			if collider.has_method("take_damage_from_enemy"):
+				collider.take_damage_from_enemy(self)
+			return
 		var n := col.get_normal()
 		if abs(n.x) > 0.5:
 			_direction = -_direction

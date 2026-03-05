@@ -153,27 +153,35 @@ func _check_enemy_damage() -> void:
 		var collider := get_slide_collision(i).get_collider()
 		if collider == null or not collider.is_in_group("enemy"):
 			continue
-		if collider.has_method("is_defeated") and collider.is_defeated():
-			continue
-		# Star invincibility: enemy contact hurts enemy (spec 02 §3.3)
-		if _star_timer > 0:
-			if collider.has_method("hit_by_fireball"):
-				collider.hit_by_fireball()
-			return
-		# Respawn/hit invincibility: no damage (quality gate E#2)
-		if _invincibility_timer > 0:
-			return
-		# Koopa shell idle: kick shell instead of taking damage (spec 02 §2.3)
-		if collider.has_method("is_shell_idle") and collider.is_shell_idle():
-			if collider.has_method("kick_shell"):
-				collider.kick_shell(self)
-			return
-		# Side contact with living enemy -> damage or power-down (spec 02 §2.1; quality gate E#2)
-		if is_big() or is_fire():
-			_power_down()
-			return
-		died.emit()
+		take_damage_from_enemy(collider)
 		return
+	return
+
+
+## Called when an enemy contacts the player (from player slide or from enemy slide). Handles invincibility, star, shell kick, power-down, death.
+func take_damage_from_enemy(enemy: Node) -> void:
+	if enemy == null or not enemy.is_in_group("enemy"):
+		return
+	if enemy.has_method("is_defeated") and enemy.is_defeated():
+		return
+	# Star invincibility: enemy contact hurts enemy (spec 02 §3.3)
+	if _star_timer > 0:
+		if enemy.has_method("hit_by_fireball"):
+			enemy.hit_by_fireball()
+		return
+	# Respawn/hit invincibility: no damage (quality gate E#2)
+	if _invincibility_timer > 0:
+		return
+	# Koopa shell idle: kick shell instead of taking damage (spec 02 §2.3)
+	if enemy.has_method("is_shell_idle") and enemy.is_shell_idle():
+		if enemy.has_method("kick_shell"):
+			enemy.kick_shell(self)
+		return
+	# Side contact with living enemy -> damage or power-down (spec 02 §2.1; quality gate E#2)
+	if is_big() or is_fire():
+		_power_down()
+		return
+	died.emit()
 
 
 func is_big() -> bool:

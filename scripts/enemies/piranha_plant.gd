@@ -60,6 +60,25 @@ func _physics_process(delta: float) -> void:
 	set_collision_layer_value(3, _emerged)
 	set_collision_mask_value(0, _emerged)
 	set_collision_mask_value(4, _emerged)
+	if _emerged:
+		_check_overlap_player()
+
+
+func _check_overlap_player() -> void:
+	var shape_node := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if not shape_node or not shape_node.shape:
+		return
+	var space := get_world_2d().direct_space_state
+	var params := PhysicsShapeQueryParameters2D.new()
+	params.shape = shape_node.shape
+	params.transform = global_transform
+	params.exclude = [get_rid()]
+	var results := space.intersect_shape(params)
+	for dict in results:
+		var collider = dict.get("collider")
+		if collider and collider.is_in_group("player") and collider.has_method("take_damage_from_enemy"):
+			collider.take_damage_from_enemy(self)
+			return
 
 
 ## Called by player stomp or fireball/shell.
