@@ -15,13 +15,13 @@
 [ext_resource type="PackedScene" uid="uid://coin_static01" path="res://scenes/items/coin.tscn" id="12_coin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g1"]
-size = Vector2(320, 16)
+size = Vector2(448, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2"]
-size = Vector2(320, 16)
+size = Vector2(400, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g3"]
-size = Vector2(400, 16)
+size = Vector2(448, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4"]
 size = Vector2(640, 16)
@@ -52,7 +52,7 @@ kill_y = 400.0
 [node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
 
 [node name="Ground1" type="StaticBody2D" parent="."]
-position = Vector2(160, 312)
+position = Vector2(224, 312)
 collision_layer = 2
 collision_mask = 0
 
@@ -62,10 +62,10 @@ shape = SubResource("RectangleShape2D_g1")
 [node name="Visual" type="Sprite2D" parent="Ground1"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(10.0, 0.5)
+scale = Vector2(14.0, 0.5)
 
 [node name="Ground2" type="StaticBody2D" parent="."]
-position = Vector2(560, 312)
+position = Vector2(576, 312)
 collision_layer = 2
 collision_mask = 0
 
@@ -75,10 +75,10 @@ shape = SubResource("RectangleShape2D_g2")
 [node name="Visual" type="Sprite2D" parent="Ground2"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(10.0, 0.5)
+scale = Vector2(12.5, 0.5)
 
 [node name="Ground3" type="StaticBody2D" parent="."]
-position = Vector2(1000, 312)
+position = Vector2(1024, 312)
 collision_layer = 2
 collision_mask = 0
 
@@ -88,7 +88,7 @@ shape = SubResource("RectangleShape2D_g3")
 [node name="Visual" type="Sprite2D" parent="Ground3"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(12.5, 0.5)
+scale = Vector2(14.0, 0.5)
 
 [node name="Platform1" type="StaticBody2D" parent="."]
 position = Vector2(920, 248)
@@ -190,6 +190,7 @@ position = Vector2(480, 288)
 
 [node name="QuestionBlock2" parent="." instance=ExtResource("2_question")]
 position = Vector2(640, 288)
+spawn_item = "mushroom"
 
 [node name="Goomba" parent="." instance=ExtResource("4_goomba")]
 position = Vector2(400, 297)
@@ -217,6 +218,7 @@ position = Vector2(1080, 312)
 
 [node name="QuestionBlock5" parent="." instance=ExtResource("2_question")]
 position = Vector2(1360, 288)
+spawn_item = "fire_flower"
 
 [node name="Brick3" parent="." instance=ExtResource("3_brick")]
 position = Vector2(1440, 288)

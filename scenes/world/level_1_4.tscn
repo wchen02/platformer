@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://level1_4"]
+[gd_scene load_steps=16 format=3 uid="uid://level1_4"]
 
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://level_background" path="res://scenes/world/level_background.tscn" id="1_bg"]
@@ -9,11 +9,28 @@
 [ext_resource type="PackedScene" uid="uid://checkpoint_area" path="res://scenes/world/checkpoint.tscn" id="6_checkpoint"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/goal_flag.png" id="7_goal_tex"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/ground.png" id="8_ground"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/spiny.tscn" id="9_spiny"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/piranha_plant.tscn" id="10_piranha"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/pipe.png" id="9_pipe"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spiny.tscn" id="10_spiny"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/piranha_plant.tscn" id="11_piranha"]
+[ext_resource type="PackedScene" uid="uid://coin_static01" path="res://scenes/items/coin.tscn" id="12_coin"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(2600, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g3"]
+size = Vector2(560, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4"]
+size = Vector2(1376, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe"]
+size = Vector2(32, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
 size = Vector2(32, 120)
@@ -28,114 +45,203 @@ kill_y = 400.0
 
 [node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
 
-[node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(1300, 312)
+[node name="Ground1" type="StaticBody2D" parent="."]
+position = Vector2(160, 312)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
-shape = SubResource("RectangleShape2D_ground")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground1"]
+shape = SubResource("RectangleShape2D_g1")
 
-[node name="Visual" type="Sprite2D" parent="Ground"]
+[node name="Visual" type="Sprite2D" parent="Ground1"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(81.25, 0.5)
+scale = Vector2(10.0, 0.5)
+
+[node name="Ground2" type="StaticBody2D" parent="."]
+position = Vector2(560, 312)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+shape = SubResource("RectangleShape2D_g2")
+
+[node name="Visual" type="Sprite2D" parent="Ground2"]
+texture = ExtResource("8_ground")
+centered = true
+scale = Vector2(15.0, 0.5)
+
+[node name="Pipe1" type="StaticBody2D" parent="."]
+position = Vector2(800, 280)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe1"]
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="Visual" type="Sprite2D" parent="Pipe1"]
+texture = ExtResource("9_pipe")
+centered = true
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(920, 248)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Visual" type="Sprite2D" parent="Platform1"]
+texture = ExtResource("8_ground")
+centered = true
+scale = Vector2(4.0, 0.5)
+
+[node name="Ground3" type="StaticBody2D" parent="."]
+position = Vector2(1120, 312)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3"]
+shape = SubResource("RectangleShape2D_g3")
+
+[node name="Visual" type="Sprite2D" parent="Ground3"]
+texture = ExtResource("8_ground")
+centered = true
+scale = Vector2(17.5, 0.5)
+
+[node name="Pipe2" type="StaticBody2D" parent="."]
+position = Vector2(1360, 280)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe2"]
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="Visual" type="Sprite2D" parent="Pipe2"]
+texture = ExtResource("9_pipe")
+centered = true
+
+[node name="Ground4" type="StaticBody2D" parent="."]
+position = Vector2(1928, 312)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground4"]
+shape = SubResource("RectangleShape2D_g4")
+
+[node name="Visual" type="Sprite2D" parent="Ground4"]
+texture = ExtResource("8_ground")
+centered = true
+scale = Vector2(43.0, 0.5)
 
 [node name="Spawn" type="Marker2D" parent="."]
 position = Vector2(80, 288)
 
 [node name="QuestionBlock" parent="." instance=ExtResource("2_question")]
-position = Vector2(320, 288)
+position = Vector2(200, 288)
 
 [node name="Brick" parent="." instance=ExtResource("3_brick")]
-position = Vector2(480, 288)
+position = Vector2(280, 288)
 
 [node name="QuestionBlock2" parent="." instance=ExtResource("2_question")]
-position = Vector2(640, 288)
+position = Vector2(520, 288)
+spawn_item = "fire_flower"
 
 [node name="Brick2" parent="." instance=ExtResource("3_brick")]
-position = Vector2(800, 288)
+position = Vector2(640, 288)
 
 [node name="QuestionBlock3" parent="." instance=ExtResource("2_question")]
-position = Vector2(960, 288)
-
-[node name="Brick3" parent="." instance=ExtResource("3_brick")]
-position = Vector2(1120, 288)
+position = Vector2(920, 288)
 
 [node name="QuestionBlock4" parent="." instance=ExtResource("2_question")]
-position = Vector2(1280, 288)
+position = Vector2(1080, 288)
 
-[node name="Brick4" parent="." instance=ExtResource("3_brick")]
-position = Vector2(1440, 288)
+[node name="Brick3" parent="." instance=ExtResource("3_brick")]
+position = Vector2(1160, 288)
 
 [node name="QuestionBlock5" parent="." instance=ExtResource("2_question")]
-position = Vector2(1600, 288)
+position = Vector2(1520, 288)
 
-[node name="Brick5" parent="." instance=ExtResource("3_brick")]
-position = Vector2(1760, 288)
+[node name="Brick4" parent="." instance=ExtResource("3_brick")]
+position = Vector2(1680, 288)
 
 [node name="QuestionBlock6" parent="." instance=ExtResource("2_question")]
-position = Vector2(1920, 288)
+position = Vector2(1840, 288)
 
-[node name="Brick6" parent="." instance=ExtResource("3_brick")]
-position = Vector2(2080, 288)
+[node name="Brick5" parent="." instance=ExtResource("3_brick")]
+position = Vector2(2000, 288)
 
 [node name="QuestionBlock7" parent="." instance=ExtResource("2_question")]
-position = Vector2(2240, 288)
+position = Vector2(2160, 288)
+
+[node name="Brick6" parent="." instance=ExtResource("3_brick")]
+position = Vector2(2320, 288)
 
 [node name="Goomba" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(400, 297)
+position = Vector2(360, 297)
 
 [node name="Koopa" parent="." instance=ExtResource("5_koopa")]
-position = Vector2(560, 292)
+position = Vector2(440, 292)
 
 [node name="Goomba2" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(720, 297)
+position = Vector2(680, 297)
 
-[node name="Goomba3" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(880, 297)
-
-[node name="Koopa2" parent="." instance=ExtResource("5_koopa")]
-position = Vector2(1040, 292)
-
-[node name="Goomba4" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(1200, 297)
-
-[node name="Goomba5" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(1360, 297)
-
-[node name="Koopa3" parent="." instance=ExtResource("5_koopa")]
-position = Vector2(1520, 292)
-
-[node name="Goomba6" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(1680, 297)
-
-[node name="Goomba7" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(1840, 297)
-
-[node name="Koopa4" parent="." instance=ExtResource("5_koopa")]
-position = Vector2(2000, 292)
-
-[node name="Goomba8" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(2160, 297)
-
-[node name="Goomba9" parent="." instance=ExtResource("4_goomba")]
-position = Vector2(2320, 297)
-
-[node name="Spiny" parent="." instance=ExtResource("9_spiny")]
-position = Vector2(920, 297)
-
-[node name="Spiny2" parent="." instance=ExtResource("9_spiny")]
-position = Vector2(1680, 297)
-
-[node name="PiranhaPlant" parent="." instance=ExtResource("10_piranha")]
+[node name="PiranhaPlant" parent="." instance=ExtResource("11_piranha")]
 position = Vector2(800, 312)
 
-[node name="PiranhaPlant2" parent="." instance=ExtResource("10_piranha")]
-position = Vector2(1440, 312)
+[node name="Goomba3" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(1000, 297)
+
+[node name="Spiny" parent="." instance=ExtResource("10_spiny")]
+position = Vector2(1040, 297)
+
+[node name="PiranhaPlant2" parent="." instance=ExtResource("11_piranha")]
+position = Vector2(1360, 312)
+
+[node name="Goomba4" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(1480, 297)
+
+[node name="Koopa2" parent="." instance=ExtResource("5_koopa")]
+position = Vector2(1600, 292)
+
+[node name="Goomba5" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(1760, 297)
+
+[node name="Spiny2" parent="." instance=ExtResource("10_spiny")]
+position = Vector2(1920, 297)
+
+[node name="Goomba6" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(2080, 297)
+
+[node name="Koopa3" parent="." instance=ExtResource("5_koopa")]
+position = Vector2(2240, 292)
+
+[node name="Goomba7" parent="." instance=ExtResource("4_goomba")]
+position = Vector2(2400, 297)
+
+[node name="Coin1" parent="." instance=ExtResource("12_coin")]
+position = Vector2(220, 297)
+
+[node name="Coin2" parent="." instance=ExtResource("12_coin")]
+position = Vector2(560, 297)
+
+[node name="Coin3" parent="." instance=ExtResource("12_coin")]
+position = Vector2(920, 233)
+
+[node name="Coin4" parent="." instance=ExtResource("12_coin")]
+position = Vector2(1200, 297)
+
+[node name="Coin5" parent="." instance=ExtResource("12_coin")]
+position = Vector2(1600, 297)
+
+[node name="Coin6" parent="." instance=ExtResource("12_coin")]
+position = Vector2(2000, 297)
+
+[node name="Coin7" parent="." instance=ExtResource("12_coin")]
+position = Vector2(2380, 297)
 
 [node name="Checkpoint" parent="." instance=ExtResource("6_checkpoint")]
-position = Vector2(1300, 288)
+position = Vector2(1520, 288)
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(2584, 260)

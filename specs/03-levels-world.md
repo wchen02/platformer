@@ -107,6 +107,10 @@ Item type can be set per block instance (e.g. export variable or metadata).
 - **Consistency**: Same tile size and grid; no misaligned sprites.
 - **Readability**: Clear distinction between solid, breakable, and hazard; goal visible.
 
+### 4.5 Floor visual matches collision
+
+- **No invisible floor**: Every walkable surface (where the player or enemies can stand) must have visible terrain art. Do not leave collision that extends beyond the sprite—scale the ground/platform sprite so its displayed size matches the collision shape (e.g. for a 32×32 px ground texture and 16 px height: `scale.x = collision_width / 32`, `scale.y = 0.5`).
+
 ---
 
 ## 5. Example Level Layout (1-1 Sketch)
