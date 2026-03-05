@@ -24,12 +24,15 @@ func _on_level_select_pressed() -> void:
 func _input(event: InputEvent) -> void:
 	if has_node("OptionsMenu"):
 		return
+	var viewport := get_viewport()
+	if not viewport:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		_start_game()
-		get_viewport().set_input_as_handled()
+		viewport.set_input_as_handled()
 	if event is InputEventJoypadButton and event.pressed:
 		_start_game()
-		get_viewport().set_input_as_handled()
+		viewport.set_input_as_handled()
 
 
 func _on_options_pressed() -> void:
