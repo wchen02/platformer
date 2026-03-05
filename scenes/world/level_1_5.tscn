@@ -15,22 +15,22 @@
 [ext_resource type="PackedScene" uid="uid://coin_static01" path="res://scenes/items/coin.tscn" id="12_coin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g1"]
-size = Vector2(1200, 48)
+size = Vector2(1200, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2"]
-size = Vector2(1200, 48)
+size = Vector2(1200, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g3"]
-size = Vector2(1200, 48)
+size = Vector2(1200, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4"]
-size = Vector2(1440, 48)
+size = Vector2(1440, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g5"]
-size = Vector2(4800, 48)
+size = Vector2(4800, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
-size = Vector2(480, 48)
+size = Vector2(480, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe"]
 size = Vector2(96, 192)
@@ -49,7 +49,7 @@ kill_y = 1200.0
 [node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
 
 [node name="Ground1" type="StaticBody2D" parent="."]
-position = Vector2(600, 936)
+position = Vector2(600, 960)
 collision_layer = 2
 collision_mask = 0
 
@@ -59,10 +59,10 @@ shape = SubResource("RectangleShape2D_g1")
 [node name="Visual" type="Sprite2D" parent="Ground1"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(12.5, 0.5)
+scale = Vector2(12.5, 1.0)
 
 [node name="Ground2" type="StaticBody2D" parent="."]
-position = Vector2(1680, 936)
+position = Vector2(1680, 960)
 collision_layer = 2
 collision_mask = 0
 
@@ -72,10 +72,10 @@ shape = SubResource("RectangleShape2D_g2")
 [node name="Visual" type="Sprite2D" parent="Ground2"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(12.5, 0.5)
+scale = Vector2(12.5, 1.0)
 
 [node name="Platform1" type="StaticBody2D" parent="."]
-position = Vector2(2040, 744)
+position = Vector2(2040, 768)
 collision_layer = 2
 collision_mask = 0
 
@@ -85,10 +85,10 @@ shape = SubResource("RectangleShape2D_plat")
 [node name="Visual" type="Sprite2D" parent="Platform1"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(5.0, 0.5)
+scale = Vector2(5.0, 1.0)
 
 [node name="Ground3" type="StaticBody2D" parent="."]
-position = Vector2(2760, 936)
+position = Vector2(2760, 960)
 collision_layer = 2
 collision_mask = 0
 
@@ -98,7 +98,7 @@ shape = SubResource("RectangleShape2D_g3")
 [node name="Visual" type="Sprite2D" parent="Ground3"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(12.5, 0.5)
+scale = Vector2(12.5, 1.0)
 
 [node name="Pipe1" type="StaticBody2D" parent="."]
 position = Vector2(3360, 840)
@@ -113,7 +113,7 @@ texture = ExtResource("9_pipe")
 centered = true
 
 [node name="Ground4" type="StaticBody2D" parent="."]
-position = Vector2(4080, 936)
+position = Vector2(4080, 960)
 collision_layer = 2
 collision_mask = 0
 
@@ -123,7 +123,7 @@ shape = SubResource("RectangleShape2D_g4")
 [node name="Visual" type="Sprite2D" parent="Ground4"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(15.0, 0.5)
+scale = Vector2(15.0, 1.0)
 
 [node name="Pipe2" type="StaticBody2D" parent="."]
 position = Vector2(4680, 840)
@@ -138,7 +138,7 @@ texture = ExtResource("9_pipe")
 centered = true
 
 [node name="Platform2" type="StaticBody2D" parent="."]
-position = Vector2(5040, 744)
+position = Vector2(5040, 768)
 collision_layer = 2
 collision_mask = 0
 
@@ -148,10 +148,10 @@ shape = SubResource("RectangleShape2D_plat")
 [node name="Visual" type="Sprite2D" parent="Platform2"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(5.0, 0.5)
+scale = Vector2(5.0, 1.0)
 
 [node name="Ground5" type="StaticBody2D" parent="."]
-position = Vector2(7200, 936)
+position = Vector2(7200, 960)
 collision_layer = 2
 collision_mask = 0
 
@@ -161,7 +161,7 @@ shape = SubResource("RectangleShape2D_g5")
 [node name="Visual" type="Sprite2D" parent="Ground5"]
 texture = ExtResource("8_ground")
 centered = true
-scale = Vector2(50.0, 0.5)
+scale = Vector2(50.0, 1.0)
 
 [node name="Spawn" type="Marker2D" parent="."]
 position = Vector2(240, 864)
@@ -170,7 +170,7 @@ position = Vector2(240, 864)
 position = Vector2(600, 864)
 
 [node name="Brick" parent="." instance=ExtResource("3_brick")]
-position = Vector2(1320, 864)
+position = Vector2(1320, 768)
 
 [node name="QuestionBlock2" parent="." instance=ExtResource("2_question")]
 position = Vector2(1680, 864)
@@ -180,7 +180,7 @@ spawn_item = "fire_flower"
 position = Vector2(2040, 864)
 
 [node name="Brick2" parent="." instance=ExtResource("3_brick")]
-position = Vector2(2520, 864)
+position = Vector2(1320, 672)
 
 [node name="QuestionBlock4" parent="." instance=ExtResource("2_question")]
 position = Vector2(3000, 864)
@@ -192,7 +192,7 @@ position = Vector2(3360, 744)
 position = Vector2(3840, 864)
 
 [node name="Brick3" parent="." instance=ExtResource("3_brick")]
-position = Vector2(4320, 864)
+position = Vector2(2520, 816)
 
 [node name="PiranhaPlant2" parent="." instance=ExtResource("11_piranha")]
 position = Vector2(4680, 744)
@@ -204,13 +204,13 @@ position = Vector2(5040, 864)
 position = Vector2(5640, 864)
 
 [node name="Brick4" parent="." instance=ExtResource("3_brick")]
-position = Vector2(6120, 864)
+position = Vector2(2520, 720)
 
 [node name="QuestionBlock8" parent="." instance=ExtResource("2_question")]
 position = Vector2(6600, 864)
 
 [node name="Brick5" parent="." instance=ExtResource("3_brick")]
-position = Vector2(7080, 864)
+position = Vector2(4320, 720)
 
 [node name="Goomba" parent="." instance=ExtResource("4_goomba")]
 position = Vector2(1080, 891)

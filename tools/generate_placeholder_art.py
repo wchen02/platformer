@@ -204,6 +204,27 @@ def main() -> None:
     paste(brick_img, rect(84, 4, Pal.brick_highlight), 6, 24)
     write_png(os.path.join(tiles, "brick.png"), 96, 96, brick_img)
 
+    # brick_dark.png 96x96 — darker brick variant (visual variety)
+    brick_dark_fill = darken(Pal.brick_fill, 0.65)
+    brick_dark_border = darken(Pal.brick_border, 0.6)
+    brick_dark_mortar = darken(Pal.brick_mortar, 0.55)
+    brick_dark_img = rect(96, 96, brick_dark_fill, brick_dark_border)
+    for y in range(24, 72, 24):
+        paste(brick_dark_img, rect(84, 12, brick_dark_mortar), 6, y)
+    write_png(os.path.join(tiles, "brick_dark.png"), 96, 96, brick_dark_img)
+
+    # brick_cracked.png 96x96 — cracked brick variant (visual variety)
+    brick_cracked_img = rect(96, 96, Pal.brick_fill, Pal.brick_border)
+    for y in range(24, 72, 24):
+        paste(brick_cracked_img, rect(84, 12, Pal.brick_mortar), 6, y)
+    paste(brick_cracked_img, rect(84, 4, Pal.brick_highlight), 6, 24)
+    # crack lines (dark)
+    crack_c = darken(Pal.brick_border, 0.4)
+    paste(brick_cracked_img, rect(6, 60, crack_c), 45, 18)
+    paste(brick_cracked_img, rect(4, 40, crack_c), 30, 50)
+    paste(brick_cracked_img, rect(30, 4, crack_c), 12, 42)
+    write_png(os.path.join(tiles, "brick_cracked.png"), 96, 96, brick_cracked_img)
+
     # ground.png 96x96 — grass top, dirt below, dark line
     ground = rect(96, 96, Pal.ground_grass, Pal.ground_grass_dark)
     paste(ground, rect(96, 24, Pal.ground_dirt), 0, 0)

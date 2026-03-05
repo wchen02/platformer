@@ -39,6 +39,8 @@ var _star_flash_timer: float = 0.0
 const MAX_FIREBALLS := 2
 var _fireball_count: int = 0
 var _fireball_scene: PackedScene = preload("res://scenes/projectiles/fireball.tscn")
+## Last collider we triggered head_bump on; prevents re-triggering every frame while stuck under block (Super Mario: one bounce per hit).
+var _last_head_bump_collider: Object = null
 
 
 func _physics_process(delta: float) -> void:
@@ -141,6 +143,7 @@ func _check_stomp() -> void:
 
 
 func _check_head_bump() -> void:
+	var found_ceiling_head_bump := false
 	for i in get_slide_collision_count():
 		var col := get_slide_collision(i)
 		var n := col.get_normal()
@@ -148,10 +151,16 @@ func _check_head_bump() -> void:
 			continue
 		var collider := col.get_collider()
 		if collider != null and collider.has_method("head_bump"):
+			found_ceiling_head_bump = true
+			if collider == _last_head_bump_collider:
+				break
+			_last_head_bump_collider = collider
 			collider.head_bump()
 			velocity.y = head_bump_velocity
 			AudioManager.play_sfx("bump")
 			break
+	if not found_ceiling_head_bump:
+		_last_head_bump_collider = null
 
 
 func _check_enemy_damage() -> void:
