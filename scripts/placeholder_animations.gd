@@ -5,21 +5,31 @@ extends RefCounted
 
 const FRAME_W := 48
 const FRAME_H := 48
+const FRAME_BIG := 96
 
 
-static func build_player_frames() -> SpriteFrames:
+## Returns SpriteFrames for the given power state: "small" (48x48), "big" or "fire" (96x96, 2x size). Spec 02 §1.2.
+static func build_player_frames(state: String = "small") -> SpriteFrames:
+	match state:
+		"big":
+			return _build_player_frames_big()
+		"fire":
+			return _build_player_frames_fire()
+		_:
+			return _build_player_frames_small()
+
+
+static func _build_player_frames_small() -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	var tex_idle: Texture2D = load("res://assets/art/characters/player_idle.png") as Texture2D
 	var tex_run: Texture2D = load("res://assets/art/characters/player_run.png") as Texture2D
 	var tex_jump: Texture2D = load("res://assets/art/characters/player_jump.png") as Texture2D
 	if not tex_idle or not tex_run or not tex_jump:
 		return sf
-	# idle: 1 frame
 	sf.add_animation(&"idle")
 	sf.add_frame(&"idle", tex_idle, 1.0)
 	sf.set_animation_loop(&"idle", true)
 	sf.set_animation_speed(&"idle", 5.0)
-	# run: 3 frames from sheet
 	sf.add_animation(&"run")
 	for i in 3:
 		var at := AtlasTexture.new()
@@ -28,7 +38,58 @@ static func build_player_frames() -> SpriteFrames:
 		sf.add_frame(&"run", at, 1.0)
 	sf.set_animation_loop(&"run", true)
 	sf.set_animation_speed(&"run", 10.0)
-	# jump: 1 frame
+	sf.add_animation(&"jump")
+	sf.add_frame(&"jump", tex_jump, 1.0)
+	sf.set_animation_loop(&"jump", false)
+	sf.set_animation_speed(&"jump", 5.0)
+	return sf
+
+
+static func _build_player_frames_big() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex_idle: Texture2D = load("res://assets/art/characters/player_big_idle.png") as Texture2D
+	var tex_run: Texture2D = load("res://assets/art/characters/player_big_run.png") as Texture2D
+	var tex_jump: Texture2D = load("res://assets/art/characters/player_big_jump.png") as Texture2D
+	if not tex_idle or not tex_run or not tex_jump:
+		return sf
+	sf.add_animation(&"idle")
+	sf.add_frame(&"idle", tex_idle, 1.0)
+	sf.set_animation_loop(&"idle", true)
+	sf.set_animation_speed(&"idle", 5.0)
+	sf.add_animation(&"run")
+	for i in 3:
+		var at := AtlasTexture.new()
+		at.atlas = tex_run
+		at.region = Rect2(i * FRAME_BIG, 0, FRAME_BIG, FRAME_BIG)
+		sf.add_frame(&"run", at, 1.0)
+	sf.set_animation_loop(&"run", true)
+	sf.set_animation_speed(&"run", 10.0)
+	sf.add_animation(&"jump")
+	sf.add_frame(&"jump", tex_jump, 1.0)
+	sf.set_animation_loop(&"jump", false)
+	sf.set_animation_speed(&"jump", 5.0)
+	return sf
+
+
+static func _build_player_frames_fire() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex_idle: Texture2D = load("res://assets/art/characters/player_fire_idle.png") as Texture2D
+	var tex_run: Texture2D = load("res://assets/art/characters/player_fire_run.png") as Texture2D
+	var tex_jump: Texture2D = load("res://assets/art/characters/player_fire_jump.png") as Texture2D
+	if not tex_idle or not tex_run or not tex_jump:
+		return sf
+	sf.add_animation(&"idle")
+	sf.add_frame(&"idle", tex_idle, 1.0)
+	sf.set_animation_loop(&"idle", true)
+	sf.set_animation_speed(&"idle", 5.0)
+	sf.add_animation(&"run")
+	for i in 3:
+		var at := AtlasTexture.new()
+		at.atlas = tex_run
+		at.region = Rect2(i * FRAME_BIG, 0, FRAME_BIG, FRAME_BIG)
+		sf.add_frame(&"run", at, 1.0)
+	sf.set_animation_loop(&"run", true)
+	sf.set_animation_speed(&"run", 10.0)
 	sf.add_animation(&"jump")
 	sf.add_frame(&"jump", tex_jump, 1.0)
 	sf.set_animation_loop(&"jump", false)

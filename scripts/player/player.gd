@@ -44,11 +44,7 @@ var _last_head_bump_collider: Object = null
 
 
 func _ready() -> void:
-	var anim := get_node_or_null("Visual") as AnimatedSprite2D
-	if anim:
-		anim.sprite_frames = PlaceholderAnimations.build_player_frames()
-		if anim.sprite_frames.get_animation_names().size() > 0:
-			anim.play(&"idle")
+	_update_visual_for_state()
 
 
 func _physics_process(delta: float) -> void:
@@ -239,6 +235,7 @@ func collect_fire_flower(_flower: Node) -> void:
 	if _power_state == "small":
 		_apply_big_collision_and_visual()
 	_power_state = "fire"
+	_update_visual_for_state()
 	power_changed.emit("fire")
 
 
@@ -279,18 +276,28 @@ func collect_mushroom(_mushroom: Node) -> void:
 	power_changed.emit("big")
 
 
+## Updates AnimatedSprite2D to match _power_state: small (48x48), big/fire (96x96, 2x size). Spec 02 §1.2.
+## Offsets Visual so sprite feet align with collision bottom (small: 16px tall collision, big/fire: 32px).
+func _update_visual_for_state() -> void:
+	var anim := get_node_or_null("Visual") as AnimatedSprite2D
+	if not anim:
+		return
+	anim.sprite_frames = PlaceholderAnimations.build_player_frames(_power_state)
+	if anim.sprite_frames.get_animation_names().size() > 0:
+		anim.play(&"idle")
+	anim.scale = Vector2(1.0, 1.0)
+	# Align sprite bottom with collision bottom: small 48px sprite / 16px collision → offset -16; big/fire 96px / 32px → offset -32.
+	if _power_state == "small":
+		anim.position.y = -16
+	else:
+		anim.position.y = -32
+
+
 func _apply_big_collision_and_visual() -> void:
 	var shape_node := get_node_or_null("CollisionShape2D") as CollisionShape2D
 	if shape_node and shape_node.shape is RectangleShape2D:
 		(shape_node.shape as RectangleShape2D).size = Vector2(14, 32)
-	var visual_node := get_node_or_null("Visual") as Polygon2D
-	if visual_node:
-		var poly := PackedVector2Array()
-		poly.push_back(Vector2(-7, -16))
-		poly.push_back(Vector2(7, -16))
-		poly.push_back(Vector2(7, 16))
-		poly.push_back(Vector2(-7, 16))
-		visual_node.polygon = poly
+	_update_visual_for_state()
 
 
 ## Called on respawn; reset to small state (spec 02 §1.5).
@@ -305,14 +312,7 @@ func reset_to_small() -> void:
 	var shape_node := get_node_or_null("CollisionShape2D") as CollisionShape2D
 	if shape_node and shape_node.shape is RectangleShape2D:
 		(shape_node.shape as RectangleShape2D).size = Vector2(14, 16)
-	var visual_node := get_node_or_null("Visual") as Polygon2D
-	if visual_node:
-		var poly := PackedVector2Array()
-		poly.push_back(Vector2(-7, -8))
-		poly.push_back(Vector2(7, -8))
-		poly.push_back(Vector2(7, 8))
-		poly.push_back(Vector2(-7, 8))
-		visual_node.polygon = poly
+	_update_visual_for_state()
 	power_changed.emit("small")
 
 

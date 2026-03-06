@@ -243,6 +243,87 @@ def main() -> None:
     # Idle as single frame (same as player_small) for SpriteFrames
     write_png(os.path.join(chars, "player_idle.png"), 48, 48, player_idle)
 
+    # --- Player big (2x size, 96x96): taller Mario, same palette (spec 02 §1.2)
+    def player_big_frame(leg_left_dx: int, leg_right_dx: int, cap_dy: int = 0, arms_up: bool = False) -> list[bytes]:
+        """One 96x96 frame for big state. Double scale of small; taller body/legs."""
+        p = fill(96, 96, rgba(0, 0, 0, 0))
+        # Cap (2x)
+        paste(p, rect(60, 24, Pal.cap_dark), 18, 0 + cap_dy)
+        paste(p, rect(60, 20, Pal.cap), 18, 4 + cap_dy)
+        paste(p, rect(24, 8, Pal.cap_highlight), 36, 4 + cap_dy)
+        # Face (2x)
+        paste(p, rect(48, 48, Pal.skin), 24, 24)
+        paste(p, rect(16, 12, Pal.skin_highlight), 40, 28)
+        paste(p, rect(8, 8, Pal.eye), 32, 36)
+        paste(p, rect(8, 8, Pal.eye), 56, 36)
+        if arms_up:
+            paste(p, rect(12, 20, Pal.skin), 12, 20)
+            paste(p, rect(12, 20, Pal.skin), 72, 20)
+        # Body overalls (2x)
+        paste(p, rect(48, 28, Pal.overalls), 24, 72)
+        paste(p, rect(12, 28, Pal.overalls_stripe), 42, 72)
+        paste(p, rect(8, 28, Pal.overalls_shadow), 24, 72)
+        # Legs/shoes (2x)
+        paste(p, rect(24, 24, Pal.shoe), 12 + leg_left_dx, 72)
+        paste(p, rect(12, 8, Pal.shoe_dark), 12 + leg_left_dx, 88)
+        paste(p, rect(24, 24, Pal.shoe), 60 + leg_right_dx, 72)
+        paste(p, rect(12, 8, Pal.shoe_dark), 60 + leg_right_dx, 88)
+        return p
+
+    player_big_idle = player_big_frame(0, 0)
+    player_big_run_frames = [
+        player_big_frame(-4, 4, 0),
+        player_big_frame(0, 0, 2),
+        player_big_frame(4, -4, 0),
+    ]
+    player_big_run_sheet = horizontal_strip(player_big_run_frames, 96, 96)
+    write_png(os.path.join(chars, "player_big_run.png"), 96 * 3, 96, player_big_run_sheet)
+    player_big_jump = player_big_frame(0, 0, -2, arms_up=True)
+    write_png(os.path.join(chars, "player_big_jump.png"), 96, 96, player_big_jump)
+    write_png(os.path.join(chars, "player_big_idle.png"), 96, 96, player_big_idle)
+
+    # --- Player fire/flower (2x size, 96x96): white cap + red trim, flower accent (spec 02 §3.2)
+    fire_cap_white = rgba(255, 255, 255)
+    fire_cap_red = rgba(220, 60, 60)
+    fire_cap_highlight = rgba(255, 255, 255)
+    fire_flower_center_small = rgba(255, 100, 30)
+
+    def player_fire_frame(leg_left_dx: int, leg_right_dx: int, cap_dy: int = 0, arms_up: bool = False) -> list[bytes]:
+        """One 96x96 frame for fire state. White/red cap, flower accent on cap."""
+        p = fill(96, 96, rgba(0, 0, 0, 0))
+        paste(p, rect(60, 24, fire_cap_red), 18, 0 + cap_dy)
+        paste(p, rect(60, 20, fire_cap_white), 18, 4 + cap_dy)
+        paste(p, rect(24, 8, fire_cap_highlight), 36, 4 + cap_dy)
+        # Flower center on cap
+        paste(p, rect(16, 16, fire_flower_center_small), 40, 8 + cap_dy)
+        paste(p, rect(48, 48, Pal.skin), 24, 24)
+        paste(p, rect(16, 12, Pal.skin_highlight), 40, 28)
+        paste(p, rect(8, 8, Pal.eye), 32, 36)
+        paste(p, rect(8, 8, Pal.eye), 56, 36)
+        if arms_up:
+            paste(p, rect(12, 20, Pal.skin), 12, 20)
+            paste(p, rect(12, 20, Pal.skin), 72, 20)
+        paste(p, rect(48, 28, Pal.overalls), 24, 72)
+        paste(p, rect(12, 28, Pal.overalls_stripe), 42, 72)
+        paste(p, rect(8, 28, Pal.overalls_shadow), 24, 72)
+        paste(p, rect(24, 24, Pal.shoe), 12 + leg_left_dx, 72)
+        paste(p, rect(12, 8, Pal.shoe_dark), 12 + leg_left_dx, 88)
+        paste(p, rect(24, 24, Pal.shoe), 60 + leg_right_dx, 72)
+        paste(p, rect(12, 8, Pal.shoe_dark), 60 + leg_right_dx, 88)
+        return p
+
+    player_fire_idle = player_fire_frame(0, 0)
+    player_fire_run_frames = [
+        player_fire_frame(-4, 4, 0),
+        player_fire_frame(0, 0, 2),
+        player_fire_frame(4, -4, 0),
+    ]
+    player_fire_run_sheet = horizontal_strip(player_fire_run_frames, 96, 96)
+    write_png(os.path.join(chars, "player_fire_run.png"), 96 * 3, 96, player_fire_run_sheet)
+    player_fire_jump = player_fire_frame(0, 0, -2, arms_up=True)
+    write_png(os.path.join(chars, "player_fire_jump.png"), 96, 96, player_fire_jump)
+    write_png(os.path.join(chars, "player_fire_idle.png"), 96, 96, player_fire_idle)
+
     # --- Tiles: 96x96 / 96x192 / 1536x384; used by scenes/blocks/, scenes/world/
     # question_block.png 96x96 — blocks; inner highlight and shadow, bold ?
     qblock = rect(96, 96, Pal.qblock_fill, Pal.qblock_border)
