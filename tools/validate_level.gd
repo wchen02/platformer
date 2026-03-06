@@ -3,7 +3,6 @@ extends Node
 ## Usage: godot --path . --headless res://tools/run_validate_level.tscn
 ## Set GEN_LEVEL_VALIDATE to the level path (e.g. res://scenes/world/generated_level_7.tscn).
 
-
 func _ready() -> void:
 	call_deferred("_run_and_quit")
 
@@ -32,15 +31,15 @@ func _run_and_quit() -> void:
 		get_tree().quit(1)
 		return
 
-	var level: Node2D = (res as PackedScene).instantiate()
+	var packed: PackedScene = res as PackedScene
 	var validator := LevelValidator.new()
-	var valid := validator.validate(level)
-	level.free()
+	var valid := validator.validate_from_packed_scene(packed)
 
 	var report := validator.get_report()
 	if report.is_empty():
 		report = "OK"
 	print(report)
+
 	get_tree().quit(0 if valid else 1)
 
 

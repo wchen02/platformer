@@ -68,17 +68,19 @@ static func build_level(config: LevelGeneratorConfig, rng: RandomNumberGenerator
 	var bg := LEVEL_BG_SCENE.instantiate()
 	level.add_child(bg)
 
-	_build_terrain(level, config, r)
+	var terrain_segments := _build_terrain(level, config, r)
 	_build_spawn_and_goal(level, config)
 	_build_blocks(level, config, r)
 	_build_enemies(level, config, r)
-	_build_coins(level, config, r)
+	_build_coins(level, config, r, terrain_segments)
 	_build_checkpoints(level, config, r)
 
 	return level
 
 
-static func _build_terrain(root: Node2D, config: LevelGeneratorConfig, r: RandomNumberGenerator) -> void:
+## Returns array of {left, right} for each main terrain segment (so coins can be placed on ground only).
+static func _build_terrain(root: Node2D, config: LevelGeneratorConfig, r: RandomNumberGenerator) -> Array:
+	var segment_ranges: Array[Dictionary] = []
 	var w := config.level_width_px
 	var gap_count := config.gap_count if config.gaps_enabled else 0
 	var gap_positions: Array[float] = []
@@ -124,6 +126,7 @@ static func _build_terrain(root: Node2D, config: LevelGeneratorConfig, r: Random
 			vis.scale = Vector2(seg_width / 32.0, 1.0)
 			body.add_child(vis)
 			root.add_child(body)
+			segment_ranges.append({"left": segment_start, "right": segment_end})
 
 		segment_start = segment_end
 
@@ -152,7 +155,7 @@ static func _build_terrain(root: Node2D, config: LevelGeneratorConfig, r: Random
 			body.add_child(vis)
 			root.add_child(body)
 
-	# Pipes
+	# Pipes (scale per spec 4.5: sprite scale matches collision size / 32)
 	if config.pipes_enabled and config.pipe_count > 0:
 		var pipe_x_step := (w - 600) / (config.pipe_count + 1)
 		for i in config.pipe_count:
@@ -170,8 +173,11 @@ static func _build_terrain(root: Node2D, config: LevelGeneratorConfig, r: Random
 			var vis := Sprite2D.new()
 			vis.texture = PIPE_TEXTURE
 			vis.centered = true
+			vis.scale = Vector2(96.0 / 32.0, 192.0 / 32.0)
 			body.add_child(vis)
 			root.add_child(body)
+
+	return segment_ranges
 
 
 static func _build_spawn_and_goal(root: Node2D, config: LevelGeneratorConfig) -> void:
@@ -302,16 +308,29 @@ static func _build_enemies(root: Node2D, config: LevelGeneratorConfig, r: Random
 		_spacing_reserve(used_x, x)
 
 
-static func _build_coins(root: Node2D, config: LevelGeneratorConfig, r: RandomNumberGenerator) -> void:
+static func _build_coins(root: Node2D, config: LevelGeneratorConfig, r: RandomNumberGenerator, segment_ranges: Array) -> void:
 	if config.coin_density <= 0:
+		return
+	if segment_ranges.is_empty():
 		return
 	var w := config.level_width_px
 	var count := maxi(0, int(2 + config.coin_density * (w / 200)))
 	var safe_left := SPAWN_X + 200
 	var safe_right := w - 300
 	var used_x: Array[float] = []
-	for i in count:
+	var placed := 0
+	var max_attempts := count * 8
+	for attempt in max_attempts:
+		if placed >= count:
+			break
 		var x := safe_left + r.randf_range(0, maxf(0, safe_right - safe_left))
+		var on_ground := false
+		for seg in segment_ranges:
+			if x >= seg.left and x <= seg.right:
+				on_ground = true
+				break
+		if not on_ground:
+			continue
 		var ok := true
 		for u in used_x:
 			if abs(u - x) < MIN_COIN_SPACING:
@@ -323,6 +342,7 @@ static func _build_coins(root: Node2D, config: LevelGeneratorConfig, r: RandomNu
 		coin.position = Vector2(x, ENEMY_GROUND_Y)
 		root.add_child(coin)
 		used_x.append(x)
+		placed += 1
 
 
 static func _build_checkpoints(root: Node2D, config: LevelGeneratorConfig, r: RandomNumberGenerator) -> void:
