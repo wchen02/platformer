@@ -23,6 +23,7 @@ func _ready() -> void:
 	_ensure_audio_buses()
 	_bgm_player = AudioStreamPlayer.new()
 	_bgm_player.bus = BUS_MUSIC
+	_bgm_player.finished.connect(_on_bgm_finished)
 	add_child(_bgm_player)
 	for i in SFX_POOL_SIZE:
 		var p := AudioStreamPlayer.new()
@@ -104,6 +105,12 @@ func stop_bgm() -> void:
 	_bgm_player.stop()
 	_bgm_player.stream = null
 	_current_bgm_path = ""
+
+
+func _on_bgm_finished() -> void:
+	# Loop BGM: restart playback when track ends (import may have loop disabled).
+	if _current_bgm_path.is_empty() == false and _bgm_player.stream != null:
+		_bgm_player.play()
 
 
 ## Release all stream references on exit so headless/CI exits without resource leaks.
