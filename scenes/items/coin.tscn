@@ -1,8 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://coin_static01"]
 
 [ext_resource type="Script" path="res://scripts/items/coin.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/art/items/coin.png" id="2_texture"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_coin"]
 size = Vector2(42, 42)
 
@@ -15,6 +13,5 @@ script = ExtResource("1_script")
 position = Vector2(0, 0)
 shape = SubResource("RectangleShape2D_coin")
 
-[node name="Visual" type="Sprite2D" parent="."]
-texture = ExtResource("2_texture")
+[node name="Visual" type="AnimatedSprite2D" parent="."]
 centered = true

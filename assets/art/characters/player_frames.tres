@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=9 format=3]
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/player_idle.png" id="1_idle"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/player_run.png" id="2_run"]

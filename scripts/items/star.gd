@@ -12,6 +12,11 @@ var _direction: float = 1.0
 
 func _ready() -> void:
 	add_to_group("powerup")
+	var anim := get_node_or_null("Visual") as AnimatedSprite2D
+	if anim:
+		anim.sprite_frames = PlaceholderAnimations.build_star_frames()
+		if anim.sprite_frames.get_animation_names().size() > 0:
+			anim.play(&"idle")
 	if collect_area:
 		collect_area.body_entered.connect(_on_body_entered)
 

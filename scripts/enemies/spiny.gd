@@ -14,17 +14,33 @@ var _direction: float = -1.0
 func _ready() -> void:
 	velocity.x = _direction * speed
 	add_to_group("enemy")
+	var anim := get_node_or_null("Visual") as AnimatedSprite2D
+	if anim:
+		anim.sprite_frames = PlaceholderAnimations.build_spiny_frames()
+		if anim.sprite_frames.get_animation_names().size() > 0:
+			anim.play(&"walk")
 	_scale_visual_to_collision()
 
 
 func _scale_visual_to_collision() -> void:
-	var vis := get_node_or_null("Visual") as Sprite2D
+	var vis := get_node_or_null("Visual") as Node2D
 	var col := get_node_or_null("CollisionShape2D") as CollisionShape2D
-	if vis and vis.texture and col and col.shape is RectangleShape2D:
-		var col_size := (col.shape as RectangleShape2D).size
-		var tex_size := vis.texture.get_size()
-		if tex_size.x > 0 and tex_size.y > 0:
-			vis.scale = col_size / tex_size
+	if not vis or not col or not col.shape is RectangleShape2D:
+		return
+	var col_size := (col.shape as RectangleShape2D).size
+	var frame_size := Vector2(48, 42)
+	var spr := vis as Sprite2D
+	if spr and spr.texture:
+		frame_size = spr.texture.get_size()
+	var anim := vis as AnimatedSprite2D
+	if anim and anim.sprite_frames:
+		var names: PackedStringArray = anim.sprite_frames.get_animation_names()
+		if names.size() > 0:
+			var fr: Texture2D = anim.sprite_frames.get_frame_texture(names[0], 0)
+			if fr:
+				frame_size = fr.get_size()
+	if frame_size.x > 0 and frame_size.y > 0:
+		vis.scale = col_size / frame_size
 
 
 func _physics_process(delta: float) -> void:
@@ -35,6 +51,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_check_edges_and_walls()
 	velocity.x = _direction * speed
+	var anim := get_node_or_null("Visual") as AnimatedSprite2D
+	if anim:
+		anim.flip_h = _direction > 0
 
 
 func _check_edges_and_walls() -> void:

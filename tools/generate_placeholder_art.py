@@ -252,6 +252,19 @@ def main() -> None:
     paste(qblock, rect(18, 18, Pal.qblock_highlight), 14, 14)
     paste(qblock, rect(36, 30, Pal.qblock_highlight), 30, 33)  # ? shape
     write_png(os.path.join(tiles, "question_block.png"), 96, 96, qblock)
+    # question_block animation: normal, hit (slight squash highlight), empty/used
+    qblock_hit = rect(96, 96, Pal.qblock_fill, Pal.qblock_border)
+    for i in range(12, 84, 24):
+        for j in range(12, 84, 24):
+            paste(qblock_hit, rect(18, 18, Pal.qblock_shadow), i, j)
+    paste(qblock_hit, rect(24, 24, Pal.qblock_highlight), 12, 14)
+    paste(qblock_hit, rect(36, 30, Pal.qblock_highlight), 30, 35)
+    qblock_used = rect(96, 96, darken(Pal.qblock_fill, 0.75), darken(Pal.qblock_border, 0.75))
+    for i in range(12, 84, 24):
+        for j in range(12, 84, 24):
+            paste(qblock_used, rect(18, 18, darken(Pal.qblock_shadow, 0.8)), i, j)
+    qblock_sheet = horizontal_strip([qblock, qblock_hit, qblock_used], 96, 96)
+    write_png(os.path.join(tiles, "question_block_anim.png"), 96 * 3, 96, qblock_sheet)
 
     # brick.png 96x96 — brick block; mortar lines, top-edge highlight
     brick_img = rect(96, 96, Pal.brick_fill, Pal.brick_border)
@@ -280,6 +293,9 @@ def main() -> None:
     paste(brick_cracked_img, rect(4, 40, crack_c), 30, 50)
     paste(brick_cracked_img, rect(30, 4, crack_c), 12, 42)
     write_png(os.path.join(tiles, "brick_cracked.png"), 96, 96, brick_cracked_img)
+    # brick animation: normal, cracked (2-frame sheet for AnimatedSprite2D)
+    brick_anim_sheet = horizontal_strip([brick_img, brick_cracked_img], 96, 96)
+    write_png(os.path.join(tiles, "brick_anim.png"), 96 * 2, 96, brick_anim_sheet)
 
     # ground.png 96x96 — grass top, dirt below, dark line
     ground = rect(96, 96, Pal.ground_grass, Pal.ground_grass_dark)
@@ -334,6 +350,23 @@ def main() -> None:
     paste(mushroom, rect(12, 12, Pal.shoe), 6, 42)
     paste(mushroom, rect(12, 12, Pal.shoe), 30, 42)
     write_png(os.path.join(items, "mushroom.png"), 48, 48, mushroom)
+    # mushroom idle wobble (2 frames — cap shift)
+    mushroom_w0 = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(mushroom_w0, rect(42, 18, Pal.mushroom_cap, Pal.mushroom_cap_dark), 3, 0)
+    paste(mushroom_w0, rect(12, 12, Pal.mushroom_cap_spot), 18, 6)
+    paste(mushroom_w0, rect(36, 30, Pal.mushroom_stem), 6, 18)
+    paste(mushroom_w0, rect(12, 30, Pal.mushroom_stem_shadow), 6, 18)
+    paste(mushroom_w0, rect(12, 12, Pal.shoe), 6, 42)
+    paste(mushroom_w0, rect(12, 12, Pal.shoe), 30, 42)
+    mushroom_w1 = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(mushroom_w1, rect(42, 18, Pal.mushroom_cap, Pal.mushroom_cap_dark), 3, 2)
+    paste(mushroom_w1, rect(12, 12, Pal.mushroom_cap_spot), 18, 8)
+    paste(mushroom_w1, rect(36, 30, Pal.mushroom_stem), 6, 18)
+    paste(mushroom_w1, rect(12, 30, Pal.mushroom_stem_shadow), 6, 18)
+    paste(mushroom_w1, rect(12, 12, Pal.shoe), 6, 42)
+    paste(mushroom_w1, rect(12, 12, Pal.shoe), 30, 42)
+    mushroom_idle_sheet = horizontal_strip([mushroom_w0, mushroom_w1], 48, 48)
+    write_png(os.path.join(items, "mushroom_idle.png"), 48 * 2, 48, mushroom_idle_sheet)
 
     # fire_flower.png 48x48 — power-up; petals highlight, dark center
     fire_flower = fill(48, 48, rgba(0, 0, 0, 0))
@@ -353,6 +386,17 @@ def main() -> None:
     paste(star_img, rect(12, 12, Pal.star_yellow), 30, 30)
     paste(star_img, rect(12, 12, Pal.star_yellow), 18, 18)
     write_png(os.path.join(items, "star.png"), 48, 48, star_img)
+    # star idle (2 frames — highlight shift)
+    star_s0 = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(star_s0, rect(12, 12, Pal.star_highlight), 18, 6)
+    for _x, _y in [(6, 18), (30, 18), (6, 30), (30, 30), (18, 18)]:
+        paste(star_s0, rect(12, 12, Pal.star_yellow), _x, _y)
+    star_s1 = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(star_s1, rect(12, 12, Pal.star_highlight), 20, 8)
+    for _x, _y in [(6, 18), (30, 18), (6, 30), (30, 30), (18, 18)]:
+        paste(star_s1, rect(12, 12, Pal.star_yellow), _x, _y)
+    star_idle_sheet = horizontal_strip([star_s0, star_s1], 48, 48)
+    write_png(os.path.join(items, "star_idle.png"), 48 * 2, 48, star_idle_sheet)
 
     # --- Enemies: 48x48 / 48x60 / 48x42 / 48x96; used by scenes/enemies/
     # goomba.png 48x48 — patrol enemy; brow/eyes, underbelly, feet
@@ -396,6 +440,21 @@ def main() -> None:
     paste(koopa, rect(12, 18, Pal.koopa_leg), 6, 42)
     paste(koopa, rect(12, 18, Pal.koopa_leg), 30, 42)
     write_png(os.path.join(chars, "koopa.png"), 48, 60, koopa)
+    # Koopa animation sheets: walk (2 frames), shell (1 frame 48x48)
+    def koopa_frame(leg_left_dx: int, leg_right_dx: int) -> list[bytes]:
+        k = fill(48, 60, rgba(0, 0, 0, 0))
+        paste(k, rect(42, 18, Pal.koopa_shell, Pal.koopa_shell_dark), 3, 0)
+        paste(k, rect(18, 12, Pal.koopa_shell_light), 15, 6)
+        paste(k, rect(36, 36, Pal.koopa_body), 6, 18)
+        paste(k, rect(12, 18, Pal.koopa_leg), 6 + leg_left_dx, 42)
+        paste(k, rect(12, 18, Pal.koopa_leg), 30 + leg_right_dx, 42)
+        return k
+    koopa_walk_sheet = horizontal_strip([koopa_frame(-2, 2), koopa_frame(2, -2)], 48, 60)
+    write_png(os.path.join(chars, "koopa_walk.png"), 48 * 2, 60, koopa_walk_sheet)
+    koopa_shell_img = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(koopa_shell_img, rect(42, 42, Pal.koopa_shell, Pal.koopa_shell_dark), 3, 3)
+    paste(koopa_shell_img, rect(24, 24, Pal.koopa_shell_light), 12, 12)
+    write_png(os.path.join(chars, "koopa_shell.png"), 48, 48, koopa_shell_img)
 
     # spiny.png 48x42 — stomp-proof enemy; spines, shell highlight
     spiny = fill(48, 42, rgba(0, 0, 0, 0))
@@ -406,6 +465,23 @@ def main() -> None:
     paste(spiny, rect(6, 6, Pal.spiny_spine), 30, 0)
     paste(spiny, rect(6, 6, Pal.spiny_spine), 36, 0)
     write_png(os.path.join(chars, "spiny.png"), 48, 42, spiny)
+    # Spiny walk (2 frames — foot shift)
+    spiny_0 = fill(48, 42, rgba(0, 0, 0, 0))
+    paste(spiny_0, rect(42, 30, Pal.spiny_shell, Pal.spiny_shell_dark), 3, 6)
+    paste(spiny_0, rect(12, 12, Pal.spiny_shell_light), 18, 6)
+    for dx, dy in [(6, 0), (18, 0), (30, 0), (36, 0)]:
+        paste(spiny_0, rect(6, 6, Pal.spiny_spine), dx, dy)
+    paste(spiny_0, rect(12, 8, Pal.shoe_dark), 6, 34)
+    paste(spiny_0, rect(12, 8, Pal.shoe_dark), 30, 34)
+    spiny_1 = fill(48, 42, rgba(0, 0, 0, 0))
+    paste(spiny_1, rect(42, 30, Pal.spiny_shell, Pal.spiny_shell_dark), 3, 6)
+    paste(spiny_1, rect(12, 12, Pal.spiny_shell_light), 18, 6)
+    for dx, dy in [(6, 0), (18, 0), (30, 0), (36, 0)]:
+        paste(spiny_1, rect(6, 6, Pal.spiny_spine), dx, dy)
+    paste(spiny_1, rect(12, 8, Pal.shoe_dark), 4, 34)
+    paste(spiny_1, rect(12, 8, Pal.shoe_dark), 32, 34)
+    spiny_walk_sheet = horizontal_strip([spiny_0, spiny_1], 48, 42)
+    write_png(os.path.join(chars, "spiny_walk.png"), 48 * 2, 42, spiny_walk_sheet)
 
     # piranha_plant.png 48x96 — stem, head with mouth
     piranha_plant = fill(48, 96, rgba(0, 0, 0, 0))
@@ -413,6 +489,17 @@ def main() -> None:
     paste(piranha_plant, rect(42, 30, Pal.piranha_head), 3, 6)
     paste(piranha_plant, rect(36, 12, Pal.piranha_mouth, Pal.piranha_mouth_dark), 6, 12)
     write_png(os.path.join(chars, "piranha_plant.png"), 48, 96, piranha_plant)
+    # Piranha idle: open mouth / closed mouth (2 frames)
+    piranha_open = fill(48, 96, rgba(0, 0, 0, 0))
+    paste(piranha_open, rect(30, 60, Pal.piranha_stem, Pal.piranha_stem_dark), 9, 36)
+    paste(piranha_open, rect(42, 30, Pal.piranha_head), 3, 6)
+    paste(piranha_open, rect(36, 12, Pal.piranha_mouth, Pal.piranha_mouth_dark), 6, 12)
+    piranha_closed = fill(48, 96, rgba(0, 0, 0, 0))
+    paste(piranha_closed, rect(30, 60, Pal.piranha_stem, Pal.piranha_stem_dark), 9, 36)
+    paste(piranha_closed, rect(42, 30, Pal.piranha_head), 3, 6)
+    paste(piranha_closed, rect(36, 6, darken(Pal.piranha_mouth, 0.7)), 6, 15)
+    piranha_idle_sheet = horizontal_strip([piranha_open, piranha_closed], 48, 96)
+    write_png(os.path.join(chars, "piranha_idle.png"), 48 * 2, 96, piranha_idle_sheet)
 
     # pipe.png 96x192 — terrain; vertical stripe shading, rim
     pipe = rect(96, 192, Pal.pipe_green, Pal.pipe_green_dark)
@@ -479,6 +566,14 @@ def main() -> None:
     paste(goal_pole, rect(72, 48, Pal.goal_flag), 0, 0)
     paste(goal_pole, rect(24, 48, Pal.goal_flag_shadow), 48, 12)
     write_png(os.path.join(tiles, "goal_flag.png"), 96, 192, goal_pole)
+    # goal_flag wave (2 frames — flag offset)
+    goal_f2 = fill(96, 192, rgba(0, 0, 0, 0))
+    paste(goal_f2, rect(18, 192, Pal.goal_pole), 39, 0)
+    paste(goal_f2, rect(12, 192, Pal.goal_pole_shine), 42, 0)
+    paste(goal_f2, rect(72, 48, Pal.goal_flag), -8, 4)
+    paste(goal_f2, rect(24, 48, Pal.goal_flag_shadow), 40, 16)
+    goal_wave_sheet = horizontal_strip([goal_pole, goal_f2], 96, 192)
+    write_png(os.path.join(tiles, "goal_flag_wave.png"), 96 * 2, 192, goal_wave_sheet)
 
     # --- UI: HUD/menus; coin_icon stays 16x16
     def circle_16(r: int, g: int, b: int) -> list[bytes]:

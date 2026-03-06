@@ -3,9 +3,16 @@ extends StaticBody2D
 
 @export var spawn_item: String = "coin"  # "coin", "mushroom", "fire_flower", "star", or "1up"
 
-@onready var visual: Sprite2D = $Visual
+@onready var visual: CanvasItem = $Visual
 
 var _used: bool = false
+
+func _ready() -> void:
+	var anim := get_node_or_null("Visual") as AnimatedSprite2D
+	if anim:
+		anim.sprite_frames = PlaceholderAnimations.build_question_block_frames()
+		if anim.sprite_frames.get_animation_names().size() > 0:
+			anim.play(&"normal")
 
 const USED_COLOR := Color(0.45, 0.35, 0.25, 1)
 const COIN_SCORE := 200
@@ -19,6 +26,12 @@ func head_bump() -> void:
 	if _used:
 		return
 	_used = true
+	var anim := visual as AnimatedSprite2D
+	if anim and anim.sprite_frames and anim.sprite_frames.has_animation(&"hit"):
+		anim.play(&"hit")
+		if anim.animation_finished.is_connected(_on_question_hit_finished):
+			anim.animation_finished.disconnect(_on_question_hit_finished)
+		anim.animation_finished.connect(_on_question_hit_finished)
 	if spawn_item == "mushroom":
 		_spawn_mushroom()
 	elif spawn_item == "fire_flower":
@@ -31,8 +44,16 @@ func head_bump() -> void:
 		AudioManager.play_sfx("coin")
 		GameManager.add_coin()
 		GameManager.add_score(COIN_SCORE)
-	if visual:
+	if visual and not anim:
 		visual.modulate = USED_COLOR
+
+
+func _on_question_hit_finished() -> void:
+	var anim := visual as AnimatedSprite2D
+	if anim and anim.sprite_frames and anim.sprite_frames.has_animation(&"used"):
+		if anim.animation_finished.is_connected(_on_question_hit_finished):
+			anim.animation_finished.disconnect(_on_question_hit_finished)
+		anim.play(&"used")
 
 
 func _spawn_mushroom() -> void:

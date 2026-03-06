@@ -60,3 +60,173 @@ static func build_goomba_frames() -> SpriteFrames:
 	sf.set_animation_loop(&"squished", false)
 	sf.set_animation_speed(&"squished", 5.0)
 	return sf
+
+
+static func build_koopa_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex_walk: Texture2D = load("res://assets/art/characters/koopa_walk.png") as Texture2D
+	var tex_shell: Texture2D = load("res://assets/art/characters/koopa_shell.png") as Texture2D
+	if not tex_walk or not tex_shell:
+		return sf
+	sf.add_animation(&"walk")
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = tex_walk
+		at.region = Rect2(i * FRAME_W, 0, FRAME_W, 60)
+		sf.add_frame(&"walk", at, 1.0)
+	sf.set_animation_loop(&"walk", true)
+	sf.set_animation_speed(&"walk", 5.0)
+	sf.add_animation(&"shell")
+	sf.add_frame(&"shell", tex_shell, 1.0)
+	sf.set_animation_loop(&"shell", true)
+	sf.set_animation_speed(&"shell", 5.0)
+	return sf
+
+
+static func build_spiny_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex_walk: Texture2D = load("res://assets/art/characters/spiny_walk.png") as Texture2D
+	if not tex_walk:
+		return sf
+	sf.add_animation(&"walk")
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = tex_walk
+		at.region = Rect2(i * FRAME_W, 0, FRAME_W, 42)
+		sf.add_frame(&"walk", at, 1.0)
+	sf.set_animation_loop(&"walk", true)
+	sf.set_animation_speed(&"walk", 6.0)
+	return sf
+
+
+static func build_piranha_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex_idle: Texture2D = load("res://assets/art/characters/piranha_idle.png") as Texture2D
+	if not tex_idle:
+		return sf
+	sf.add_animation(&"idle")
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = tex_idle
+		at.region = Rect2(i * FRAME_W, 0, FRAME_W, 96)
+		sf.add_frame(&"idle", at, 1.0)
+	sf.set_animation_loop(&"idle", true)
+	sf.set_animation_speed(&"idle", 3.0)
+	return sf
+
+
+static func build_coin_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex_spin: Texture2D = load("res://assets/art/items/coin_spin.png") as Texture2D
+	if not tex_spin:
+		return sf
+	sf.add_animation(&"spin")
+	for i in 4:
+		var at := AtlasTexture.new()
+		at.atlas = tex_spin
+		at.region = Rect2(i * FRAME_W, 0, FRAME_W, FRAME_H)
+		sf.add_frame(&"spin", at, 1.0)
+	sf.set_animation_loop(&"spin", true)
+	sf.set_animation_speed(&"spin", 8.0)
+	return sf
+
+
+const TILE_96 := 96
+
+
+static func build_question_block_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex: Texture2D = load("res://assets/art/tiles/question_block_anim.png") as Texture2D
+	if not tex:
+		return sf
+	for anim_name in [&"normal", &"hit", &"used"]:
+		sf.add_animation(anim_name)
+	var at0 := AtlasTexture.new()
+	at0.atlas = tex
+	at0.region = Rect2(0, 0, TILE_96, TILE_96)
+	sf.add_frame(&"normal", at0, 1.0)
+	var at1 := AtlasTexture.new()
+	at1.atlas = tex
+	at1.region = Rect2(TILE_96, 0, TILE_96, TILE_96)
+	sf.add_frame(&"hit", at1, 0.15)
+	var at2 := AtlasTexture.new()
+	at2.atlas = tex
+	at2.region = Rect2(TILE_96 * 2, 0, TILE_96, TILE_96)
+	sf.add_frame(&"used", at2, 1.0)
+	sf.set_animation_loop(&"normal", true)
+	sf.set_animation_loop(&"hit", false)
+	sf.set_animation_loop(&"used", true)
+	sf.set_animation_speed(&"normal", 5.0)
+	sf.set_animation_speed(&"hit", 12.0)
+	sf.set_animation_speed(&"used", 5.0)
+	return sf
+
+
+static func build_brick_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex: Texture2D = load("res://assets/art/tiles/brick_anim.png") as Texture2D
+	if not tex:
+		return sf
+	sf.add_animation(&"normal")
+	var at0 := AtlasTexture.new()
+	at0.atlas = tex
+	at0.region = Rect2(0, 0, TILE_96, TILE_96)
+	sf.add_frame(&"normal", at0, 1.0)
+	sf.add_animation(&"cracked")
+	var at1 := AtlasTexture.new()
+	at1.atlas = tex
+	at1.region = Rect2(TILE_96, 0, TILE_96, TILE_96)
+	sf.add_frame(&"cracked", at1, 1.0)
+	sf.set_animation_loop(&"normal", true)
+	sf.set_animation_loop(&"cracked", true)
+	sf.set_animation_speed(&"normal", 5.0)
+	sf.set_animation_speed(&"cracked", 5.0)
+	return sf
+
+
+static func build_goal_flag_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex: Texture2D = load("res://assets/art/tiles/goal_flag_wave.png") as Texture2D
+	if not tex:
+		return sf
+	sf.add_animation(&"wave")
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(i * 96, 0, 96, 192)
+		sf.add_frame(&"wave", at, 1.0)
+	sf.set_animation_loop(&"wave", true)
+	sf.set_animation_speed(&"wave", 4.0)
+	return sf
+
+
+static func build_mushroom_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex: Texture2D = load("res://assets/art/items/mushroom_idle.png") as Texture2D
+	if not tex:
+		return sf
+	sf.add_animation(&"idle")
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(i * FRAME_W, 0, FRAME_W, FRAME_H)
+		sf.add_frame(&"idle", at, 1.0)
+	sf.set_animation_loop(&"idle", true)
+	sf.set_animation_speed(&"idle", 4.0)
+	return sf
+
+
+static func build_star_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex: Texture2D = load("res://assets/art/items/star_idle.png") as Texture2D
+	if not tex:
+		return sf
+	sf.add_animation(&"idle")
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(i * FRAME_W, 0, FRAME_W, FRAME_H)
+		sf.add_frame(&"idle", at, 1.0)
+	sf.set_animation_loop(&"idle", true)
+	sf.set_animation_speed(&"idle", 4.0)
+	return sf
