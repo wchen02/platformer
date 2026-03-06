@@ -22,6 +22,8 @@ var _last_checkpoint_position: Vector2 = Vector2.ZERO
 var _max_checkpoint_x: float = -INF
 ## True when player was below kill_y last frame; avoids re-triggering pit death every frame.
 var _was_below_kill_y: bool = false
+## True after goal has been triggered once; prevents double level-complete (body_entered can re-fire if body stays in area).
+var _goal_triggered: bool = false
 
 
 func _ready() -> void:
@@ -132,15 +134,17 @@ func _respawn_player() -> void:
 
 
 func _on_goal_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		AudioManager.play_sfx("goal")
-		var current_path := get_tree().current_scene.scene_file_path
-		GameManager.on_level_completed(current_path)
-		var next_path := GameManager.get_next_level_path(current_path)
-		var screen := LEVEL_COMPLETE_SCENE.instantiate()
-		var name_part := current_path.get_file().get_basename()
-		screen.world_name = (name_part.substr(6).replace("_", "-") if name_part.begins_with("level_") else name_part)
-		screen.next_path = next_path
-		screen.current_path = current_path
-		add_child(screen)
-		get_tree().paused = true
+	if not body.is_in_group("player") or _goal_triggered:
+		return
+	_goal_triggered = true
+	AudioManager.play_sfx("goal")
+	var current_path := get_tree().current_scene.scene_file_path
+	GameManager.on_level_completed(current_path)
+	var next_path := GameManager.get_next_level_path(current_path)
+	var screen := LEVEL_COMPLETE_SCENE.instantiate()
+	var name_part := current_path.get_file().get_basename()
+	screen.world_name = (name_part.substr(6).replace("_", "-") if name_part.begins_with("level_") else name_part)
+	screen.next_path = next_path
+	screen.current_path = current_path
+	add_child(screen)
+	get_tree().paused = true
