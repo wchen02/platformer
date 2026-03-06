@@ -249,7 +249,7 @@ func _try_shoot() -> void:
 	level.add_child(ball)
 	ball.global_position = global_position + Vector2(12 * (1 if _facing_right else -1), 0)
 	if ball.has_method("setup"):
-		ball.setup(1.0 if _facing_right else -1.0)
+		ball.setup(1.0 if _facing_right else -1.0, is_big())
 	_fireball_count += 1
 	ball.tree_exiting.connect(_on_fireball_gone)
 	AudioManager.play_sfx("shoot")
@@ -277,7 +277,7 @@ func collect_mushroom(_mushroom: Node) -> void:
 
 
 ## Updates AnimatedSprite2D to match _power_state: small (48x48), big/fire (96x96, 2x size). Spec 02 §1.2.
-## Offsets Visual so sprite feet align with collision bottom (small: 16px tall collision, big/fire: 32px).
+## Offsets Visual so sprite feet align with collision bottom (uses actual collision shape height).
 func _update_visual_for_state() -> void:
 	var anim := get_node_or_null("Visual") as AnimatedSprite2D
 	if not anim:
@@ -286,11 +286,13 @@ func _update_visual_for_state() -> void:
 	if anim.sprite_frames.get_animation_names().size() > 0:
 		anim.play(&"idle")
 	anim.scale = Vector2(1.0, 1.0)
-	# Align sprite bottom with collision bottom: small 48px sprite / 16px collision → offset -16; big/fire 96px / 32px → offset -32.
-	if _power_state == "small":
-		anim.position.y = -16
-	else:
-		anim.position.y = -32
+	# Align sprite bottom with collision bottom: offset so sprite bottom = collision bottom.
+	var collision_h: float = 48.0
+	var shape_node := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if shape_node and shape_node.shape is RectangleShape2D:
+		collision_h = (shape_node.shape as RectangleShape2D).size.y
+	var sprite_h: float = 48.0 if _power_state == "small" else 96.0
+	anim.position.y = (collision_h / 2.0) - (sprite_h / 2.0)
 
 
 func _apply_big_collision_and_visual() -> void:

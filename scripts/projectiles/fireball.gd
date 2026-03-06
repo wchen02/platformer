@@ -16,8 +16,11 @@ func _physics_process(delta: float) -> void:
 	position.x += _direction * speed * delta
 
 
-func setup(dir: float) -> void:
+func setup(dir: float, is_big_player: bool = false) -> void:
 	_direction = 1.0 if dir >= 0 else -1.0
+	# Scale fireball to match player size (big/fire = 2x)
+	if is_big_player:
+		scale = Vector2(2.0, 2.0)
 
 
 func _on_body_entered(body: Node2D) -> void:
