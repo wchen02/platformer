@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://c2warp_pipe01"]
+
+[ext_resource type="Script" path="res://scripts/blocks/warp_pipe.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/pipe.png" id="2_pipe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe"]
+size = Vector2(96, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_entrance"]
+size = Vector2(48, 32)
+
+[node name="WarpPipe" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="PipeBody" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PipeBody"]
+position = Vector2(48, 96)
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="Visual" type="Sprite2D" parent="PipeBody"]
+position = Vector2(48, 96)
+texture = ExtResource("2_pipe")
+centered = true
+
+[node name="Entrance" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance"]
+position = Vector2(48, 0)
+shape = SubResource("RectangleShape2D_entrance")

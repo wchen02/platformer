@@ -104,7 +104,7 @@ scale = Vector2(12.5, 1.0)
 [node name="Pipe1" type="StaticBody2D" parent="."]
 position = Vector2(3360, 840)
 collision_layer = 2
-collision_mask = 0
+collision_mask = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe1"]
 shape = SubResource("RectangleShape2D_pipe")
@@ -129,7 +129,7 @@ scale = Vector2(15.0, 1.0)
 [node name="Pipe2" type="StaticBody2D" parent="."]
 position = Vector2(4680, 840)
 collision_layer = 2
-collision_mask = 0
+collision_mask = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe2"]
 shape = SubResource("RectangleShape2D_pipe")

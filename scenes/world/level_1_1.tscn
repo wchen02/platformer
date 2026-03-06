@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bej88apq3psaw" path="res://assets/art/tiles/ground.png" id="9_ground"]
 [ext_resource type="Texture2D" uid="uid://dmpcdgqg6f42w" path="res://assets/art/tiles/pipe.png" id="10_pipe"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/hidden_block.tscn" id="11_hidden"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/warp_pipe.tscn" id="12_warp_pipe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_intro"]
 size = Vector2(400, 96)
@@ -102,22 +103,14 @@ shape = SubResource("RectangleShape2D_platform")
 scale = Vector2(7.5, 1)
 texture = ExtResource("9_ground")
 
-[node name="Pipe1" type="StaticBody2D" parent="." unique_id=1105333649]
-position = Vector2(2160, 840)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe1" unique_id=556271418]
-shape = SubResource("RectangleShape2D_pipe")
-
-[node name="Visual" type="Sprite2D" parent="Pipe1" unique_id=643302598]
-position = Vector2(0, -2)
-texture = ExtResource("10_pipe")
+[node name="WarpPipe" parent="." instance=ExtResource("12_warp_pipe")]
+position = Vector2(2381, 718)
+target_scene_path = "res://scenes/world/level_1_1_underground.tscn"
 
 [node name="Pipe2" type="StaticBody2D" parent="." unique_id=775315038]
 position = Vector2(3360, 840)
 collision_layer = 2
-collision_mask = 0
+collision_mask = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe2" unique_id=738697938]
 shape = SubResource("RectangleShape2D_pipe")
@@ -147,7 +140,7 @@ spawn_item = "mushroom"
 position = Vector2(1092, 768)
 
 [node name="QuestionBlock2" parent="." unique_id=1755789695 instance=ExtResource("2_question")]
-position = Vector2(1800, 768)
+position = Vector2(1692, 469)
 
 [node name="Brick2" parent="." unique_id=1918733915 instance=ExtResource("3_brick")]
 position = Vector2(1092, 672)
@@ -161,9 +154,6 @@ position = Vector2(2331, 771)
 [node name="QuestionBlock4" parent="." unique_id=1993079532 instance=ExtResource("2_question")]
 position = Vector2(3900, 768)
 
-[node name="Brick4" parent="." unique_id=946029252 instance=ExtResource("3_brick")]
-position = Vector2(2331, 675)
-
 [node name="QuestionBlock5" parent="." unique_id=569045340 instance=ExtResource("2_question")]
 position = Vector2(4950, 768)
 
@@ -172,6 +162,10 @@ position = Vector2(3054, 720)
 
 [node name="QuestionBlock6" parent="." unique_id=438100202 instance=ExtResource("2_question")]
 position = Vector2(6000, 768)
+
+[node name="QuestionBlock7" parent="." unique_id=2026750382 instance=ExtResource("2_question")]
+position = Vector2(2331, 672)
+spawn_item = "one_up"
 
 [node name="Brick6" parent="." unique_id=1360314792 instance=ExtResource("3_brick")]
 position = Vector2(3150, 720)
@@ -210,7 +204,7 @@ position = Vector2(1110, 891)
 position = Vector2(1680, 699)
 
 [node name="Coin4" parent="." unique_id=420082770 instance=ExtResource("6_coin")]
-position = Vector2(2460, 891)
+position = Vector2(2429, 569)
 
 [node name="Coin5" parent="." unique_id=905182717 instance=ExtResource("6_coin")]
 position = Vector2(3060, 891)
@@ -220,6 +214,9 @@ position = Vector2(4200, 891)
 
 [node name="Coin7" parent="." unique_id=1296877442 instance=ExtResource("6_coin")]
 position = Vector2(5100, 891)
+
+[node name="Coin8" parent="." unique_id=427740377 instance=ExtResource("6_coin")]
+position = Vector2(759, 527)
 
 [node name="Checkpoint" parent="." unique_id=72321439 instance=ExtResource("7_checkpoint")]
 position = Vector2(3300, 864)

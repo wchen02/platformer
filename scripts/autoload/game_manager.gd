@@ -56,9 +56,13 @@ var last_level_unlocked: int = 0
 ## Current level scene path (e.g. for "Try Again" on game over).
 var current_level_path: String = ""
 
+## When in a sub-world (e.g. underground), overworld path to return to. Cleared after exiting.
+var return_level_path: String = ""
+
 
 func _ready() -> void:
 	_ensure_shoot_action()
+	_ensure_crouch_action()
 	_load_save()
 
 
@@ -68,6 +72,17 @@ func _ensure_shoot_action() -> void:
 		var ev := InputEventKey.new()
 		ev.physical_keycode = KEY_X
 		InputMap.action_add_event("shoot", ev)
+
+
+func _ensure_crouch_action() -> void:
+	if not InputMap.has_action("ui_down"):
+		InputMap.add_action("ui_down")
+		var ev_down := InputEventKey.new()
+		ev_down.physical_keycode = KEY_DOWN
+		InputMap.action_add_event("ui_down", ev_down)
+		var ev_s := InputEventKey.new()
+		ev_s.physical_keycode = KEY_S
+		InputMap.action_add_event("ui_down", ev_s)
 
 
 ## Call when player dies. Returns false if game over (lives reached 0), true if respawn allowed.
@@ -111,6 +126,21 @@ func reset_for_new_game() -> void:
 ## Set current level path when entering a level (so game over can retry).
 func set_current_level(path: String) -> void:
 	current_level_path = path
+
+
+## Store overworld path before entering a sub-level via warp pipe. Caller then change_scene_to_file(sub_level_path).
+func set_return_path(overworld_path: String) -> void:
+	return_level_path = overworld_path
+
+
+## Path to return to when exiting sub-level. Empty if not in a sub-level.
+func get_return_path() -> String:
+	return return_level_path
+
+
+## Clear return path after exiting sub-level (so it is not reused).
+func clear_return_path() -> void:
+	return_level_path = ""
 
 
 ## Returns the next level path in LEVEL_LIST, or empty string if current is last or not in list.

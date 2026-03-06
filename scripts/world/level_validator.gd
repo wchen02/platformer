@@ -86,9 +86,11 @@ func _check_required_nodes(root: Node2D) -> void:
 	if not spawn is Marker2D:
 		_add_error("required_nodes", "Spawn must be a Marker2D.")
 
+	var is_sub_level := root.name.to_lower().contains("underground")
 	var goal := root.get_node_or_null("Goal")
 	if not goal:
-		_add_error("required_nodes", "Level must have a node named 'Goal'.")
+		if not is_sub_level:
+			_add_error("required_nodes", "Level must have a node named 'Goal'.")
 		return
 	if not goal is Area2D:
 		_add_error("required_nodes", "Goal must be an Area2D.")
@@ -335,9 +337,13 @@ func _check_required_nodes_from_state(state: SceneState) -> void:
 	if state.get_node_type(spawn_idx) != &"Marker2D":
 		_add_error("required_nodes", "Spawn must be a Marker2D.")
 
+	var root_name := state.get_node_name(0) if state.get_node_count() > 0 else ""
+	var is_sub_level := root_name.to_lower().contains("underground")
+
 	var goal_idx := _state_find_node(state, "Goal")
 	if goal_idx < 0:
-		_add_error("required_nodes", "Level must have a node named 'Goal'.")
+		if not is_sub_level:
+			_add_error("required_nodes", "Level must have a node named 'Goal'.")
 		return
 	if state.get_node_type(goal_idx) != &"Area2D":
 		_add_error("required_nodes", "Goal must be an Area2D.")

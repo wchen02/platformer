@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://level_1_1_underground"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/level_background.tscn" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/ground.png" id="2_ground"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/warp_pipe.tscn" id="3_warp_pipe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1200, 96)
+
+[node name="Level_1_1_underground" type="Node2D"]
+script = ExtResource("1_script")
+limit_right = 1200
+limit_bottom = 720
+kill_y = 600.0
+
+[node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(600, 600)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="Sprite2D" parent="Ground"]
+scale = Vector2(12.5, 1)
+texture = ExtResource("2_ground")
+centered = true
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(192, 552)
+
+[node name="ExitPipe" parent="." instance=ExtResource("3_warp_pipe")]
+position = Vector2(900, 360)
+is_exit_pipe = true

@@ -48,6 +48,8 @@ var _fireball_count: int = 0
 var _fireball_scene: PackedScene = preload("res://scenes/projectiles/fireball.tscn")
 ## Last collider we triggered head_bump on; prevents re-triggering every frame while stuck under block (Super Mario: one bounce per hit).
 var _last_head_bump_collider: Object = null
+## Crouch on ground for pipes (spec 01 §2.1, 02 §1.3). When true, horizontal movement disabled; warp pipes use is_crouching().
+var _crouching: bool = false
 
 
 func _ready() -> void:
@@ -88,8 +90,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		_coyote_timer = coyote_time
 
-	# Horizontal input
-	var direction := Input.get_axis("ui_left", "ui_right")
+	# Crouch (spec 01 §5, 02 §1.3): hold down on ground for pipes; release or in air clears.
+	if is_on_floor():
+		if Input.is_action_pressed("ui_down"):
+			_crouching = true
+		else:
+			_crouching = false
+	else:
+		_crouching = false
+
+	# Horizontal input (disabled while crouching — spec "disable run")
+	var direction := 0.0 if _crouching else Input.get_axis("ui_left", "ui_right")
 	var accel := acceleration if is_on_floor() else acceleration * air_acceleration_factor
 	if direction != 0:
 		velocity.x = move_toward(velocity.x, direction * run_speed, accel * delta)
@@ -134,12 +145,14 @@ func _physics_process(delta: float) -> void:
 		if vis and vis.modulate != Color.WHITE:
 			vis.modulate = Color.WHITE
 	move_and_slide()
-	# Update animation when using AnimatedSprite2D (spec 02 §1.4: idle, run, jump)
+	# Update animation when using AnimatedSprite2D (spec 02 §1.4: idle, run, jump, crouch)
 	var anim := get_node_or_null("Visual") as AnimatedSprite2D
 	if anim and anim.sprite_frames and anim.sprite_frames.get_animation_names().size() > 0:
 		anim.flip_h = not _facing_right
 		if not is_on_floor():
 			anim.play("jump")
+		elif _crouching and anim.sprite_frames.has_animation("crouch"):
+			anim.play("crouch")
 		elif abs(velocity.x) > 10.0:
 			anim.play("run")
 		else:
@@ -249,6 +262,11 @@ func is_big() -> bool:
 
 func is_fire() -> bool:
 	return _power_state == "fire"
+
+
+## True when player is holding down on ground (for warp pipe entrance). Spec 01 §5, 02 §1.3.
+func is_crouching() -> bool:
+	return _crouching
 
 
 ## Called by fire flower when collected. Fire state (big if small); if already fire → 1-up (spec 02 §3.2).

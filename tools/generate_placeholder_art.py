@@ -248,6 +248,8 @@ def main() -> None:
     write_png(os.path.join(chars, "player_run.png"), 48 * 3, 48, player_run_sheet)
     player_jump = player_frame(0, 0, -1, arms_up=True)
     write_png(os.path.join(chars, "player_jump.png"), 48, 48, player_jump)
+    player_crouch = player_frame(0, 0, 4)  # cap down for pipe crouch / duck
+    write_png(os.path.join(chars, "player_crouch.png"), 48, 48, player_crouch)
     # Idle as single frame (same as player_small) for SpriteFrames
     write_png(os.path.join(chars, "player_idle.png"), 48, 48, player_idle)
 
@@ -288,6 +290,8 @@ def main() -> None:
     write_png(os.path.join(chars, "player_big_run.png"), 96 * 3, 96, player_big_run_sheet)
     player_big_jump = player_big_frame(0, 0, -2, arms_up=True)
     write_png(os.path.join(chars, "player_big_jump.png"), 96, 96, player_big_jump)
+    player_big_crouch = player_big_frame(0, 0, 8)  # cap down for pipe crouch
+    write_png(os.path.join(chars, "player_big_crouch.png"), 96, 96, player_big_crouch)
     write_png(os.path.join(chars, "player_big_idle.png"), 96, 96, player_big_idle)
 
     # --- Player fire/flower (2x size, 96x96): white cap + red trim, flower accent (spec 02 §3.2)
@@ -330,6 +334,8 @@ def main() -> None:
     write_png(os.path.join(chars, "player_fire_run.png"), 96 * 3, 96, player_fire_run_sheet)
     player_fire_jump = player_fire_frame(0, 0, -2, arms_up=True)
     write_png(os.path.join(chars, "player_fire_jump.png"), 96, 96, player_fire_jump)
+    player_fire_crouch = player_fire_frame(0, 0, 8)  # cap down for pipe crouch
+    write_png(os.path.join(chars, "player_fire_crouch.png"), 96, 96, player_fire_crouch)
     write_png(os.path.join(chars, "player_fire_idle.png"), 96, 96, player_fire_idle)
 
     # --- Tiles: 96x96 / 96x192 / 1536x384; used by scenes/blocks/, scenes/world/

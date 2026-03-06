@@ -24,6 +24,7 @@ static func _build_player_frames_small() -> SpriteFrames:
 	var tex_idle: Texture2D = load("res://assets/art/characters/player_idle.png") as Texture2D
 	var tex_run: Texture2D = load("res://assets/art/characters/player_run.png") as Texture2D
 	var tex_jump: Texture2D = load("res://assets/art/characters/player_jump.png") as Texture2D
+	var tex_crouch: Texture2D = load("res://assets/art/characters/player_crouch.png") as Texture2D
 	if not tex_idle or not tex_run or not tex_jump:
 		return sf
 	sf.add_animation(&"idle")
@@ -42,6 +43,11 @@ static func _build_player_frames_small() -> SpriteFrames:
 	sf.add_frame(&"jump", tex_jump, 1.0)
 	sf.set_animation_loop(&"jump", false)
 	sf.set_animation_speed(&"jump", 5.0)
+	if tex_crouch:
+		sf.add_animation(&"crouch")
+		sf.add_frame(&"crouch", tex_crouch, 1.0)
+		sf.set_animation_loop(&"crouch", true)
+		sf.set_animation_speed(&"crouch", 5.0)
 	return sf
 
 
@@ -50,6 +56,7 @@ static func _build_player_frames_big() -> SpriteFrames:
 	var tex_idle: Texture2D = load("res://assets/art/characters/player_big_idle.png") as Texture2D
 	var tex_run: Texture2D = load("res://assets/art/characters/player_big_run.png") as Texture2D
 	var tex_jump: Texture2D = load("res://assets/art/characters/player_big_jump.png") as Texture2D
+	var tex_crouch: Texture2D = load("res://assets/art/characters/player_big_crouch.png") as Texture2D
 	if not tex_idle or not tex_run or not tex_jump:
 		return sf
 	sf.add_animation(&"idle")
@@ -68,6 +75,11 @@ static func _build_player_frames_big() -> SpriteFrames:
 	sf.add_frame(&"jump", tex_jump, 1.0)
 	sf.set_animation_loop(&"jump", false)
 	sf.set_animation_speed(&"jump", 5.0)
+	if tex_crouch:
+		sf.add_animation(&"crouch")
+		sf.add_frame(&"crouch", tex_crouch, 1.0)
+		sf.set_animation_loop(&"crouch", true)
+		sf.set_animation_speed(&"crouch", 5.0)
 	return sf
 
 
@@ -76,6 +88,7 @@ static func _build_player_frames_fire() -> SpriteFrames:
 	var tex_idle: Texture2D = load("res://assets/art/characters/player_fire_idle.png") as Texture2D
 	var tex_run: Texture2D = load("res://assets/art/characters/player_fire_run.png") as Texture2D
 	var tex_jump: Texture2D = load("res://assets/art/characters/player_fire_jump.png") as Texture2D
+	var tex_crouch: Texture2D = load("res://assets/art/characters/player_fire_crouch.png") as Texture2D
 	if not tex_idle or not tex_run or not tex_jump:
 		return sf
 	sf.add_animation(&"idle")
@@ -94,6 +107,11 @@ static func _build_player_frames_fire() -> SpriteFrames:
 	sf.add_frame(&"jump", tex_jump, 1.0)
 	sf.set_animation_loop(&"jump", false)
 	sf.set_animation_speed(&"jump", 5.0)
+	if tex_crouch:
+		sf.add_animation(&"crouch")
+		sf.add_frame(&"crouch", tex_crouch, 1.0)
+		sf.set_animation_loop(&"crouch", true)
+		sf.set_animation_speed(&"crouch", 5.0)
 	return sf
 
 

@@ -33,6 +33,7 @@ Use this map so the vibe coding environment and agents know what **actually exis
 - `brick.tscn` + `scripts/blocks/brick.gd`
 - `hidden_block.tscn` + `scripts/blocks/hidden_block.gd`
 - `one_way_platform.tscn` (in scenes/blocks)
+- `warp_pipe.tscn` + `scripts/blocks/warp_pipe.gd` — enter (crouch) → sub-world; exit pipe returns to overworld.
 
 ### scenes/items/
 - `coin.tscn` + `scripts/items/coin.gd`
@@ -43,6 +44,7 @@ Use this map so the vibe coding environment and agents know what **actually exis
 
 ### scenes/world/
 - `level_1_1.tscn` … `level_1_6.tscn` — level scenes.
+- `level_1_1_underground.tscn` — sub-world (warp pipe from 1-1); exit pipe returns to overworld.
 - `level_background.tscn` — background layer.
 - `checkpoint.tscn` + `scripts/world/checkpoint.gd`
 - `generated_level_holder.tscn` + `scripts/world/generated_level_holder.gd`
