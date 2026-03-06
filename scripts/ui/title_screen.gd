@@ -1,9 +1,11 @@
 extends Control
 ## Title screen. Press any key or Start → first level; Options → options menu. Per specs/05-ui-audio.md §2.1, §2.4.
-
+## Quality gate: visible "Press any key" prompt with pulse.
 
 const OPTIONS_SCENE := preload("res://scenes/ui/options_menu.tscn")
 const LEVEL_SELECT_PATH := "res://scenes/ui/level_select.tscn"
+
+@onready var _prompt_label: Label = $VBoxContainer/SubtitleLabel
 
 
 func _ready() -> void:
@@ -15,6 +17,17 @@ func _ready() -> void:
 	var opts_btn: Button = $VBoxContainer/OptionsButton
 	if opts_btn:
 		opts_btn.pressed.connect(_on_options_pressed)
+	# Ensure prompt is visible (text already "Press any key to start" in scene)
+	if _prompt_label:
+		_prompt_label.text = "Press any key or Start to play"
+
+
+func _process(_delta: float) -> void:
+	# Subtle pulse so prompt is noticeable (quality gate)
+	if _prompt_label:
+		var t := Time.get_ticks_msec() / 600.0
+		var a := 0.7 + 0.3 * sin(t)
+		_prompt_label.modulate.a = a
 
 
 func _on_level_select_pressed() -> void:

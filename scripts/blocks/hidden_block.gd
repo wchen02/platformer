@@ -9,6 +9,7 @@ var _used: bool = false
 var _revealed: bool = false
 
 const USED_COLOR := Color(0.45, 0.35, 0.25, 1)
+const BUMP_SCORE := 50  # Same as ? block: first hit gives 50 (spec 02)
 const COIN_SCORE := 200
 const MUSHROOM_SCENE := preload("res://scenes/items/mushroom.tscn")
 const FIRE_FLOWER_SCENE := preload("res://scenes/items/fire_flower.tscn")
@@ -30,6 +31,7 @@ func head_bump() -> void:
 	if _used:
 		return
 	_used = true
+	GameManager.add_score(BUMP_SCORE)
 	if spawn_item == "mushroom":
 		_spawn_mushroom()
 	elif spawn_item == "fire_flower":

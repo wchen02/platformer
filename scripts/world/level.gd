@@ -20,6 +20,8 @@ var _has_checkpoint: bool = false
 var _last_checkpoint_position: Vector2 = Vector2.ZERO
 ## Rightmost checkpoint x we've passed; progress-based (no collision).
 var _max_checkpoint_x: float = -INF
+## True when player was below kill_y last frame; avoids re-triggering pit death every frame.
+var _was_below_kill_y: bool = false
 
 
 func _ready() -> void:
@@ -57,17 +59,20 @@ func _input(event: InputEvent) -> void:
 		if _pause_menu and not _pause_menu.visible:
 			_pause_menu.visible = true
 			get_tree().paused = true
+			if AudioManager:
+				AudioManager.set_bgm_ducked(true)
 			get_viewport().set_input_as_handled()
 
 
 func _process(_delta: float) -> void:
 	var player := _get_player()
 	var spawn := get_node_or_null("Spawn")
-	if player and spawn and player.global_position.y > kill_y:
-		AudioManager.play_sfx("death")
-		if not GameManager.subtract_life():
-			return
-		_respawn_player()
+	var below_kill_y := player != null and spawn != null and player.global_position.y > kill_y
+	if below_kill_y and not _was_below_kill_y:
+		_was_below_kill_y = true
+		_handle_player_death()
+	if not below_kill_y:
+		_was_below_kill_y = false
 	_update_checkpoint_from_progress(player)
 
 
@@ -75,11 +80,16 @@ func _get_player() -> Node2D:
 	return get_tree().get_first_node_in_group("player") as Node2D
 
 
-func _on_player_died() -> void:
+## Single place for death: play SFX once, subtract life, respawn (pit or enemy). Quality gate: no double death SFX.
+func _handle_player_death() -> void:
 	AudioManager.play_sfx("death")
 	if not GameManager.subtract_life():
 		return
 	_respawn_player()
+
+
+func _on_player_died() -> void:
+	_handle_player_death()
 
 
 ## Progress-based: when player's x passes a checkpoint's x, set respawn (invisible, full-height logic).

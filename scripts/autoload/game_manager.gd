@@ -138,13 +138,11 @@ func _load_save() -> void:
 
 
 func _apply_options(cfg: ConfigFile) -> void:
-	# Volume: apply to Master bus (index 0) if key exists
-	var vol: float = cfg.get_value("options", "volume_master", -1.0)
-	if vol >= 0.0 and vol <= 1.0:
-		var db: float = -80.0 if vol <= 0.0 else linear_to_db(vol)
-		if AudioServer.bus_count > 0:
-			AudioServer.set_bus_volume_db(0, db)
-	# Fullscreen
+	_reapply_audio_options(
+		cfg.get_value("options", "volume_master", 1.0),
+		cfg.get_value("options", "volume_music", 1.0),
+		cfg.get_value("options", "volume_sfx", 1.0)
+	)
 	var fullscreen: bool = cfg.get_value("options", "fullscreen", false)
 	if fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -152,11 +150,34 @@ func _apply_options(cfg: ConfigFile) -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 
-## Apply volume (0..1 linear) and fullscreen, then save. For Options menu (specs/05-ui-audio.md §2.4).
-func apply_and_save_options(volume_linear: float, fullscreen: bool) -> void:
-	if AudioServer.bus_count > 0:
-		var db: float = -80.0 if volume_linear <= 0.0 else linear_to_db(clampf(volume_linear, 0.0, 1.0))
-		AudioServer.set_bus_volume_db(0, db)
+## Apply Master, Music, SFX volumes (0..1 linear) to buses. Spec 05 §2.4.
+func _reapply_audio_options(vol_master: float, vol_music: float, vol_sfx: float) -> void:
+	var set_bus := func(bus_name: String, linear: float) -> void:
+		var idx := AudioServer.get_bus_index(bus_name)
+		if idx >= 0:
+			var db: float = -80.0 if linear <= 0.0 else linear_to_db(clampf(linear, 0.0, 1.0))
+			AudioServer.set_bus_volume_db(idx, db)
+	set_bus.call("Master", clampf(vol_master, 0.0, 1.0))
+	set_bus.call("Music", clampf(vol_music, 0.0, 1.0))
+	set_bus.call("SFX", clampf(vol_sfx, 0.0, 1.0))
+
+
+## Reapply saved volume options to audio buses (e.g. after closing pause so BGM is restored). Spec 05 §4.2.
+func reapply_audio_options() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		_reapply_audio_options(1.0, 1.0, 1.0)
+		return
+	_reapply_audio_options(
+		cfg.get_value("options", "volume_master", 1.0),
+		cfg.get_value("options", "volume_music", 1.0),
+		cfg.get_value("options", "volume_sfx", 1.0)
+	)
+
+
+## Apply volume (Master, Music, SFX 0..1 linear) and fullscreen, then save. For Options menu (specs/05-ui-audio.md §2.4).
+func apply_and_save_options(volume_master: float, volume_music: float, volume_sfx: float, fullscreen: bool) -> void:
+	_reapply_audio_options(volume_master, volume_music, volume_sfx)
 	if fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
@@ -166,9 +187,28 @@ func apply_and_save_options(volume_linear: float, fullscreen: bool) -> void:
 
 ## Current master volume as linear 0..1 (for Options slider).
 func get_volume_linear() -> float:
-	if AudioServer.bus_count <= 0:
+	var idx := AudioServer.get_bus_index("Master")
+	if idx < 0:
 		return 1.0
-	var db: float = AudioServer.get_bus_volume_db(0)
+	var db: float = AudioServer.get_bus_volume_db(idx)
+	return 0.0 if db <= -80.0 else db_to_linear(db)
+
+
+## Current music volume as linear 0..1.
+func get_volume_music_linear() -> float:
+	var idx := AudioServer.get_bus_index("Music")
+	if idx < 0:
+		return 1.0
+	var db: float = AudioServer.get_bus_volume_db(idx)
+	return 0.0 if db <= -80.0 else db_to_linear(db)
+
+
+## Current SFX volume as linear 0..1.
+func get_volume_sfx_linear() -> float:
+	var idx := AudioServer.get_bus_index("SFX")
+	if idx < 0:
+		return 1.0
+	var db: float = AudioServer.get_bus_volume_db(idx)
 	return 0.0 if db <= -80.0 else db_to_linear(db)
 
 
@@ -187,10 +227,12 @@ func save_game() -> void:
 	cfg.set_value("game", "high_score", _high_score_storage)
 	cfg.set_value("game", "last_level_unlocked", last_level_unlocked)
 	# Persist current options so load can reapply (volume/fullscreen from options menu)
-	var vol_db := 0.0
-	if AudioServer.bus_count > 0:
-		vol_db = AudioServer.get_bus_volume_db(0)
-	cfg.set_value("options", "volume_master", db_to_linear(vol_db) if vol_db > -80.0 else 0.0)
+	var master_linear := get_volume_linear()
+	var music_linear := get_volume_music_linear()
+	var sfx_linear := get_volume_sfx_linear()
+	cfg.set_value("options", "volume_master", master_linear)
+	cfg.set_value("options", "volume_music", music_linear)
+	cfg.set_value("options", "volume_sfx", sfx_linear)
 	cfg.set_value("options", "fullscreen", DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
 	cfg.save(SAVE_PATH)
 

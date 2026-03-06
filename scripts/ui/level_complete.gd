@@ -17,6 +17,8 @@ const LEVEL_SELECT_PATH := "res://scenes/ui/level_select.tscn"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	if AudioManager:
+		AudioManager.play_bgm("level_clear")
 	if title_label:
 		if world_name.is_empty():
 			title_label.text = "LEVEL CLEAR"

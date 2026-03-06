@@ -30,8 +30,12 @@ func _on_body_entered(body: Node2D) -> void:
 		elif body.has_method("hit_by_fireball"):
 			body.hit_by_fireball()
 			GameManager.add_score(fireball_score)
+			if AudioManager:
+				AudioManager.play_sfx("fireball_hit")
 		elif body.has_method("stomped"):
 			body.stomped()
 			GameManager.add_score(fireball_score)
+			if AudioManager:
+				AudioManager.play_sfx("fireball_hit")
 	# Hit world or enemy: remove fireball
 	queue_free()

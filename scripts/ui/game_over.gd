@@ -8,6 +8,8 @@ extends Control
 
 
 func _ready() -> void:
+	if AudioManager:
+		AudioManager.play_bgm("game_over")
 	if high_score_label:
 		high_score_label.text = "High Score: %d" % GameManager.high_score
 	if try_again_btn:

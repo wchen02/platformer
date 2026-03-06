@@ -15,6 +15,7 @@ func _ready() -> void:
 			anim.play(&"normal")
 
 const USED_COLOR := Color(0.45, 0.35, 0.25, 1)
+const BUMP_SCORE := 50  # Spec 02: ? block hit gives 50
 const COIN_SCORE := 200
 const MUSHROOM_SCENE := preload("res://scenes/items/mushroom.tscn")
 const FIRE_FLOWER_SCENE := preload("res://scenes/items/fire_flower.tscn")
@@ -26,6 +27,7 @@ func head_bump() -> void:
 	if _used:
 		return
 	_used = true
+	GameManager.add_score(BUMP_SCORE)
 	var anim := visual as AnimatedSprite2D
 	if anim and anim.sprite_frames and anim.sprite_frames.has_animation(&"hit"):
 		anim.play(&"hit")

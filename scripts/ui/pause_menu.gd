@@ -38,6 +38,10 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_resume_pressed() -> void:
+	if AudioManager:
+		AudioManager.set_bgm_ducked(false)
+	if GameManager:
+		GameManager.reapply_audio_options()
 	get_tree().paused = false
 	visible = false
 

@@ -5,6 +5,7 @@
 - **2D**: All gameplay in the X–Y plane. X increases right, Y increases down (Godot default).
 - **Units**: Use pixels for art and layout; physics in pixels/second or pixels/frame as appropriate.
 - **Tile size**: Define a constant (e.g. 16×16 px) for tiles; all level and collision math should align to this.
+- **World scale (this project)**: The game uses a **3× scale** for world and physics: run speed ~600 px/s (≈ 200×3), jump ~-900 px/s, gravity ~3000 px/s². Spec numbers above (e.g. 180–220 px/s) are the “logical” values; in code they are multiplied so the view and collision feel consistent at the chosen resolution. When tuning, keep this 3× relationship so movement and jump arc match the intended Mario feel.
 
 ---
 

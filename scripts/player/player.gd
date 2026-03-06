@@ -23,11 +23,18 @@ signal power_changed(state: String)
 @export var stomp_bounce_velocity: float = -660.0
 ## World Y the camera stays at (view does not move up/down when jumping). Kept below spawn so player and map stay visible below center. Level can override.
 @export var camera_fixed_world_y: float = 720.0
+## Horizontal dead zone: camera only follows when player is this many pixels from camera center (spec 01 §3).
+@export var camera_dead_zone_x: float = 40.0
 
 var _coyote_timer: float = 0.0
+## Camera center X in world space; only updated when player leaves dead zone.
+var _camera_world_x: float = 0.0
+var _camera_world_x_initialized: bool = false
 var _jump_buffer_timer: float = 0.0
 ## When > 0, enemy contact does not damage (respawn/hit invincibility; quality gate E#2).
 var _invincibility_timer: float = 0.0
+## Blink toggle for post-hit/spawn invincibility (not star); ~0.1 s per flip so safe frames are visible.
+var _invincibility_blink_timer: float = 0.0
 var _facing_right: bool = true
 ## "small", "big", or "fire" per spec 02 §1.2; fire can shoot fireballs.
 var _power_state: String = "small"
@@ -58,6 +65,19 @@ func _physics_process(delta: float) -> void:
 		_invincibility_timer -= delta
 		if _invincibility_timer < 0:
 			_invincibility_timer = 0
+		# Blink during post-hit/spawn invincibility (not star) so safe frames are visible
+		_invincibility_blink_timer -= delta
+		if _invincibility_blink_timer <= 0:
+			_invincibility_blink_timer = 0.1
+			var vis := get_node_or_null("Visual") as CanvasItem
+			if vis and _star_timer <= 0:
+				vis.modulate = Color(1.3, 1.3, 1.3) if is_equal_approx(vis.modulate.r, 1.0) else Color.WHITE
+	else:
+		# Restore normal modulate when not in star flash (star has its own block below)
+		if _star_timer <= 0:
+			var vis := get_node_or_null("Visual") as CanvasItem
+			if vis and vis.modulate != Color.WHITE:
+				vis.modulate = Color.WHITE
 
 	# Gravity (spec 01 §2.3); variable jump height: reduced gravity while rising and jump held (spec 01 §2.2; quality gate E#3)
 	var grav_scale := 1.0
@@ -128,9 +148,15 @@ func _physics_process(delta: float) -> void:
 	var spr := get_node_or_null("Visual") as Sprite2D
 	if spr and not anim:
 		spr.flip_h = not _facing_right
-	# Keep camera world Y fixed so the view does not bob when jumping
+	# Keep camera world Y fixed; horizontal dead zone so small movements don't jitter (spec 01 §3)
 	var cam := get_node_or_null("Camera2D") as Node2D
 	if cam:
+		if not _camera_world_x_initialized:
+			_camera_world_x = global_position.x
+			_camera_world_x_initialized = true
+		if abs(global_position.x - _camera_world_x) > camera_dead_zone_x:
+			_camera_world_x = global_position.x
+		cam.position.x = _camera_world_x - global_position.x
 		cam.position.y = camera_fixed_world_y - global_position.y
 	_check_stomp()
 	_check_head_bump()
@@ -231,6 +257,7 @@ func collect_fire_flower(_flower: Node) -> void:
 		GameManager.lives += 1
 		AudioManager.play_sfx("1up")
 		return
+	GameManager.add_score(1000)  # First fire flower collect (quality gate; spec 02 power-up 1000)
 	AudioManager.play_sfx("powerup")
 	if _power_state == "small":
 		_apply_big_collision_and_visual()

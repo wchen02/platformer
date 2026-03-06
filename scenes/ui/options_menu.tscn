@@ -47,9 +47,47 @@ theme_override_constants/separation = 12
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 16
-text = "Volume"
+text = "Master"
 
 [node name="VolumeSlider" type="HSlider" parent="PanelContainer/VBox/VolumeRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_vertical = 1
+min_value = 0.0
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="MusicRow" type="HBoxContainer" parent="PanelContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MusicLabel" type="Label" parent="PanelContainer/VBox/MusicRow"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="PanelContainer/VBox/MusicRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_vertical = 1
+min_value = 0.0
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="SFXRow" type="HBoxContainer" parent="PanelContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SFXLabel" type="Label" parent="PanelContainer/VBox/SFXRow"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="PanelContainer/VBox/SFXRow"]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 size_flags_vertical = 1

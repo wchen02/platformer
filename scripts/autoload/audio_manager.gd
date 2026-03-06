@@ -5,10 +5,14 @@ extends Node
 const SFX_PATH := "res://assets/audio/sfx/"
 const MUSIC_PATH := "res://assets/audio/music/"
 const SFX_POOL_SIZE := 6
+const BUS_MASTER := "Master"
+const BUS_MUSIC := "Music"
+const BUS_SFX := "SFX"
 
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _bgm_player: AudioStreamPlayer
 var _current_bgm_path: String = ""
+var _bgm_ducked: bool = false
 
 ## Skip loading/playing audio when GODOT_HEADLESS env is set (CI) to avoid resource leaks on exit.
 func _is_headless() -> bool:
@@ -16,12 +20,43 @@ func _is_headless() -> bool:
 
 
 func _ready() -> void:
+	_ensure_audio_buses()
 	_bgm_player = AudioStreamPlayer.new()
+	_bgm_player.bus = BUS_MUSIC
 	add_child(_bgm_player)
 	for i in SFX_POOL_SIZE:
 		var p := AudioStreamPlayer.new()
+		p.bus = BUS_SFX
 		add_child(p)
 		_sfx_pool.append(p)
+
+
+## Ensure Music and SFX buses exist (spec 05 §2.4: Master, Music, SFX sliders).
+func _ensure_audio_buses() -> void:
+	if _is_headless():
+		return
+	if AudioServer.get_bus_index(BUS_MUSIC) < 0:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, BUS_MUSIC)
+	if AudioServer.get_bus_index(BUS_SFX) < 0:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, BUS_SFX)
+
+
+## Duck or restore BGM (e.g. during pause). Spec 05 §4.2: duck or mute during pause.
+## When restoring (duck=false), caller should call GameManager.reapply_audio_options() to set Music bus volume.
+func set_bgm_ducked(duck: bool) -> void:
+	if _is_headless():
+		return
+	var idx := AudioServer.get_bus_index(BUS_MUSIC)
+	if idx < 0:
+		return
+	if duck and not _bgm_ducked:
+		AudioServer.set_bus_volume_db(idx, -80.0)
+		_bgm_ducked = true
+	elif not duck and _bgm_ducked:
+		_bgm_ducked = false
+		# Volume is restored by GameManager.reapply_audio_options() when pause closes
 
 
 ## Play a one-shot SFX by name (e.g. "jump", "stomp"). Tries .ogg then .wav. If file missing, plays fallback beep.
