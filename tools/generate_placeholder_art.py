@@ -139,6 +139,10 @@ class Pal:
     pipe_green_dark = rgba(20, 100, 35)
     pipe_stripe = rgba(25, 120, 45)
     hills_green = rgba(70, 130, 70)
+    # Background clouds (parallax sky)
+    cloud_white = rgba(255, 255, 255)
+    cloud_light = rgba(248, 250, 252)
+    cloud_soft = rgba(240, 244, 248)
     goal_pole = rgba(180, 160, 100)
     goal_pole_shine = rgba(220, 200, 140)
     goal_flag = rgba(220, 50, 50)
@@ -325,6 +329,45 @@ def main() -> None:
         paste(pipe, rect(12, 168, Pal.pipe_stripe), x, 12)
     paste(pipe, rect(96, 12, Pal.pipe_green_dark), 0, 0)
     write_png(os.path.join(tiles, "pipe.png"), 96, 192, pipe)
+
+    # cloud.png 96x48 — parallax background; single fluffy cloud, transparent bg
+    def ellipse(w: int, h: int, color: bytes) -> list[bytes]:
+        """Approximate ellipse (filled) in a w x h image."""
+        rows = []
+        cx, cy = (w - 1) / 2, (h - 1) / 2
+        for y in range(h):
+            row = bytearray(w * 4)
+            for x in range(w):
+                nx = (x - cx) / max(cx, 0.5)
+                ny = (y - cy) / max(cy, 0.5)
+                if nx * nx + ny * ny <= 1.0:
+                    row[x * 4 : x * 4 + 4] = color
+                else:
+                    row[x * 4 : x * 4 + 4] = rgba(0, 0, 0, 0)
+            rows.append(bytes(row))
+        return rows
+
+    def cloud_blob(w: int, h: int, color: bytes) -> list[bytes]:
+        """Soft blob by combining overlapping ellipses."""
+        out = fill(w, h, rgba(0, 0, 0, 0))
+        # center
+        e = ellipse(56, 28, color)
+        paste(out, e, (w - 56) // 2, (h - 28) // 2)
+        # left bump
+        e2 = ellipse(36, 22, color)
+        paste(out, e2, (w - 56) // 2 - 20, (h - 22) // 2 + 2)
+        # right bump
+        paste(out, e2, (w - 56) // 2 + 24, (h - 22) // 2 + 2)
+        # top bump (smaller)
+        e3 = ellipse(28, 18, color)
+        paste(out, e3, (w - 28) // 2, (h - 28) // 2 - 6)
+        return out
+
+    cloud_img = fill(96, 48, rgba(0, 0, 0, 0))
+    paste(cloud_img, cloud_blob(96, 48, Pal.cloud_soft), 0, 0)
+    paste(cloud_img, cloud_blob(88, 44, Pal.cloud_light), 4, 2)
+    paste(cloud_img, cloud_blob(80, 40, Pal.cloud_white), 8, 4)
+    write_png(os.path.join(tiles, "cloud.png"), 96, 48, cloud_img)
 
     # hills.png 1536x384 — parallax background; gradient
     hills = fill(1536, 384, rgba(0, 0, 0, 0))
