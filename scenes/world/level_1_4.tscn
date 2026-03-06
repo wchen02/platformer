@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://level1_4"]
+[gd_scene load_steps=17 format=3 uid="uid://level1_4"]
 
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://level_background" path="res://scenes/world/level_background.tscn" id="1_bg"]
@@ -12,7 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/tiles/pipe.png" id="9_pipe"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spiny.tscn" id="10_spiny"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/piranha_plant.tscn" id="11_piranha"]
-[ext_resource type="PackedScene" uid="uid://coin_static01" path="res://scenes/items/coin.tscn" id="12_coin"]
+[ext_resource type="PackedScene" uid="uid://lakitu01" path="res://scenes/enemies/lakitu.tscn" id="12_lakitu"]
+[ext_resource type="PackedScene" uid="uid://coin_static01" path="res://scenes/items/coin.tscn" id="13_coin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g1"]
 size = Vector2(960, 96)
@@ -195,6 +196,11 @@ position = Vector2(3000, 891)
 [node name="Spiny" parent="." instance=ExtResource("10_spiny")]
 position = Vector2(3120, 891)
 
+[node name="Lakitu" parent="." instance=ExtResource("12_lakitu")]
+position = Vector2(2760, 672)
+left_limit = 2520.0
+right_limit = 3000.0
+
 [node name="PiranhaPlant2" parent="." instance=ExtResource("11_piranha")]
 position = Vector2(4080, 744)
 
@@ -219,25 +225,25 @@ position = Vector2(6720, 876)
 [node name="Goomba7" parent="." instance=ExtResource("4_goomba")]
 position = Vector2(7200, 891)
 
-[node name="Coin1" parent="." instance=ExtResource("12_coin")]
+[node name="Coin1" parent="." instance=ExtResource("13_coin")]
 position = Vector2(660, 891)
 
-[node name="Coin2" parent="." instance=ExtResource("12_coin")]
+[node name="Coin2" parent="." instance=ExtResource("13_coin")]
 position = Vector2(1680, 891)
 
-[node name="Coin3" parent="." instance=ExtResource("12_coin")]
+[node name="Coin3" parent="." instance=ExtResource("13_coin")]
 position = Vector2(2760, 699)
 
-[node name="Coin4" parent="." instance=ExtResource("12_coin")]
+[node name="Coin4" parent="." instance=ExtResource("13_coin")]
 position = Vector2(3600, 891)
 
-[node name="Coin5" parent="." instance=ExtResource("12_coin")]
+[node name="Coin5" parent="." instance=ExtResource("13_coin")]
 position = Vector2(4800, 891)
 
-[node name="Coin6" parent="." instance=ExtResource("12_coin")]
+[node name="Coin6" parent="." instance=ExtResource("13_coin")]
 position = Vector2(6000, 891)
 
-[node name="Coin7" parent="." instance=ExtResource("12_coin")]
+[node name="Coin7" parent="." instance=ExtResource("13_coin")]
 position = Vector2(7140, 891)
 
 [node name="Checkpoint" parent="." instance=ExtResource("6_checkpoint")]

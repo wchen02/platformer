@@ -176,6 +176,22 @@ static func build_piranha_frames() -> SpriteFrames:
 	return sf
 
 
+static func build_lakitu_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var tex_idle: Texture2D = load("res://assets/art/characters/lakitu_idle.png") as Texture2D
+	if not tex_idle:
+		return sf
+	sf.add_animation(&"idle")
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = tex_idle
+		at.region = Rect2(i * FRAME_W, 0, FRAME_W, FRAME_H)
+		sf.add_frame(&"idle", at, 1.0)
+	sf.set_animation_loop(&"idle", true)
+	sf.set_animation_speed(&"idle", 4.0)
+	return sf
+
+
 static func build_coin_frames() -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	var tex_spin: Texture2D = load("res://assets/art/items/coin_spin.png") as Texture2D
