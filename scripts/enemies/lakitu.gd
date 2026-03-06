@@ -19,7 +19,7 @@ var _use_limits: bool = false
 
 func _ready() -> void:
 	add_to_group("enemy")
-	gravity_scale = 0.0
+	# CharacterBody2D has no gravity_scale; we keep Lakitu floating by setting velocity.y = 0 in _physics_process
 	velocity.x = _direction * move_speed
 	_use_limits = left_limit >= 0 and right_limit >= 0 and right_limit > left_limit
 	var anim := get_node_or_null("Visual") as AnimatedSprite2D
