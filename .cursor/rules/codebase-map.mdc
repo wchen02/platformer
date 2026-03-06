@@ -1,0 +1,75 @@
+---
+description: Up-to-date map of implemented scenes, scripts, and assets for vibe coding and /next
+alwaysApply: true
+---
+
+# Codebase map (current state)
+
+Use this map so the vibe coding environment and agents know what **actually exists** in the project. Specs describe design; this file describes implemented scope.
+
+## Entry and flow
+
+- **Main**: `scenes/main.tscn` + `scripts/main.gd` — entry; loads title or level flow.
+- **Autoloads**: `scripts/autoload/game_manager.gd`, `scripts/autoload/audio_manager.gd`.
+
+## Scenes and scripts (by folder)
+
+### scenes/player/
+- `player.tscn` + `scripts/player/player.gd` — CharacterBody2D; small/big/fire states, coyote/jump buffer, stomp, fireball, invincibility.
+
+### scenes/enemies/
+- `goomba.tscn` + `scripts/enemies/goomba.gd`
+- `koopa.tscn` + `scripts/enemies/koopa.gd`
+- `piranha_plant.tscn` + `scripts/enemies/piranha_plant.gd`
+- `spiny.tscn` + `scripts/enemies/spiny.gd`
+- `lakitu.tscn` + `scripts/enemies/lakitu.gd` — throws projectiles (lakitu_spike).
+
+### scenes/projectiles/
+- `fireball.tscn` + `scripts/projectiles/fireball.gd`
+- `lakitu_spike.tscn` + `scripts/projectiles/lakitu_spike.gd`
+
+### scenes/blocks/
+- `question_block.tscn` + `scripts/blocks/question_block.gd`
+- `brick.tscn` + `scripts/blocks/brick.gd`
+- `hidden_block.tscn` + `scripts/blocks/hidden_block.gd`
+- `one_way_platform.tscn` (in scenes/blocks)
+
+### scenes/items/
+- `coin.tscn` + `scripts/items/coin.gd`
+- `mushroom.tscn` + `scripts/items/mushroom.gd`
+- `fire_flower.tscn` + `scripts/items/fire_flower.gd`
+- `star.tscn` + `scripts/items/star.gd`
+- `one_up.tscn` + `scripts/items/one_up.gd`
+
+### scenes/world/
+- `level_1_1.tscn` … `level_1_6.tscn` — level scenes.
+- `level_background.tscn` — background layer.
+- `checkpoint.tscn` + `scripts/world/checkpoint.gd`
+- `generated_level_holder.tscn` + `scripts/world/generated_level_holder.gd`
+- Level logic: `scripts/world/level.gd`, `scripts/world/level_generator.gd`, `scripts/world/level_generator_config.gd`, `scripts/world/level_validator.gd`.
+
+### scenes/ui/
+- `title_screen.tscn` + `scripts/ui/title_screen.gd`
+- `hud.tscn` + `scripts/ui/hud.gd`
+- `level_select.tscn` + `scripts/ui/level_select.gd`
+- `level_complete.tscn` + `scripts/ui/level_complete.gd`
+- `game_over.tscn` + `scripts/ui/game_over.gd`
+- `pause_menu.tscn` + `scripts/ui/pause_menu.gd`
+- `options_menu.tscn` + `scripts/ui/options_menu.gd`
+- `controls_screen.tscn` + `scripts/ui/controls_screen.gd`
+
+## Assets (high level)
+
+- **art/characters/** — player (idle, run, jump, big, fire), goomba, koopa, piranha, spiny, lakitu.
+- **art/tiles/** — ground, brick, question_block, pipe, goal_flag, cloud, hills.
+- **art/items/** — mushroom, fire_flower, star, coin.
+- **art/ui/** — HUD/UI art.
+- **audio/sfx/** — jump, stomp, coin, bump, break, death, powerup, shoot, goal, checkpoint, 1up.
+- **audio/music/** — title, overworld.
+- **theme**: `assets/theme/game_theme.tres`.
+
+## Key conventions (already in use)
+
+- Physics layers and groups: see `specs/04-technical-godot.md` (§4–5); `enemy` group used for stomp/fireball.
+- Level list / flow: managed by GameManager; level paths follow `scenes/world/level_X_Y.tscn`.
+- When adding content: follow specs first; new enemies/levels/blocks should match existing patterns in the scenes/ and scripts/ folders above.

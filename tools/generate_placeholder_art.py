@@ -137,6 +137,14 @@ class Pal:
     piranha_head = rgba(50, 140, 60)
     piranha_mouth = rgba(180, 50, 50)
     piranha_mouth_dark = rgba(140, 30, 30)
+    # Lakitu (cloud enemy; spec 02 §2.4)
+    lakitu_cloud = rgba(248, 250, 252)
+    lakitu_cloud_dark = rgba(230, 235, 240)
+    lakitu_body = rgba(255, 220, 180)
+    lakitu_glasses = rgba(40, 30, 25)
+    lakitu_glasses_highlight = rgba(200, 220, 255)
+    lakitu_shell = rgba(60, 160, 60)
+    lakitu_shell_dark = rgba(40, 120, 40)
     # Tiles
     qblock_fill = rgba(220, 180, 80)
     qblock_border = rgba(180, 140, 40)
@@ -581,6 +589,29 @@ def main() -> None:
     paste(piranha_closed, rect(36, 6, darken(Pal.piranha_mouth, 0.7)), 6, 15)
     piranha_idle_sheet = horizontal_strip([piranha_open, piranha_closed], 48, 96)
     write_png(os.path.join(chars, "piranha_idle.png"), 48 * 2, 96, piranha_idle_sheet)
+
+    # lakitu_idle.png 48x48 x2 — cloud enemy; cloud puff, small character with glasses (spec 02 §2.4)
+    def lakitu_frame(cloud_dy: int = 0, glasses_highlight: bool = True) -> list[bytes]:
+        """One 48x48 frame: cloud at bottom, Lakitu (head + glasses, body, shell) on top."""
+        out = fill(48, 48, rgba(0, 0, 0, 0))
+        # Cloud (rounded blob at bottom)
+        paste(out, rect(44, 22, Pal.lakitu_cloud_dark), 2, 26 + cloud_dy)
+        paste(out, rect(40, 18, Pal.lakitu_cloud), 4, 28 + cloud_dy)
+        # Body (small torso)
+        paste(out, rect(24, 14, Pal.lakitu_body), 12, 20)
+        paste(out, rect(18, 10, Pal.lakitu_shell, Pal.lakitu_shell_dark), 15, 16)
+        # Head
+        paste(out, rect(20, 18, Pal.skin), 14, 6)
+        paste(out, rect(6, 6, Pal.skin_highlight), 18, 8)
+        # Glasses (round frames)
+        paste(out, rect(22, 10, Pal.lakitu_glasses), 13, 10)
+        paste(out, rect(8, 6, Pal.lakitu_glasses_highlight if glasses_highlight else darken(Pal.lakitu_glasses_highlight, 0.7)), 15, 11)
+        paste(out, rect(8, 6, Pal.lakitu_glasses_highlight if glasses_highlight else darken(Pal.lakitu_glasses_highlight, 0.7)), 27, 11)
+        return out
+    lakitu_idle_0 = lakitu_frame(0, True)
+    lakitu_idle_1 = lakitu_frame(1, False)
+    lakitu_idle_sheet = horizontal_strip([lakitu_idle_0, lakitu_idle_1], 48, 48)
+    write_png(os.path.join(chars, "lakitu_idle.png"), 48 * 2, 48, lakitu_idle_sheet)
 
     # pipe.png 96x192 — terrain; vertical stripe shading, rim
     pipe = rect(96, 192, Pal.pipe_green, Pal.pipe_green_dark)

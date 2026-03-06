@@ -16,7 +16,7 @@ When editing **player**, **enemies**, **blocks**, **levels**, or **physics**:
 
 2. **Player**: CharacterBody2D; coyote time and jump buffer for jump; invincibility frames after hit/spawn; state machine for small/big/fire.
 
-3. **Enemies**: Goomba/Koopa turn at edges; stomp = player feet from above; fireball kills; Koopa shell can be kicked (optional).
+3. **Enemies**: Goomba, Koopa, Piranha Plant, Spiny, Lakitu (see `codebase-map.mdc`). Goomba/Koopa turn at edges; stomp = player feet from above; fireball kills; Koopa shell can be kicked; Spiny hurts on top (no stomp); Lakitu throws spikes.
 
 4. **Blocks**: Head bump from below triggers behavior (? block spawns item, brick breaks when big); use signals or direct calls to spawn items.
 

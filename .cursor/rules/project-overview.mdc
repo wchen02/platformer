@@ -16,6 +16,11 @@ This is a **Super Mario–style 2D platformer** in **Godot 4.x** (GDScript). All
 - **specs/04-technical-godot.md** — Project structure, scenes, physics layers, groups, signals
 - **specs/05-ui-audio.md** — HUD, menus, SFX, BGM, persistence
 
+## Current codebase (for vibe coding / context)
+
+- **Codebase map**: `.cursor/rules/codebase-map.mdc` — lists **implemented** scenes, scripts, and assets (enemies: Goomba, Koopa, Piranha Plant, Spiny, Lakitu; levels 1-1–1-6; blocks, items, UI screens, projectiles). Use it so edits and /next align with what actually exists.
+- Implemented scope may go beyond the minimal spec (e.g. extra enemies, level generator, checkpoints, options/controls screens).
+
 ## Conventions
 
 - Follow the folder layout in `specs/04-technical-godot.md` (scenes/, scripts/, assets/).
