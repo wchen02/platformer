@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate placeholder PNG sprites for the platformer. No external deps. Run from project root.
+"""Generate placeholder PNG sprites and animation sprite sheets for the platformer. No external deps. Run from project root.
 
 Targets gameplay visuals (player, enemies, terrain, items) at 3x resolution (48x48, 96x96, etc.)
-for more detailed sprites and better visuals. UI assets stay minimal. Paths per specs/04-technical-godot.md.
-Output: assets/art/characters/, tiles/, items/, ui/."""
+for more detailed sprites and better visuals. Also outputs horizontal sprite sheets for animations
+(idle/run/jump for player, walk/squished for Goomba, spin for coin). UI assets stay minimal.
+Paths per specs/04-technical-godot.md. Output: assets/art/characters/, tiles/, items/, ui/."""
 
 import os
 import struct
@@ -72,6 +73,20 @@ def paste(dest: list[bytes], src: list[bytes], dx: int, dy: int) -> None:
             i = (dx + sx) * 4
             row[i : i + 4] = src[y][x : x + 4]
         dest[dy + y] = bytes(row)
+
+
+def horizontal_strip(frames: list[list[bytes]], frame_w: int, frame_h: int) -> list[bytes]:
+    """Build one image that is frame_w*n x frame_h by placing each frame side by side."""
+    n = len(frames)
+    out_w = frame_w * n
+    rows = []
+    for y in range(frame_h):
+        row = bytearray(out_w * 4)
+        for i, fr in enumerate(frames):
+            if y < len(fr):
+                row[i * frame_w * 4 : (i + 1) * frame_w * 4] = fr[y]
+        rows.append(bytes(row))
+    return rows
 
 
 def darken(c: bytes, factor: float) -> bytes:
@@ -191,6 +206,43 @@ def main() -> None:
     paste(player, rect(6, 4, Pal.shoe_dark), 30, 44)
     write_png(os.path.join(chars, "player_small.png"), 48, 48, player)
 
+    # --- Player animation frames (sprite sheets for AnimatedSprite2D; spec 02 §1.4)
+    def player_frame(leg_left_dx: int, leg_right_dx: int, cap_dy: int = 0, arms_up: bool = False) -> list[bytes]:
+        """One 48x48 frame. leg_*_dx: pixel shift for left/right leg; cap_dy: cap vertical shift; arms_up: jump pose."""
+        p = fill(48, 48, rgba(0, 0, 0, 0))
+        paste(p, rect(30, 12, Pal.cap_dark), 9, 0 + cap_dy)
+        paste(p, rect(30, 10, Pal.cap), 9, 2 + cap_dy)
+        paste(p, rect(12, 4, Pal.cap_highlight), 18, 2 + cap_dy)
+        paste(p, rect(24, 24, Pal.skin), 12, 12)
+        paste(p, rect(8, 6, Pal.skin_highlight), 20, 14)
+        paste(p, rect(4, 4, Pal.eye), 16, 18)
+        paste(p, rect(4, 4, Pal.eye), 28, 18)
+        if arms_up:
+            # Jump: small arm bumps at sides
+            paste(p, rect(6, 10, Pal.skin), 6, 10)
+            paste(p, rect(6, 10, Pal.skin), 36, 10)
+        paste(p, rect(24, 14, Pal.overalls), 12, 36)
+        paste(p, rect(6, 14, Pal.overalls_stripe), 21, 36)
+        paste(p, rect(4, 14, Pal.overalls_shadow), 12, 36)
+        paste(p, rect(12, 12, Pal.shoe), 6 + leg_left_dx, 36)
+        paste(p, rect(6, 4, Pal.shoe_dark), 6 + leg_left_dx, 44)
+        paste(p, rect(12, 12, Pal.shoe), 30 + leg_right_dx, 36)
+        paste(p, rect(6, 4, Pal.shoe_dark), 30 + leg_right_dx, 44)
+        return p
+
+    player_idle = player_frame(0, 0)
+    player_run_frames = [
+        player_frame(-2, 2, 0),
+        player_frame(0, 0, 1),
+        player_frame(2, -2, 0),
+    ]
+    player_run_sheet = horizontal_strip(player_run_frames, 48, 48)
+    write_png(os.path.join(chars, "player_run.png"), 48 * 3, 48, player_run_sheet)
+    player_jump = player_frame(0, 0, -1, arms_up=True)
+    write_png(os.path.join(chars, "player_jump.png"), 48, 48, player_jump)
+    # Idle as single frame (same as player_small) for SpriteFrames
+    write_png(os.path.join(chars, "player_idle.png"), 48, 48, player_idle)
+
     # --- Tiles: 96x96 / 96x192 / 1536x384; used by scenes/blocks/, scenes/world/
     # question_block.png 96x96 — blocks; inner highlight and shadow, bold ?
     qblock = rect(96, 96, Pal.qblock_fill, Pal.qblock_border)
@@ -257,6 +309,22 @@ def main() -> None:
     paste(coin, rect(16, 16, Pal.coin_highlight), 8, 8)
     write_png(os.path.join(items, "coin.png"), 48, 48, coin)
 
+    # coin_spin.png — 4-frame animation (highlight position shifts for spin effect)
+    def coin_frame(highlight_dx: int, highlight_dy: int) -> list[bytes]:
+        c = fill(48, 48, rgba(0, 0, 0, 0))
+        paste(c, circle_n(48, Pal.coin_shadow[0], Pal.coin_shadow[1], Pal.coin_shadow[2]), 0, 2)
+        paste(c, circle_n(48, Pal.coin_gold[0], Pal.coin_gold[1], Pal.coin_gold[2]), 0, 0)
+        paste(c, rect(16, 16, Pal.coin_highlight), 8 + highlight_dx, 8 + highlight_dy)
+        return c
+    coin_spin_frames = [
+        coin_frame(0, 0),
+        coin_frame(4, -2),
+        coin_frame(0, -4),
+        coin_frame(-4, -2),
+    ]
+    coin_spin_sheet = horizontal_strip(coin_spin_frames, 48, 48)
+    write_png(os.path.join(items, "coin_spin.png"), 48 * 4, 48, coin_spin_sheet)
+
     # mushroom.png 48x48 — power-up; cap spot, stem shadow
     mushroom = fill(48, 48, rgba(0, 0, 0, 0))
     paste(mushroom, rect(42, 18, Pal.mushroom_cap, Pal.mushroom_cap_dark), 3, 0)
@@ -296,6 +364,29 @@ def main() -> None:
     paste(goomba, rect(12, 8, Pal.shoe_dark), 6, 40)
     paste(goomba, rect(12, 8, Pal.shoe_dark), 30, 40)
     write_png(os.path.join(chars, "goomba.png"), 48, 48, goomba)
+
+    # Goomba animation sheets (walk 2 frames, squished 1 frame; spec 02 §2.2)
+    goomba_walk_0 = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(goomba_walk_0, rect(48, 30, Pal.goomba_brown, Pal.goomba_brown_dark), 0, 6)
+    paste(goomba_walk_0, rect(24, 12, Pal.goomba_belly), 12, 18)
+    paste(goomba_walk_0, rect(18, 12, Pal.goomba_eye), 6, 12)
+    paste(goomba_walk_0, rect(18, 12, Pal.goomba_eye), 24, 12)
+    paste(goomba_walk_0, rect(12, 8, Pal.shoe_dark), 4, 40)
+    paste(goomba_walk_0, rect(12, 8, Pal.shoe_dark), 32, 40)
+    goomba_walk_1 = fill(48, 48, rgba(0, 0, 0, 0))
+    paste(goomba_walk_1, rect(48, 30, Pal.goomba_brown, Pal.goomba_brown_dark), 0, 6)
+    paste(goomba_walk_1, rect(24, 12, Pal.goomba_belly), 12, 18)
+    paste(goomba_walk_1, rect(18, 12, Pal.goomba_eye), 6, 12)
+    paste(goomba_walk_1, rect(18, 12, Pal.goomba_eye), 24, 12)
+    paste(goomba_walk_1, rect(12, 8, Pal.shoe_dark), 8, 40)
+    paste(goomba_walk_1, rect(12, 8, Pal.shoe_dark), 28, 40)
+    goomba_walk_sheet = horizontal_strip([goomba_walk_0, goomba_walk_1], 48, 48)
+    write_png(os.path.join(chars, "goomba_walk.png"), 48 * 2, 48, goomba_walk_sheet)
+    # Squished: flat oval (death frame)
+    goomba_squished = fill(48, 24, rgba(0, 0, 0, 0))
+    paste(goomba_squished, rect(44, 20, Pal.goomba_brown_dark, Pal.goomba_brown), 2, 2)
+    paste(goomba_squished, rect(40, 16, Pal.goomba_belly), 4, 4)
+    write_png(os.path.join(chars, "goomba_squished.png"), 48, 24, goomba_squished)
 
     # koopa.png 48x60 — shell enemy; shell highlight/shadow, head, legs
     koopa = fill(48, 60, rgba(0, 0, 0, 0))
@@ -394,11 +485,122 @@ def main() -> None:
         return circle_n(16, r, g, b)
     write_png(os.path.join(ui, "coin_icon.png"), 16, 16, circle_16(255, 210, 50))
 
+    # --- SpriteFrames .tres for Godot AnimatedSprite2D (so game can use animations without manual setup)
+    _write_player_sprite_frames(root, chars)
+    _write_goomba_sprite_frames(root, chars)
+
     print("Placeholder art written:")
     for folder, label in [(chars, "characters"), (tiles, "tiles"), (items, "items"), (ui, "ui")]:
         files = [f for f in os.listdir(folder) if f.endswith(".png")]
-        if files:
-            print(f"  assets/art/{label}/: {', '.join(sorted(files))}")
+        tres = [f for f in os.listdir(folder) if f.endswith(".tres")]
+        if files or tres:
+            print(f"  assets/art/{label}/: {', '.join(sorted(files + tres))}")
+
+
+def _write_player_sprite_frames(root: str, chars_dir: str) -> None:
+    """Write player_frames.tres: idle (1), run (3), jump (1)."""
+    path_idle = "res://assets/art/characters/player_idle.png"
+    path_run = "res://assets/art/characters/player_run.png"
+    path_jump = "res://assets/art/characters/player_jump.png"
+    w, h = 48, 48
+    content = '''[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="%s" id="1_idle"]
+[ext_resource type="Texture2D" path="%s" id="2_run"]
+[ext_resource type="Texture2D" path="%s" id="3_jump"]
+
+[sub_resource type="AtlasTexture" id="4"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, %d, %d)
+
+[sub_resource type="AtlasTexture" id="5"]
+atlas = ExtResource("2_run")
+region = Rect2(0, 0, %d, %d)
+[sub_resource type="AtlasTexture" id="6"]
+atlas = ExtResource("2_run")
+region = Rect2(48, 0, %d, %d)
+[sub_resource type="AtlasTexture" id="7"]
+atlas = ExtResource("2_run")
+region = Rect2(96, 0, %d, %d)
+
+[sub_resource type="AtlasTexture" id="8"]
+atlas = ExtResource("3_jump")
+region = Rect2(0, 0, %d, %d)
+
+[resource]
+animations = {
+"idle": {
+"frames": [
+{ "duration": 1.0, "texture": SubResource("4") }
+],
+"loop": true,
+"speed": 5.0
+},
+"run": {
+"frames": [
+{ "duration": 1.0, "texture": SubResource("5") },
+{ "duration": 1.0, "texture": SubResource("6") },
+{ "duration": 1.0, "texture": SubResource("7") }
+],
+"loop": true,
+"speed": 10.0
+},
+"jump": {
+"frames": [
+{ "duration": 1.0, "texture": SubResource("8") }
+],
+"loop": false,
+"speed": 5.0
+}
+}
+''' % (path_idle, path_run, path_jump, w, h, w, h, w, h, w, h, w, h)
+    out = os.path.join(chars_dir, "player_frames.tres")
+    with open(out, "w") as f:
+        f.write(content)
+
+
+def _write_goomba_sprite_frames(root: str, chars_dir: str) -> None:
+    """Write goomba_frames.tres: walk (2), squished (1)."""
+    path_walk = "res://assets/art/characters/goomba_walk.png"
+    path_squished = "res://assets/art/characters/goomba_squished.png"
+    content = '''[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="%s" id="1_walk"]
+[ext_resource type="Texture2D" path="%s" id="2_squished"]
+
+[sub_resource type="AtlasTexture" id="3"]
+atlas = ExtResource("1_walk")
+region = Rect2(0, 0, 48, 48)
+[sub_resource type="AtlasTexture" id="4"]
+atlas = ExtResource("1_walk")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="5"]
+atlas = ExtResource("2_squished")
+region = Rect2(0, 0, 48, 24)
+
+[resource]
+animations = {
+"walk": {
+"frames": [
+{ "duration": 1.0, "texture": SubResource("3") },
+{ "duration": 1.0, "texture": SubResource("4") }
+],
+"loop": true,
+"speed": 6.0
+},
+"squished": {
+"frames": [
+{ "duration": 1.0, "texture": SubResource("5") }
+],
+"loop": false,
+"speed": 5.0
+}
+}
+''' % (path_walk, path_squished)
+    out = os.path.join(chars_dir, "goomba_frames.tres")
+    with open(out, "w") as f:
+        f.write(content)
 
 
 if __name__ == "__main__":

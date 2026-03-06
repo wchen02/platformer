@@ -43,6 +43,14 @@ var _fireball_scene: PackedScene = preload("res://scenes/projectiles/fireball.ts
 var _last_head_bump_collider: Object = null
 
 
+func _ready() -> void:
+	var anim := get_node_or_null("Visual") as AnimatedSprite2D
+	if anim:
+		anim.sprite_frames = PlaceholderAnimations.build_player_frames()
+		if anim.sprite_frames.get_animation_names().size() > 0:
+			anim.play(&"idle")
+
+
 func _physics_process(delta: float) -> void:
 	# Jump buffer consume: decrement each frame (quality gate E#1)
 	if _jump_buffer_timer > 0:
@@ -110,6 +118,20 @@ func _physics_process(delta: float) -> void:
 		if vis and vis.modulate != Color.WHITE:
 			vis.modulate = Color.WHITE
 	move_and_slide()
+	# Update animation when using AnimatedSprite2D (spec 02 §1.4: idle, run, jump)
+	var anim := get_node_or_null("Visual") as AnimatedSprite2D
+	if anim and anim.sprite_frames and anim.sprite_frames.get_animation_names().size() > 0:
+		anim.flip_h = not _facing_right
+		if not is_on_floor():
+			anim.play("jump")
+		elif abs(velocity.x) > 10.0:
+			anim.play("run")
+		else:
+			anim.play("idle")
+	# Flip Sprite2D when using static texture
+	var spr := get_node_or_null("Visual") as Sprite2D
+	if spr and not anim:
+		spr.flip_h = not _facing_right
 	# Keep camera world Y fixed so the view does not bob when jumping
 	var cam := get_node_or_null("Camera2D") as Node2D
 	if cam:
