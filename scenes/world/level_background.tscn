@@ -5,7 +5,7 @@
 [node name="LevelBackground" type="Node2D"]
 
 [node name="SkyLayer" type="CanvasLayer" parent="."]
-layer = -1
+layer = -110
 
 [node name="Sky" type="ColorRect" parent="SkyLayer"]
 anchors_preset = 15
@@ -26,4 +26,4 @@ motion_mirroring = Vector2(1536, 0)
 [node name="Hills" type="Sprite2D" parent="ParallaxBackground/HillsLayer"]
 texture = ExtResource("1_hills")
 centered = false
-position = Vector2(0, 1776)
+position = Vector2(0, 220)
