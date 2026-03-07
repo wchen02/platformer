@@ -29,13 +29,15 @@ var _goal_triggered: bool = false
 func _ready() -> void:
 	var path := get_tree().current_scene.scene_file_path
 	GameManager.set_current_level(path)
+	GameManager.clear_subworld_already_exited()
 	var hud := HUD_SCENE.instantiate()
 	_hud = hud
 	add_child(hud)
 	_pause_menu = PAUSE_MENU_SCENE.instantiate()
 	add_child(_pause_menu)
 	var spawn := get_node_or_null("Spawn")
-	if spawn:
+	# When used as pipe subworld, warp_pipe reparents the overworld player here; skip creating a new one.
+	if spawn and not get_meta("skip_spawn_player", false):
 		var player := PLAYER_SCENE.instantiate()
 		add_child(player)
 		player.global_position = spawn.global_position
@@ -78,8 +80,9 @@ func _process(_delta: float) -> void:
 	_update_checkpoint_from_progress(player)
 
 
+## Player that belongs to this level (direct child added in _ready). Use this so subworld and overworld each check only their own player (get_first_node_in_group would return the overworld player first and trigger false pit death in subworld).
 func _get_player() -> Node2D:
-	return get_tree().get_first_node_in_group("player") as Node2D
+	return get_node_or_null("Player") as Node2D
 
 
 ## Single place for death: play SFX once, subtract life, respawn (pit or enemy). Quality gate: no double death SFX.

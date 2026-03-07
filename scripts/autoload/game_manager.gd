@@ -59,6 +59,23 @@ var current_level_path: String = ""
 ## When in a sub-world (e.g. underground), overworld path to return to. Cleared after exiting.
 var return_level_path: String = ""
 
+## World position (global) where the player should appear when exiting the subworld (top of entrance pipe). Cleared after exiting.
+var _return_entrance_position: Vector2 = Vector2.ZERO
+
+## Overworld children visibility (instance_id -> bool) saved when entering subworld; restored on exit so e.g. PauseMenu stays hidden.
+var _overworld_visibility_saved: Dictionary = {}
+## Overworld children process_mode (instance_id -> int) saved when entering subworld; restored on exit so e.g. PauseMenu keeps PROCESS_MODE_WHEN_PAUSED.
+var _overworld_process_mode_saved: Dictionary = {}
+
+## Seconds remaining before the player can enter a pipe again after exiting the subworld (prevents immediate re-entry).
+var _subworld_exit_cooldown_remaining: float = 0.0
+
+## Once the player has exited the subworld this level, they cannot re-enter until a new level loads.
+var _subworld_already_exited: bool = false
+
+## When entering a pipe, the subworld node is added as child of overworld; exit pipe removes it so overworld state is preserved.
+var _subworld_node: Node = null
+
 
 func _ready() -> void:
 	_ensure_shoot_action()
@@ -141,6 +158,80 @@ func get_return_path() -> String:
 ## Clear return path after exiting sub-level (so it is not reused).
 func clear_return_path() -> void:
 	return_level_path = ""
+
+
+## Store overworld entrance pipe position so the player can be placed there when exiting the subworld.
+func set_return_entrance_position(pos: Vector2) -> void:
+	_return_entrance_position = pos
+
+
+func get_return_entrance_position() -> Vector2:
+	return _return_entrance_position
+
+
+func clear_return_entrance_position() -> void:
+	_return_entrance_position = Vector2.ZERO
+
+
+func set_overworld_visibility_saved(saved: Dictionary) -> void:
+	_overworld_visibility_saved = saved
+
+
+func get_overworld_visibility_saved() -> Dictionary:
+	return _overworld_visibility_saved
+
+
+func clear_overworld_visibility_saved() -> void:
+	_overworld_visibility_saved = {}
+
+
+func set_overworld_process_mode_saved(saved: Dictionary) -> void:
+	_overworld_process_mode_saved = saved
+
+
+func get_overworld_process_mode_saved() -> Dictionary:
+	return _overworld_process_mode_saved
+
+
+func clear_overworld_process_mode_saved() -> void:
+	_overworld_process_mode_saved = {}
+
+
+func set_subworld_exit_cooldown(seconds: float) -> void:
+	_subworld_exit_cooldown_remaining = seconds
+
+
+func tick_subworld_exit_cooldown(delta: float) -> void:
+	if _subworld_exit_cooldown_remaining > 0:
+		_subworld_exit_cooldown_remaining = maxf(0.0, _subworld_exit_cooldown_remaining - delta)
+
+
+func get_subworld_exit_cooldown_remaining() -> float:
+	return _subworld_exit_cooldown_remaining
+
+
+func set_subworld_already_exited() -> void:
+	_subworld_already_exited = true
+
+
+func get_subworld_already_exited() -> bool:
+	return _subworld_already_exited
+
+
+func clear_subworld_already_exited() -> void:
+	_subworld_already_exited = false
+
+
+func set_subworld_node(node: Node) -> void:
+	_subworld_node = node
+
+
+func get_subworld_node() -> Node:
+	return _subworld_node
+
+
+func clear_subworld_node() -> void:
+	_subworld_node = null
 
 
 ## Returns the next level path in LEVEL_LIST, or empty string if current is last or not in list.

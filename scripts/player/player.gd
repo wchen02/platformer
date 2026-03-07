@@ -264,6 +264,11 @@ func is_fire() -> bool:
 	return _power_state == "fire"
 
 
+## Current power state for HUD/subworld (e.g. when reparenting into pipe subworld).
+func get_power_state() -> String:
+	return _power_state
+
+
 ## True when player is holding down on ground (for warp pipe entrance). Spec 01 §5, 02 §1.3.
 func is_crouching() -> bool:
 	return _crouching
