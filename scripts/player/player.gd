@@ -33,7 +33,7 @@ var _camera_world_x_initialized: bool = false
 var _jump_buffer_timer: float = 0.0
 ## When > 0, enemy contact does not damage (respawn/hit invincibility; quality gate E#2).
 var _invincibility_timer: float = 0.0
-## Blink toggle for post-hit/spawn invincibility (not star); ~0.1 s per flip so safe frames are visible.
+## Blink toggle for post-hit/spawn invincibility (star-like yellowish flash); 0.2 s per flip.
 var _invincibility_blink_timer: float = 0.0
 var _facing_right: bool = true
 ## "small", "big", or "fire" per spec 02 §1.2; fire can shoot fireballs.
@@ -67,16 +67,17 @@ func _physics_process(delta: float) -> void:
 		_invincibility_timer -= delta
 		if _invincibility_timer < 0:
 			_invincibility_timer = 0
-		# Blink during post-hit/spawn invincibility (not star) so safe frames are visible
+		# Blink during post-hit/spawn invincibility like star so user knows they're invincible (spec 02)
 		_invincibility_blink_timer -= delta
 		if _invincibility_blink_timer <= 0:
-			_invincibility_blink_timer = 0.1
+			_invincibility_blink_timer = 0.2  # Same interval as star flash
 			var vis := get_node_or_null("Visual") as CanvasItem
 			if vis and _star_timer <= 0:
-				vis.modulate = Color(1.3, 1.3, 1.3) if is_equal_approx(vis.modulate.r, 1.0) else Color.WHITE
+				# Same yellowish flash as star (1.2, 1.2, 0.5) vs WHITE
+				vis.modulate = Color(1.2, 1.2, 0.5) if is_equal_approx(vis.modulate.g, 1.0) else Color.WHITE
 	else:
-		# Restore normal modulate when not in star flash (star has its own block below)
-		if _star_timer <= 0:
+		# Restore normal modulate when not in star flash and not in post-hit invincibility blink
+		if _star_timer <= 0 and _invincibility_timer <= 0:
 			var vis := get_node_or_null("Visual") as CanvasItem
 			if vis and vis.modulate != Color.WHITE:
 				vis.modulate = Color.WHITE
@@ -141,8 +142,9 @@ func _physics_process(delta: float) -> void:
 			if vis:
 				vis.modulate = Color(1.2, 1.2, 0.5) if is_equal_approx(vis.modulate.g, 1.0) else Color.WHITE
 	else:
+		# Only restore WHITE when not in post-hit invincibility (that block owns the blink)
 		var vis := get_node_or_null("Visual") as CanvasItem
-		if vis and vis.modulate != Color.WHITE:
+		if vis and vis.modulate != Color.WHITE and _invincibility_timer <= 0:
 			vis.modulate = Color.WHITE
 	move_and_slide()
 	# Update animation when using AnimatedSprite2D (spec 02 §1.4: idle, run, jump, crouch)
@@ -371,6 +373,7 @@ func reset_to_small() -> void:
 ## Start invincibility after respawn or power-down (spec 01 §9; quality gate E#2).
 func start_invincibility() -> void:
 	_invincibility_timer = invincibility_duration
+	_invincibility_blink_timer = 0.0  # Start star-like blink on next frame
 
 
 ## Power-down on hit when big/fire: become small and brief invincibility (spec 02 §1.2; quality gate E#7).
