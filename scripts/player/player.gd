@@ -204,9 +204,9 @@ func _check_head_bump() -> void:
 	for i in get_slide_collision_count():
 		var col := get_slide_collision(i)
 		var n := col.get_normal()
+		var collider := col.get_collider()
 		if n.y <= 0:
 			continue
-		var collider := col.get_collider()
 		if collider != null and collider.has_method("head_bump"):
 			found_ceiling_head_bump = true
 			if collider == _last_head_bump_collider:

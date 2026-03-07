@@ -12,6 +12,8 @@ collision_mask = 0
 script = ExtResource("1_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+one_way_collision = true
+rotation = 3.141593
 shape = SubResource("RectangleShape2D_block")
 
 [node name="Visual" type="Sprite2D" parent="."]
