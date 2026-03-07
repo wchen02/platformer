@@ -31,8 +31,16 @@ func _ready() -> void:
 		quit_btn.pressed.connect(_on_quit_pressed)
 
 
+func _has_submenu_open() -> bool:
+	for c in get_children():
+		if c is CanvasLayer and c.name in ["OptionsMenu", "ControlsScreen"]:
+			return true
+	return false
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if _has_submenu_open():
+			return
 		_on_resume_pressed()
 		get_viewport().set_input_as_handled()
 

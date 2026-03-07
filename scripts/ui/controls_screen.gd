@@ -21,6 +21,12 @@ func _ready() -> void:
 		back_btn.pressed.connect(_on_back_pressed)
 
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_on_back_pressed()
+		get_viewport().set_input_as_handled()
+
+
 func _populate_list() -> void:
 	if not list_container:
 		return

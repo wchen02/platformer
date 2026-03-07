@@ -64,5 +64,13 @@ func _on_controls_pressed() -> void:
 	add_child(ctrl)
 
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		for c in get_children():
+			if c.name == "ControlsScreen":
+				return
+		_on_back_pressed()
+		get_viewport().set_input_as_handled()
+
 func _on_back_pressed() -> void:
 	queue_free()
