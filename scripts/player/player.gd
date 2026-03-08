@@ -50,6 +50,12 @@ var _fireball_scene: PackedScene = preload("res://scenes/projectiles/fireball.ts
 var _last_head_bump_collider: Object = null
 ## Crouch on ground for pipes (spec 01 §2.1, 02 §1.3). When true, horizontal movement disabled; warp pipes use is_crouching().
 var _crouching: bool = false
+## Climbing beanstalk/vine: when true, up/down moves on vine and gravity is disabled (Super Mario–style beanstalk).
+var _climbing: bool = false
+var _climb_speed: float = 280.0
+var _climb_vine_x: float = 0.0
+## After jumping off the vine, beanstalk must not re-apply climbing for this long (seconds).
+var _jump_off_vine_cooldown: float = 0.0
 
 
 func _ready() -> void:
@@ -57,6 +63,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Jump-off-vine cooldown: beanstalk must not re-attach during this time
+	if _jump_off_vine_cooldown > 0:
+		_jump_off_vine_cooldown -= delta
+		if _jump_off_vine_cooldown < 0:
+			_jump_off_vine_cooldown = 0
 	# Jump buffer consume: decrement each frame (quality gate E#1)
 	if _jump_buffer_timer > 0:
 		_jump_buffer_timer -= delta
@@ -81,6 +92,34 @@ func _physics_process(delta: float) -> void:
 			var vis := get_node_or_null("Visual") as CanvasItem
 			if vis and vis.modulate != Color.WHITE:
 				vis.modulate = Color.WHITE
+
+	# Climbing beanstalk/vine: up/down = climb (ui_up = climb up), jump action (ui_accept) = jump off.
+	if _climbing:
+		if Input.is_action_just_pressed("ui_accept"):
+			set_climbing(false)
+			velocity.y = jump_velocity
+			_jump_off_vine_cooldown = 0.25
+			AudioManager.play_sfx("jump")
+		else:
+			var climb_dir := Input.get_axis("ui_down", "ui_up")  # ui_up = -1 (climb up), ui_down = +1 (climb down)
+			velocity.y = -climb_dir * _climb_speed if climb_dir != 0 else 0.0
+			velocity.x = move_toward(velocity.x, 0.0, acceleration * delta)
+			global_position.x = move_toward(global_position.x, _climb_vine_x, _climb_speed * delta)
+			move_and_slide()
+			var anim := get_node_or_null("Visual") as AnimatedSprite2D
+			if anim and anim.sprite_frames and anim.sprite_frames.get_animation_names().size() > 0:
+				anim.flip_h = not _facing_right
+				anim.play("idle" if abs(velocity.y) < 1.0 else "run")
+			var cam := get_node_or_null("Camera2D") as Node2D
+			if cam:
+				if not _camera_world_x_initialized:
+					_camera_world_x = global_position.x
+					_camera_world_x_initialized = true
+				if abs(global_position.x - _camera_world_x) > camera_dead_zone_x:
+					_camera_world_x = global_position.x
+				cam.position.x = _camera_world_x - global_position.x
+				cam.position.y = camera_fixed_world_y - global_position.y
+			return
 
 	# Gravity (spec 01 §2.3); variable jump height: reduced gravity while rising and jump held (spec 01 §2.2; quality gate E#3)
 	var grav_scale := 1.0
@@ -274,6 +313,23 @@ func get_power_state() -> String:
 ## True when player is holding down on ground (for warp pipe entrance). Spec 01 §5, 02 §1.3.
 func is_crouching() -> bool:
 	return _crouching
+
+
+## Beanstalk/vine climbing: when enabled, up/down moves on vine and gravity is disabled. vine_x centers the player on the vine.
+func set_climbing(enabled: bool, climb_speed: float = 280.0, vine_x: float = 0.0) -> void:
+	_climbing = enabled
+	_climb_speed = climb_speed
+	_climb_vine_x = vine_x
+	if not enabled:
+		velocity.y = 0.0
+
+
+func is_climbing() -> bool:
+	return _climbing
+
+
+func get_jump_off_vine_cooldown() -> float:
+	return _jump_off_vine_cooldown
 
 
 ## Called by fire flower when collected. Fire state (big if small); if already fire → 1-up (spec 02 §3.2).

@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dmpcdgqg6f42w" path="res://assets/art/tiles/pipe.png" id="10_pipe"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/hidden_block.tscn" id="11_hidden"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/warp_pipe.tscn" id="12_warp_pipe"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/beanstalk.tscn" id="13_beanstalk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_intro"]
 size = Vector2(400, 96)
@@ -102,6 +103,10 @@ shape = SubResource("RectangleShape2D_platform")
 [node name="Visual" type="Sprite2D" parent="PlatformElevated" unique_id=1563661751]
 scale = Vector2(7.5, 1)
 texture = ExtResource("9_ground")
+
+[node name="Beanstalk" parent="." instance=ExtResource("13_beanstalk")]
+position = Vector2(1200, 960)
+target_cloud_scene_path = "res://scenes/world/level_1_1_cloud.tscn"
 
 [node name="WarpPipe" parent="." instance=ExtResource("12_warp_pipe")]
 position = Vector2(2381, 718)
