@@ -185,6 +185,41 @@ class Pal:
     star_yellow = rgba(255, 220, 60)
     star_highlight = rgba(255, 245, 180)
 
+    # Underworld (cave): dark brown/gray tones
+    underground_ground_grass = rgba(50, 45, 40)
+    underground_ground_grass_dark = rgba(35, 30, 28)
+    underground_ground_dirt = rgba(45, 40, 35)
+    underground_ground_line = rgba(30, 26, 22)
+    underground_brick_fill = rgba(80, 75, 70)
+    underground_brick_border = rgba(55, 50, 48)
+    underground_brick_mortar = rgba(45, 42, 40)
+    underground_brick_highlight = rgba(100, 95, 90)
+    underground_hills = rgba(40, 38, 35)
+    underground_cloud_dark = rgba(35, 33, 32)
+    underground_cloud_light = rgba(50, 48, 46)
+
+    # Cloud world: fluffy clouds, sun (Super Mario sky/cloud level)
+    cloud_platform_white = rgba(255, 255, 255)
+    cloud_platform_light = rgba(248, 250, 252)
+    cloud_platform_soft = rgba(240, 244, 248)
+    cloud_platform_shadow = rgba(230, 235, 240)
+    cloud_brick_fill = rgba(230, 235, 245)
+    cloud_brick_border = rgba(200, 210, 225)
+    cloud_brick_mortar = rgba(190, 200, 215)
+    cloud_brick_highlight = rgba(245, 248, 255)
+    cloud_hills = rgba(220, 230, 245)
+    sun_core = rgba(255, 240, 120)
+    sun_glow = rgba(255, 220, 80)
+    sun_highlight = rgba(255, 255, 200)
+
+    # Cave (Super Mario underground): rock, dirt, stalactites
+    cave_rock = rgba(55, 50, 48)
+    cave_rock_dark = rgba(40, 36, 34)
+    cave_rock_highlight = rgba(75, 68, 65)
+    cave_dirt = rgba(65, 55, 50)
+    cave_stalactite = rgba(45, 42, 40)
+    cave_stalactite_dark = rgba(35, 32, 30)
+
 
 def main() -> None:
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -392,11 +427,78 @@ def main() -> None:
     brick_anim_sheet = horizontal_strip([brick_img, brick_cracked_img], 96, 96)
     write_png(os.path.join(tiles, "brick_anim.png"), 96 * 2, 96, brick_anim_sheet)
 
+    # brick_underground.png 96x96 — cave brick; same layout as brick
+    brick_underground_img = rect(96, 96, Pal.underground_brick_fill, Pal.underground_brick_border)
+    for y in range(24, 72, 24):
+        paste(brick_underground_img, rect(84, 12, Pal.underground_brick_mortar), 6, y)
+    paste(brick_underground_img, rect(84, 4, Pal.underground_brick_highlight), 6, 24)
+    write_png(os.path.join(tiles, "brick_underground.png"), 96, 96, brick_underground_img)
+
+    # brick_cloud.png 96x96 — cloud world brick; same layout as brick
+    brick_cloud_img = rect(96, 96, Pal.cloud_brick_fill, Pal.cloud_brick_border)
+    for y in range(24, 72, 24):
+        paste(brick_cloud_img, rect(84, 12, Pal.cloud_brick_mortar), 6, y)
+    paste(brick_cloud_img, rect(84, 4, Pal.cloud_brick_highlight), 6, 24)
+    write_png(os.path.join(tiles, "brick_cloud.png"), 96, 96, brick_cloud_img)
+
+    # Helpers for cloud shapes (used by ground_cloud, cloud.png, hills_cloud)
+    def ellipse(w: int, h: int, color: bytes) -> list[bytes]:
+        """Approximate ellipse (filled) in a w x h image."""
+        rows = []
+        cx, cy = (w - 1) / 2, (h - 1) / 2
+        for y in range(h):
+            row = bytearray(w * 4)
+            for x in range(w):
+                nx = (x - cx) / max(cx, 0.5)
+                ny = (y - cy) / max(cy, 0.5)
+                if nx * nx + ny * ny <= 1.0:
+                    row[x * 4 : x * 4 + 4] = color
+                else:
+                    row[x * 4 : x * 4 + 4] = rgba(0, 0, 0, 0)
+            rows.append(bytes(row))
+        return rows
+
+    def cloud_blob(w: int, h: int, color: bytes) -> list[bytes]:
+        """Soft blob by combining overlapping ellipses."""
+        out = fill(w, h, rgba(0, 0, 0, 0))
+        e = ellipse(min(56, w), min(28, h), color)
+        paste(out, e, (w - 56) // 2 if w >= 56 else 0, (h - 28) // 2 if h >= 28 else 0)
+        e2 = ellipse(min(36, w), min(22, h), color)
+        paste(out, e2, max(0, (w - 56) // 2 - 20), min((h - 22) // 2 + 2, h - 22) if h >= 22 else 0)
+        paste(out, e2, min(w - 36, (w - 56) // 2 + 24) if w >= 36 else 0, min((h - 22) // 2 + 2, h - 22) if h >= 22 else 0)
+        e3 = ellipse(min(28, w), min(18, h), color)
+        paste(out, e3, (w - 28) // 2 if w >= 28 else 0, max(0, (h - 28) // 2 - 6) if h >= 28 else 0)
+        return out
+
     # ground.png 96x96 — grass top, dirt below, dark line
     ground = rect(96, 96, Pal.ground_grass, Pal.ground_grass_dark)
     paste(ground, rect(96, 24, Pal.ground_dirt), 0, 0)
     paste(ground, rect(96, 4, Pal.ground_line), 0, 22)
     write_png(os.path.join(tiles, "ground.png"), 96, 96, ground)
+
+    # ground_underground.png 96x96 — cave floor (Super Mario underground: rocky, bumpy top)
+    ground_underground = fill(96, 96, Pal.cave_rock)
+    paste(ground_underground, rect(96, 72, Pal.cave_dirt), 0, 24)
+    # Bumpy cave top: irregular row of rock (step every 8px with small height variation)
+    for x in range(0, 96, 8):
+        bump_h = 12 + (x * 7) % 9
+        paste(ground_underground, rect(8, bump_h, Pal.cave_rock_highlight), x, 24 - bump_h)
+    paste(ground_underground, rect(96, 8, Pal.cave_rock_dark), 0, 0)
+    write_png(os.path.join(tiles, "ground_underground.png"), 96, 96, ground_underground)
+
+    # ground_cloud.png 96x96 — cloud world floor (Super Mario: clear platform with soft shadow)
+    # Solid base so the floor is easy to see: filled rect with rounded top edge
+    ground_cloud = fill(96, 96, rgba(0, 0, 0, 0))
+    # Shadow band under the cloud (makes platform read clearly)
+    paste(ground_cloud, rect(96, 24, Pal.cloud_platform_shadow), 0, 72)
+    paste(ground_cloud, rect(96, 48, darken(Pal.cloud_platform_soft, 0.85)), 0, 48)
+    # Main cloud body: opaque so it reads as solid floor
+    paste(ground_cloud, cloud_blob(96, 56, Pal.cloud_platform_soft), 0, 20)
+    paste(ground_cloud, cloud_blob(88, 48, Pal.cloud_platform_light), 4, 24)
+    paste(ground_cloud, cloud_blob(80, 40, Pal.cloud_platform_white), 8, 28)
+    # Top highlight band so the platform edge is obvious
+    paste(ground_cloud, rect(96, 12, Pal.cloud_platform_white), 0, 16)
+    write_png(os.path.join(tiles, "ground_cloud.png"), 96, 96, ground_cloud)
 
     # --- Items: 48x48; used by scenes/items/
     def circle_n(n: int, r: int, g: int, b: int) -> list[bytes]:
@@ -627,43 +729,17 @@ def main() -> None:
     write_png(os.path.join(tiles, "pipe.png"), 96, 192, pipe)
 
     # cloud.png 96x48 — parallax background; single fluffy cloud, transparent bg
-    def ellipse(w: int, h: int, color: bytes) -> list[bytes]:
-        """Approximate ellipse (filled) in a w x h image."""
-        rows = []
-        cx, cy = (w - 1) / 2, (h - 1) / 2
-        for y in range(h):
-            row = bytearray(w * 4)
-            for x in range(w):
-                nx = (x - cx) / max(cx, 0.5)
-                ny = (y - cy) / max(cy, 0.5)
-                if nx * nx + ny * ny <= 1.0:
-                    row[x * 4 : x * 4 + 4] = color
-                else:
-                    row[x * 4 : x * 4 + 4] = rgba(0, 0, 0, 0)
-            rows.append(bytes(row))
-        return rows
-
-    def cloud_blob(w: int, h: int, color: bytes) -> list[bytes]:
-        """Soft blob by combining overlapping ellipses."""
-        out = fill(w, h, rgba(0, 0, 0, 0))
-        # center
-        e = ellipse(56, 28, color)
-        paste(out, e, (w - 56) // 2, (h - 28) // 2)
-        # left bump
-        e2 = ellipse(36, 22, color)
-        paste(out, e2, (w - 56) // 2 - 20, (h - 22) // 2 + 2)
-        # right bump
-        paste(out, e2, (w - 56) // 2 + 24, (h - 22) // 2 + 2)
-        # top bump (smaller)
-        e3 = ellipse(28, 18, color)
-        paste(out, e3, (w - 28) // 2, (h - 28) // 2 - 6)
-        return out
-
     cloud_img = fill(96, 48, rgba(0, 0, 0, 0))
     paste(cloud_img, cloud_blob(96, 48, Pal.cloud_soft), 0, 0)
     paste(cloud_img, cloud_blob(88, 44, Pal.cloud_light), 4, 2)
     paste(cloud_img, cloud_blob(80, 40, Pal.cloud_white), 8, 4)
     write_png(os.path.join(tiles, "cloud.png"), 96, 48, cloud_img)
+
+    # cloud_underground.png 96x48 — dark parallax blob for underworld clouds layer
+    cloud_underground_img = fill(96, 48, rgba(0, 0, 0, 0))
+    paste(cloud_underground_img, cloud_blob(96, 48, Pal.underground_cloud_light), 0, 0)
+    paste(cloud_underground_img, cloud_blob(88, 44, Pal.underground_cloud_dark), 4, 2)
+    write_png(os.path.join(tiles, "cloud_underground.png"), 96, 48, cloud_underground_img)
 
     # hills.png 1536x384 — parallax background; gradient
     hills = fill(1536, 384, rgba(0, 0, 0, 0))
@@ -676,6 +752,30 @@ def main() -> None:
             if h > 0:
                 paste(hills, rect(12, h, Pal.hills_green), x, 384 - h)
     write_png(os.path.join(tiles, "hills.png"), 1536, 384, hills)
+
+    # hills_underground.png 1536x384 — cave background (simple dark cave, no clouds)
+    # Solid dark ceiling and upper wall; simple cave feel without busy stalactites
+    hills_underground = fill(1536, 384, Pal.cave_rock_dark)
+    paste(hills_underground, rect(1536, 200, Pal.cave_rock), 0, 0)
+    # Single row of simple rock variation (horizontal bands) for cave wall texture
+    for x in range(0, 1536, 24):
+        paste(hills_underground, rect(20, 184, Pal.cave_rock_highlight), x, 200)
+    for x in range(12, 1536, 24):
+        paste(hills_underground, rect(20, 184, Pal.cave_rock), x, 200)
+    write_png(os.path.join(tiles, "hills_underground.png"), 1536, 384, hills_underground)
+
+    # hills_cloud.png 1536x384 — cloud world background (distant clouds only; sun in scene sky if needed)
+    hills_cloud = fill(1536, 384, rgba(0, 0, 0, 0))
+    # Simple small sun: one clean circle (not oversized)
+    sun_r = 36
+    sun_cx, sun_cy = 280, 100
+    paste(hills_cloud, ellipse(sun_r * 2, sun_r * 2, Pal.sun_core), sun_cx - sun_r, sun_cy - sun_r)
+    paste(hills_cloud, ellipse(sun_r * 2 - 8, sun_r * 2 - 8, Pal.sun_highlight), sun_cx - sun_r + 4, sun_cy - sun_r + 4)
+    # Distant clouds (fluffy, readable)
+    for cx, cy, bw, bh in [(80, 90, 100, 50), (380, 110, 120, 55), (720, 75, 110, 50), (1050, 95, 100, 48)]:
+        paste(hills_cloud, cloud_blob(bw, bh, Pal.cloud_platform_soft), cx, cy)
+        paste(hills_cloud, cloud_blob(max(40, bw - 16), max(28, bh - 12), Pal.cloud_platform_white), cx + 8, cy + 4)
+    write_png(os.path.join(tiles, "hills_cloud.png"), 1536, 384, hills_cloud)
 
     # goal_flag.png 96x192 — goal visual; pole shine, flag fold
     goal_pole = fill(96, 192, rgba(0, 0, 0, 0))

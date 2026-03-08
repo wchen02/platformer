@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://level_1_1_underground"]
 
-[ext_resource type="PackedScene" path="res://scenes/world/level_background.tscn" id="1_bg"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_background_underground.tscn" id="1_bg"]
 [ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/art/tiles/ground.png" id="2_ground"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/ground_underground.png" id="2_ground"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/warp_pipe.tscn" id="3_warp_pipe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]

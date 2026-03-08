@@ -83,7 +83,7 @@ func _process(delta: float) -> void:
 			GameManager.tick_subworld_exit_cooldown(delta)
 			if GameManager.get_subworld_exit_cooldown_remaining() > 0:
 				return
-			if GameManager.get_subworld_already_exited():
+			if GameManager.get_has_exited_subworld(target_cloud_scene_path):
 				return
 	if _bodies_in_climb_zone <= 0:
 		return
@@ -130,7 +130,7 @@ func _on_top_trigger_body_entered(body: Node2D) -> void:
 		return
 	if GameManager.get_subworld_exit_cooldown_remaining() > 0:
 		return
-	if GameManager.get_subworld_already_exited():
+	if GameManager.get_has_exited_subworld(target_cloud_scene_path):
 		return
 	# Defer so transition runs after physics (like warp_pipe which runs from _process).
 	call_deferred("_do_enter_cloud_world")
@@ -141,7 +141,7 @@ func _do_enter_cloud_world() -> void:
 		return
 	if GameManager.get_subworld_exit_cooldown_remaining() > 0:
 		return
-	if GameManager.get_subworld_already_exited():
+	if GameManager.get_has_exited_subworld(target_cloud_scene_path):
 		return
 	var root: Node = get_tree().current_scene
 	GameManager.set_return_path(root.scene_file_path)
@@ -245,6 +245,7 @@ func _do_exit_cloud_world() -> void:
 	sub.queue_free()
 	GameManager.clear_subworld_node()
 	var return_path := GameManager.get_return_path()
+	var subworld_path := GameManager.current_level_path
 	GameManager.clear_return_path()
 	if not return_path.is_empty():
 		GameManager.set_current_level(return_path)
@@ -259,5 +260,5 @@ func _do_exit_cloud_world() -> void:
 	GameManager.clear_overworld_visibility_saved()
 	GameManager.clear_overworld_process_mode_saved()
 	GameManager.set_subworld_exit_cooldown(2.5)
-	GameManager.set_subworld_already_exited()
+	GameManager.set_exited_subworld(subworld_path)
 	_exit_cooldown = 1.0

@@ -27,9 +27,13 @@ var _goal_triggered: bool = false
 
 
 func _ready() -> void:
-	var path := get_tree().current_scene.scene_file_path
+	# Use this level's scene path (works when level is main scene or subworld child)
+	var path := scene_file_path if scene_file_path else get_tree().current_scene.scene_file_path
 	GameManager.set_current_level(path)
-	GameManager.clear_subworld_already_exited()
+	# Only clear exited-subworld list when this is the overworld (main level). Subworlds have skip_spawn_player;
+	# if we clear when entering a subworld, we wipe the record of the other subworld already exited.
+	if not get_meta("skip_spawn_player", false):
+		GameManager.clear_subworld_already_exited()
 	var hud := HUD_SCENE.instantiate()
 	_hud = hud
 	add_child(hud)
@@ -55,7 +59,32 @@ func _ready() -> void:
 	var goal := get_node_or_null("Goal")
 	if goal and goal is Area2D:
 		goal.body_entered.connect(_on_goal_body_entered)
-	AudioManager.play_bgm("overworld")
+	# Cloud world: ensure no hills are visible (this level's background or cached overworld)
+	if "cloud" in path:
+		_hide_hills_in_background()
+	var bgm := "overworld"
+	if "underground" in path:
+		bgm = "underground"
+	elif "cloud" in path:
+		bgm = "cloud"
+	AudioManager.play_bgm(bgm)
+
+
+func _hide_hills_in_background() -> void:
+	# Hide any Hills/HillsLayer in this level's background (and in root scene when we're a subworld child)
+	var bg := get_node_or_null("LevelBackground")
+	if bg:
+		_hide_hills_under(bg)
+	var root := get_tree().current_scene
+	if root and root != self:
+		_hide_hills_under(root)
+
+
+func _hide_hills_under(node: Node) -> void:
+	if node.name == "Hills" or node.name == "HillsLayer":
+		node.visible = false
+	for child in node.get_children():
+		_hide_hills_under(child)
 
 
 func _input(event: InputEvent) -> void:

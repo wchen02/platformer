@@ -47,7 +47,9 @@ Use this map so the vibe coding environment and agents know what **actually exis
 - `level_1_1.tscn` … `level_1_6.tscn` — level scenes.
 - `level_1_1_underground.tscn` — sub-world (warp pipe from 1-1); exit pipe returns to overworld.
 - `level_1_1_cloud.tscn` — cloud world (beanstalk from 1-1); exit pipe returns to overworld.
-- `level_background.tscn` — background layer.
+- `level_background.tscn` — background layer (overworld).
+- `level_background_underground.tscn` — dark cave background (underground levels).
+- `level_background_cloud.tscn` — light sky/cloud background (cloud world).
 - `checkpoint.tscn` + `scripts/world/checkpoint.gd`
 - `generated_level_holder.tscn` + `scripts/world/generated_level_holder.gd`
 - Level logic: `scripts/world/level.gd`, `scripts/world/level_generator.gd`, `scripts/world/level_generator_config.gd`, `scripts/world/level_validator.gd`.
@@ -65,11 +67,11 @@ Use this map so the vibe coding environment and agents know what **actually exis
 ## Assets (high level)
 
 - **art/characters/** — player (idle, run, jump, big, fire), goomba, koopa, piranha, spiny, lakitu.
-- **art/tiles/** — ground, brick, question_block, pipe, goal_flag, cloud, hills.
+- **art/tiles/** — ground, brick, question_block, pipe, goal_flag, cloud, hills; underworld/cloud variants: ground_underground, ground_cloud, brick_underground, brick_cloud, hills_underground, hills_cloud, cloud_underground.
 - **art/items/** — mushroom, fire_flower, star, coin.
 - **art/ui/** — HUD/UI art.
 - **audio/sfx/** — jump, stomp, coin, bump, break, death, powerup, shoot, goal, checkpoint, 1up.
-- **audio/music/** — title, overworld.
+- **audio/music/** — title, overworld, underground, cloud.
 - **theme**: `assets/theme/game_theme.tres`.
 
 ## Key conventions (already in use)

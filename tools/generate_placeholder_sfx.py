@@ -131,6 +131,22 @@ def main() -> None:
     title_melody = [(330, 0.5), (392, 0.5), (440, 0.6), (392, 0.5)]
     write_bgm_loop(os.path.join(music_dir, "title.wav"), sum(d for _, d in title_melody), title_melody)
 
+    # BGM: underground (lower/darker, slightly slower) and cloud (lighter/higher)
+    underground_melody = [
+        (262, 0.5), (262, 0.5), (294, 0.5), (330, 0.5),
+        (294, 0.5), (330, 0.5), (392, 0.6), (330, 0.5),
+        (262, 0.5), (294, 0.5), (330, 0.5), (294, 0.5),
+        (262, 0.5), (330, 0.5), (294, 0.6), (262, 0.6),
+    ]
+    write_bgm_loop(os.path.join(music_dir, "underground.wav"), sum(d for _, d in underground_melody), underground_melody)
+    cloud_melody = [
+        (523, 0.35), (659, 0.35), (784, 0.35), (659, 0.35),
+        (523, 0.35), (659, 0.4), (784, 0.4), (1047, 0.35),
+        (784, 0.35), (659, 0.35), (523, 0.35), (659, 0.35),
+        (523, 0.4), (784, 0.35), (659, 0.4), (523, 0.4),
+    ]
+    write_bgm_loop(os.path.join(music_dir, "cloud.wav"), sum(d for _, d in cloud_melody), cloud_melody)
+
     print("Placeholder SFX written to assets/audio/sfx/")
     for f in sorted(os.listdir(sfx_dir)):
         if f.endswith(".wav"):

@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 		GameManager.tick_subworld_exit_cooldown(delta)
 		if GameManager.get_subworld_exit_cooldown_remaining() > 0:
 			return
-		if GameManager.get_subworld_already_exited():
+		if GameManager.get_has_exited_subworld(target_scene_path):
 			return
 	if _bodies_in_entrance <= 0:
 		return
@@ -67,8 +67,8 @@ func _do_enter() -> void:
 	# Block re-entry for a short time after returning from the subworld (safety check in case _process order missed it).
 	if GameManager.get_subworld_exit_cooldown_remaining() > 0:
 		return
-	# Once the player has exited the subworld this level, they cannot re-enter (pipe is one-time use per level).
-	if GameManager.get_subworld_already_exited():
+	# Block re-entry only to this subworld; the other subworld (e.g. cloud vs underground) stays enterable.
+	if GameManager.get_has_exited_subworld(target_scene_path):
 		return
 	var root: Node = get_tree().current_scene
 	GameManager.set_return_path(root.scene_file_path)
@@ -182,6 +182,7 @@ func _do_exit() -> void:
 	sub.queue_free()
 	GameManager.clear_subworld_node()
 	var return_path := GameManager.get_return_path()
+	var subworld_path := GameManager.current_level_path
 	GameManager.clear_return_path()
 	if not return_path.is_empty():
 		GameManager.set_current_level(return_path)
@@ -196,9 +197,9 @@ func _do_exit() -> void:
 			child.process_mode = Node.PROCESS_MODE_INHERIT
 	GameManager.clear_overworld_visibility_saved()
 	GameManager.clear_overworld_process_mode_saved()
-	# Block re-entry into the subworld for a short time and permanently for this level (pipe one-time use).
+	# Block re-entry into this subworld only; other subworld (e.g. beanstalk/cloud) stays enterable.
 	GameManager.set_subworld_exit_cooldown(2.5)
-	GameManager.set_subworld_already_exited()
+	GameManager.set_exited_subworld(subworld_path)
 	_warp_cooldown = 1.0
 
 

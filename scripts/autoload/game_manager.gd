@@ -70,8 +70,8 @@ var _overworld_process_mode_saved: Dictionary = {}
 ## Seconds remaining before the player can enter a pipe again after exiting the subworld (prevents immediate re-entry).
 var _subworld_exit_cooldown_remaining: float = 0.0
 
-## Once the player has exited the subworld this level, they cannot re-enter until a new level loads.
-var _subworld_already_exited: bool = false
+## Subworld scene paths the player has already exited this level; re-entry to those is blocked, but the other subworld remains enterable.
+var _exited_subworld_paths: Array[String] = []
 
 ## When entering a pipe, the subworld node is added as child of overworld; exit pipe removes it so overworld state is preserved.
 var _subworld_node: Node = null
@@ -210,16 +210,20 @@ func get_subworld_exit_cooldown_remaining() -> float:
 	return _subworld_exit_cooldown_remaining
 
 
-func set_subworld_already_exited() -> void:
-	_subworld_already_exited = true
+## Record that the player exited this subworld path; re-entry to this path is blocked until level reload. Other subworlds stay enterable.
+func set_exited_subworld(subworld_path: String) -> void:
+	if subworld_path.is_empty() or subworld_path in _exited_subworld_paths:
+		return
+	_exited_subworld_paths.append(subworld_path)
 
 
-func get_subworld_already_exited() -> bool:
-	return _subworld_already_exited
+## True if the player has already exited this subworld path this level (block re-entry to this one only).
+func get_has_exited_subworld(subworld_path: String) -> bool:
+	return subworld_path in _exited_subworld_paths
 
 
 func clear_subworld_already_exited() -> void:
-	_subworld_already_exited = false
+	_exited_subworld_paths.clear()
 
 
 func set_subworld_node(node: Node) -> void:
