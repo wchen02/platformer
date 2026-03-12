@@ -170,6 +170,16 @@ class Pal:
     goal_pole_shine = rgba(220, 200, 140)
     goal_flag = rgba(220, 50, 50)
     goal_flag_shadow = rgba(180, 30, 30)
+    # Moving platform (Super Mario–style brown wooden ledge)
+    platform_wood = rgba(140, 90, 50)
+    platform_wood_dark = rgba(100, 65, 35)
+    platform_wood_highlight = rgba(180, 120, 70)
+    platform_wood_edge = rgba(80, 50, 28)
+    # Flaky / crumbling platform (cracked, unstable look)
+    platform_flaky = rgba(120, 85, 55)
+    platform_flaky_dark = rgba(85, 55, 35)
+    platform_flaky_crack = rgba(60, 40, 25)
+    platform_flaky_highlight = rgba(150, 110, 75)
     # Items
     coin_gold = rgba(255, 210, 50)
     coin_highlight = rgba(255, 240, 180)
@@ -499,6 +509,23 @@ def main() -> None:
     # Top highlight band so the platform edge is obvious
     paste(ground_cloud, rect(96, 12, Pal.cloud_platform_white), 0, 16)
     write_png(os.path.join(tiles, "ground_cloud.png"), 96, 96, ground_cloud)
+
+    # platform_moving.png 192x48 — Super Mario–style moving platform (brown wooden ledge)
+    platform_moving = rect(192, 48, Pal.platform_wood, Pal.platform_wood_edge)
+    paste(platform_moving, rect(192, 8, Pal.platform_wood_highlight), 0, 0)
+    paste(platform_moving, rect(180, 12, Pal.platform_wood_dark), 6, 36)
+    write_png(os.path.join(tiles, "platform_moving.png"), 192, 48, platform_moving)
+
+    # platform_flaky.png 192x48 — crumbling platform (collapses after step; cracked look)
+    platform_flaky_img = rect(192, 48, Pal.platform_flaky, Pal.platform_flaky_dark)
+    paste(platform_flaky_img, rect(192, 8, Pal.platform_flaky_highlight), 0, 0)
+    paste(platform_flaky_img, rect(180, 12, Pal.platform_flaky_dark), 6, 36)
+    # Crack lines (unstable look)
+    paste(platform_flaky_img, rect(4, 36, Pal.platform_flaky_crack), 48, 8)
+    paste(platform_flaky_img, rect(4, 28, Pal.platform_flaky_crack), 96, 12)
+    paste(platform_flaky_img, rect(32, 4, Pal.platform_flaky_crack), 72, 24)
+    paste(platform_flaky_img, rect(4, 24, Pal.platform_flaky_crack), 140, 16)
+    write_png(os.path.join(tiles, "platform_flaky.png"), 192, 48, platform_flaky_img)
 
     # --- Items: 48x48; used by scenes/items/
     def circle_n(n: int, r: int, g: int, b: int) -> list[bytes]:

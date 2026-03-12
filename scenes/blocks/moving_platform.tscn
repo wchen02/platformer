@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://moving_platform"]
+
+[ext_resource type="Texture2D" path="res://assets/art/tiles/platform_moving.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/blocks/moving_platform.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(192, 32)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_script")
+offset_left = 96.0
+offset_right = 96.0
+speed = 120.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Sprite2D" parent="."]
+centered = true
+texture = ExtResource("1_tex")
+scale = Vector2(1, 0.666667)

@@ -1,17 +1,19 @@
-[gd_scene load_steps=14 format=3 uid="uid://level1_2"]
+[gd_scene format=3 uid="uid://5felv5v8nb0y"]
 
-[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://level_background" path="res://scenes/world/level_background.tscn" id="1_bg"]
-[ext_resource type="PackedScene" uid="uid://question_block" path="res://scenes/blocks/question_block.tscn" id="2_question"]
-[ext_resource type="PackedScene" uid="uid://brick_block" path="res://scenes/blocks/brick.tscn" id="3_brick"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/goomba.tscn" id="4_goomba"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/koopa.tscn" id="5_koopa"]
-[ext_resource type="PackedScene" uid="uid://checkpoint_area" path="res://scenes/world/checkpoint.tscn" id="6_checkpoint"]
-[ext_resource type="Texture2D" path="res://assets/art/tiles/goal_flag.png" id="7_goal_tex"]
-[ext_resource type="Texture2D" path="res://assets/art/tiles/ground.png" id="8_ground"]
-[ext_resource type="PackedScene" uid="uid://coin_static01" path="res://scenes/items/coin.tscn" id="9_coin"]
-[ext_resource type="PackedScene" uid="uid://hidden_block" path="res://scenes/blocks/hidden_block.tscn" id="10_hidden"]
-[ext_resource type="PackedScene" uid="uid://one_way_platform" path="res://scenes/blocks/one_way_platform.tscn" id="11_oneway"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_background.tscn" id="1_bg"]
+[ext_resource type="Script" uid="uid://c22o4a84lf50" path="res://scripts/world/level.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/question_block.tscn" id="2_question"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/brick.tscn" id="3_brick"]
+[ext_resource type="PackedScene" uid="uid://goomba01" path="res://scenes/enemies/goomba.tscn" id="4_goomba"]
+[ext_resource type="PackedScene" uid="uid://koopa01" path="res://scenes/enemies/koopa.tscn" id="5_koopa"]
+[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="6_checkpoint"]
+[ext_resource type="Texture2D" uid="uid://cum22pd8v64i" path="res://assets/art/tiles/goal_flag.png" id="7_goal_tex"]
+[ext_resource type="Texture2D" uid="uid://bej88apq3psaw" path="res://assets/art/tiles/ground.png" id="8_ground"]
+[ext_resource type="PackedScene" path="res://scenes/items/coin.tscn" id="9_coin"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/hidden_block.tscn" id="10_hidden"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/one_way_platform.tscn" id="11_oneway"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/moving_platform.tscn" id="12_moving_platform"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/flaky_platform.tscn" id="14_flaky"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_left"]
 size = Vector2(1440, 96)
@@ -19,192 +21,197 @@ size = Vector2(1440, 96)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_mid"]
 size = Vector2(1920, 96)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_right"]
-size = Vector2(3600, 96)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
 size = Vector2(480, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_right"]
+size = Vector2(3600, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
 size = Vector2(96, 360)
 
-[node name="Level_1_2" type="Node2D"]
+[node name="Level_1_2" type="Node2D" unique_id=783732436]
 script = ExtResource("1_script")
-limit_left = 0
 limit_right = 7200
-limit_top = 0
 limit_bottom = 2160
 kill_y = 1200.0
 
-[node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
+[node name="LevelBackground" parent="." unique_id=1366792259 instance=ExtResource("1_bg")]
 
-[node name="GroundLeft" type="StaticBody2D" parent="."]
+[node name="GroundLeft" type="StaticBody2D" parent="." unique_id=1985908112]
 position = Vector2(720, 960)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundLeft"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundLeft" unique_id=1708096979]
 shape = SubResource("RectangleShape2D_ground_left")
 
-[node name="Visual" type="Sprite2D" parent="GroundLeft"]
+[node name="Visual" type="Sprite2D" parent="GroundLeft" unique_id=1714735328]
+scale = Vector2(15, 1)
 texture = ExtResource("8_ground")
-centered = true
-scale = Vector2(15.0, 1.0)
 
-[node name="GroundMid" type="StaticBody2D" parent="."]
+[node name="GroundMid" type="StaticBody2D" parent="." unique_id=568595983]
 position = Vector2(2640, 960)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundMid"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundMid" unique_id=745074460]
 shape = SubResource("RectangleShape2D_ground_mid")
 
-[node name="Visual" type="Sprite2D" parent="GroundMid"]
+[node name="Visual" type="Sprite2D" parent="GroundMid" unique_id=549852151]
+scale = Vector2(20, 1)
 texture = ExtResource("8_ground")
-centered = true
-scale = Vector2(20.0, 1.0)
 
-[node name="PlatformElevated" type="StaticBody2D" parent="."]
+[node name="PlatformElevated" type="StaticBody2D" parent="." unique_id=859183409]
 position = Vector2(2640, 768)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformElevated"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformElevated" unique_id=1408773416]
 shape = SubResource("RectangleShape2D_platform")
 
-[node name="Visual" type="Sprite2D" parent="PlatformElevated"]
+[node name="Visual" type="Sprite2D" parent="PlatformElevated" unique_id=334400813]
+scale = Vector2(5, 1)
 texture = ExtResource("8_ground")
-centered = true
-scale = Vector2(5.0, 1.0)
 
-[node name="OneWayPlatform1" parent="." instance=ExtResource("11_oneway")]
+[node name="OneWayPlatform1" parent="." unique_id=2022121083 instance=ExtResource("11_oneway")]
 position = Vector2(1200, 800)
 
-[node name="OneWayPlatform2" parent="." instance=ExtResource("11_oneway")]
+[node name="OneWayPlatform2" parent="." unique_id=134353829 instance=ExtResource("11_oneway")]
 position = Vector2(3480, 800)
 
-[node name="GroundRight" type="StaticBody2D" parent="."]
+[node name="MovingPlatform" parent="." unique_id=408320490 instance=ExtResource("12_moving_platform")]
+position = Vector2(2100, 816)
+
+[node name="MovingPlatformVertical" parent="." unique_id=1531456012 instance=ExtResource("12_moving_platform")]
+position = Vector2(3300, 720)
+move_vertical = true
+offset_left = 64.0
+offset_right = 64.0
+speed = 80.0
+
+[node name="FlakyPlatform" parent="." unique_id=1376064770 instance=ExtResource("14_flaky")]
+position = Vector2(3780, 816)
+
+[node name="GroundRight" type="StaticBody2D" parent="." unique_id=1786352081]
 position = Vector2(5640, 960)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundRight"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundRight" unique_id=819441283]
 shape = SubResource("RectangleShape2D_ground_right")
 
-[node name="Visual" type="Sprite2D" parent="GroundRight"]
+[node name="Visual" type="Sprite2D" parent="GroundRight" unique_id=1818028482]
+scale = Vector2(37.5, 1)
 texture = ExtResource("8_ground")
-centered = true
-scale = Vector2(37.5, 1.0)
 
-[node name="Spawn" type="Marker2D" parent="."]
+[node name="Spawn" type="Marker2D" parent="." unique_id=2142724231]
 position = Vector2(240, 864)
 
-[node name="QuestionBlock" parent="." instance=ExtResource("2_question")]
+[node name="QuestionBlock" parent="." unique_id=1631895286 instance=ExtResource("2_question")]
 position = Vector2(600, 864)
 spawn_item = "mushroom"
 
-[node name="Brick" parent="." instance=ExtResource("3_brick")]
+[node name="Brick" parent="." unique_id=763004623 instance=ExtResource("3_brick")]
 position = Vector2(840, 768)
 
-[node name="QuestionBlock2" parent="." instance=ExtResource("2_question")]
+[node name="QuestionBlock2" parent="." unique_id=81924298 instance=ExtResource("2_question")]
 position = Vector2(1080, 768)
 
-[node name="HiddenBlock1" parent="." instance=ExtResource("10_hidden")]
+[node name="HiddenBlock1" parent="." unique_id=285833722 instance=ExtResource("10_hidden")]
 position = Vector2(1560, 672)
 spawn_item = "1up"
 
-[node name="QuestionBlock3" parent="." instance=ExtResource("2_question")]
+[node name="QuestionBlock3" parent="." unique_id=387057027 instance=ExtResource("2_question")]
 position = Vector2(1920, 768)
 spawn_item = "star"
 
-[node name="Brick2" parent="." instance=ExtResource("3_brick")]
+[node name="Brick2" parent="." unique_id=1695540107 instance=ExtResource("3_brick")]
 position = Vector2(840, 672)
 
-[node name="QuestionBlock4" parent="." instance=ExtResource("2_question")]
+[node name="QuestionBlock4" parent="." unique_id=230297386 instance=ExtResource("2_question")]
 position = Vector2(2760, 768)
 spawn_item = "1up"
 
-[node name="Brick3" parent="." instance=ExtResource("3_brick")]
+[node name="Brick3" parent="." unique_id=1752380387 instance=ExtResource("3_brick")]
 position = Vector2(2280, 816)
 
-[node name="QuestionBlock5" parent="." instance=ExtResource("2_question")]
+[node name="QuestionBlock5" parent="." unique_id=1144686490 instance=ExtResource("2_question")]
 position = Vector2(4080, 768)
 
-[node name="Brick4" parent="." instance=ExtResource("3_brick")]
+[node name="Brick4" parent="." unique_id=1559859615 instance=ExtResource("3_brick")]
 position = Vector2(2280, 720)
 
-[node name="QuestionBlock6" parent="." instance=ExtResource("2_question")]
+[node name="QuestionBlock6" parent="." unique_id=890906660 instance=ExtResource("2_question")]
 position = Vector2(5040, 768)
 
-[node name="Brick5" parent="." instance=ExtResource("3_brick")]
+[node name="Brick5" parent="." unique_id=1140585726 instance=ExtResource("3_brick")]
 position = Vector2(3120, 720)
 
-[node name="QuestionBlock7" parent="." instance=ExtResource("2_question")]
+[node name="QuestionBlock7" parent="." unique_id=1525359671 instance=ExtResource("2_question")]
 position = Vector2(6000, 768)
 
-[node name="Brick6" parent="." instance=ExtResource("3_brick")]
+[node name="Brick6" parent="." unique_id=881821065 instance=ExtResource("3_brick")]
 position = Vector2(3216, 720)
 
-[node name="Goomba" parent="." instance=ExtResource("4_goomba")]
+[node name="Goomba" parent="." unique_id=1728768096 instance=ExtResource("4_goomba")]
 position = Vector2(960, 891)
 
-[node name="Goomba2" parent="." instance=ExtResource("4_goomba")]
+[node name="Goomba2" parent="." unique_id=143572854 instance=ExtResource("4_goomba")]
 position = Vector2(2040, 891)
 
-[node name="Koopa" parent="." instance=ExtResource("5_koopa")]
+[node name="Koopa" parent="." unique_id=605098158 instance=ExtResource("5_koopa")]
 position = Vector2(1800, 876)
 
-[node name="Goomba3" parent="." instance=ExtResource("4_goomba")]
+[node name="Goomba3" parent="." unique_id=555030488 instance=ExtResource("4_goomba")]
 position = Vector2(2460, 891)
 
-[node name="Koopa2" parent="." instance=ExtResource("5_koopa")]
+[node name="Koopa2" parent="." unique_id=986635623 instance=ExtResource("5_koopa")]
 position = Vector2(3000, 876)
 
-[node name="Goomba4" parent="." instance=ExtResource("4_goomba")]
+[node name="Goomba4" parent="." unique_id=2069431639 instance=ExtResource("4_goomba")]
 position = Vector2(4200, 891)
 
-[node name="Goomba5" parent="." instance=ExtResource("4_goomba")]
+[node name="Goomba5" parent="." unique_id=1476400294 instance=ExtResource("4_goomba")]
 position = Vector2(4800, 891)
 
-[node name="Koopa3" parent="." instance=ExtResource("5_koopa")]
+[node name="Koopa3" parent="." unique_id=1735948022 instance=ExtResource("5_koopa")]
 position = Vector2(5280, 876)
 
-[node name="Goomba6" parent="." instance=ExtResource("4_goomba")]
+[node name="Goomba6" parent="." unique_id=1159333316 instance=ExtResource("4_goomba")]
 position = Vector2(5760, 891)
 
-[node name="Koopa4" parent="." instance=ExtResource("5_koopa")]
+[node name="Koopa4" parent="." unique_id=1838452292 instance=ExtResource("5_koopa")]
 position = Vector2(6240, 876)
 
-[node name="Coin1" parent="." instance=ExtResource("9_coin")]
+[node name="Coin1" parent="." unique_id=1373608218 instance=ExtResource("9_coin")]
 position = Vector2(720, 891)
 
-[node name="Coin2" parent="." instance=ExtResource("9_coin")]
+[node name="Coin2" parent="." unique_id=689665654 instance=ExtResource("9_coin")]
 position = Vector2(1920, 891)
 
-[node name="Coin3" parent="." instance=ExtResource("9_coin")]
+[node name="Coin3" parent="." unique_id=653162116 instance=ExtResource("9_coin")]
 position = Vector2(2640, 699)
 
-[node name="Coin4" parent="." instance=ExtResource("9_coin")]
+[node name="Coin4" parent="." unique_id=1786061173 instance=ExtResource("9_coin")]
 position = Vector2(3900, 891)
 
-[node name="Coin5" parent="." instance=ExtResource("9_coin")]
+[node name="Coin5" parent="." unique_id=1383510429 instance=ExtResource("9_coin")]
 position = Vector2(5100, 891)
 
-[node name="Coin6" parent="." instance=ExtResource("9_coin")]
+[node name="Coin6" parent="." unique_id=287022243 instance=ExtResource("9_coin")]
 position = Vector2(6300, 891)
 
-[node name="Checkpoint" parent="." instance=ExtResource("6_checkpoint")]
+[node name="Checkpoint" parent="." unique_id=1615732730 instance=ExtResource("6_checkpoint")]
 position = Vector2(3900, 864)
 
-[node name="Goal" type="Area2D" parent="."]
+[node name="Goal" type="Area2D" parent="." unique_id=1771514489]
 position = Vector2(7152, 780)
 collision_layer = 0
-collision_mask = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=803544166]
 shape = SubResource("RectangleShape2D_goal")
 
-[node name="Visual" type="Sprite2D" parent="Goal"]
-texture = ExtResource("7_goal_tex")
-centered = true
+[node name="Visual" type="Sprite2D" parent="Goal" unique_id=687208141]
 scale = Vector2(1, 1.875)
+texture = ExtResource("7_goal_tex")

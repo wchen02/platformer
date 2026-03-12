@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://flaky_platform"]
+
+[ext_resource type="Texture2D" path="res://assets/art/tiles/platform_flaky.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/blocks/flaky_platform.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(192, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(192, 12)
+
+[node name="FlakyPlatform" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_script")
+collapse_delay = 0.1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Sprite2D" parent="."]
+centered = true
+texture = ExtResource("1_tex")
+scale = Vector2(1, 0.666667)
+
+[node name="StepDetector" type="Area2D" parent="."]
+position = Vector2(0, -16)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+monitoring = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StepDetector"]
+shape = SubResource("RectangleShape2D_step")
