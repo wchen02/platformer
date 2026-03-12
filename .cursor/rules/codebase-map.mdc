@@ -37,6 +37,8 @@ Use this map so the vibe coding environment and agents know what **actually exis
 - `flaky_platform.tscn` + `scripts/blocks/flaky_platform.gd` — StaticBody2D; collapses ~1 s after player steps on (StepDetector Area2D); uses platform_flaky.png.
 - `warp_pipe.tscn` + `scripts/blocks/warp_pipe.gd` — enter (crouch) → sub-world; exit pipe returns to overworld.
 - `beanstalk.tscn` + `scripts/blocks/beanstalk.gd` — climb zone and top trigger; at top → cloud world (level_1_1_cloud).
+- `stair.tscn` (in scenes/blocks) — StaticBody2D; 4-step stair (climb left to right); uses stair.png.
+- `layered_block.tscn` + `scripts/blocks/layered_block.gd` — StaticBody2D; 4 horizontal layers (building style), equal width left-to-right; same brick look as stair; uses layered_block.png.
 
 ### scenes/items/
 - `coin.tscn` + `scripts/items/coin.gd`
@@ -69,7 +71,7 @@ Use this map so the vibe coding environment and agents know what **actually exis
 ## Assets (high level)
 
 - **art/characters/** — player (idle, run, jump, big, fire), goomba, koopa, piranha, spiny, lakitu.
-- **art/tiles/** — ground, brick, question_block, pipe, goal_flag, cloud, hills; underworld/cloud variants: ground_underground, ground_cloud, brick_underground, brick_cloud, hills_underground, hills_cloud, cloud_underground; platform_moving.png, platform_flaky.png.
+- **art/tiles/** — ground, brick, question_block, pipe, goal_flag, cloud, hills; underworld/cloud variants: ground_underground, ground_cloud, brick_underground, brick_cloud, hills_underground, hills_cloud, cloud_underground; platform_moving.png, platform_flaky.png, stair.png, layered_block.png.
 - **art/items/** — mushroom, fire_flower, star, coin.
 - **art/ui/** — HUD/UI art.
 - **audio/sfx/** — jump, stomp, coin, bump, break, death, powerup, shoot, goal, checkpoint, 1up.

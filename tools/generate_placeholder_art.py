@@ -527,6 +527,32 @@ def main() -> None:
     paste(platform_flaky_img, rect(4, 24, Pal.platform_flaky_crack), 140, 16)
     write_png(os.path.join(tiles, "platform_flaky.png"), 192, 48, platform_flaky_img)
 
+    # stair.png 192x192 — 4-step stair (climb left to right); foundation at bottom; brick-style
+    step_h = 48  # 3x of 16 px
+    stair_img = fill(192, 192, rgba(0, 0, 0, 0))
+    # Bottom step: full width 192, height 48 at y 144..192
+    paste(stair_img, rect(192, step_h, Pal.brick_fill, Pal.brick_border), 0, 144)
+    paste(stair_img, rect(188, 4, Pal.brick_highlight), 2, 144)
+    # Step 2: width 144 at x 48..192, y 96..144
+    paste(stair_img, rect(144, step_h, Pal.brick_fill, Pal.brick_border), 48, 96)
+    paste(stair_img, rect(140, 4, Pal.brick_highlight), 50, 96)
+    # Step 3: width 96 at x 96..192, y 48..96
+    paste(stair_img, rect(96, step_h, Pal.brick_fill, Pal.brick_border), 96, 48)
+    paste(stair_img, rect(92, 4, Pal.brick_highlight), 98, 48)
+    # Top step: width 48 at x 144..192, y 0..48
+    paste(stair_img, rect(48, step_h, Pal.brick_fill, Pal.brick_border), 144, 0)
+    paste(stair_img, rect(44, 4, Pal.brick_highlight), 146, 0)
+    write_png(os.path.join(tiles, "stair.png"), 192, 192, stair_img)
+
+    # layered_block.png 192x192 — 4 horizontal layers (building style), equal width left-to-right; brick-style, same look as stair
+    layer_h = 48
+    layered_block_img = fill(192, 192, rgba(0, 0, 0, 0))
+    for i in range(4):
+        y = i * layer_h  # top layer 0..48, then 48..96, 96..144, 144..192
+        paste(layered_block_img, rect(192, layer_h, Pal.brick_fill, Pal.brick_border), 0, y)
+        paste(layered_block_img, rect(188, 4, Pal.brick_highlight), 2, y)
+    write_png(os.path.join(tiles, "layered_block.png"), 192, 192, layered_block_img)
+
     # --- Items: 48x48; used by scenes/items/
     def circle_n(n: int, r: int, g: int, b: int) -> list[bytes]:
         mid = (n - 1) / 2

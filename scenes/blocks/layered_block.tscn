@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clayeredblock"]
+
+[ext_resource type="Texture2D" path="res://assets/art/tiles/layered_block.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/blocks/layered_block.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(192, 192)
+
+[node name="LayeredBlock" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(96, -96)
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Visual" type="Sprite2D" parent="."]
+position = Vector2(0, -192)
+centered = false
+texture = ExtResource("1_tex")

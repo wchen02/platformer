@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://scenes/blocks/one_way_platform.tscn" id="11_oneway"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/moving_platform.tscn" id="12_moving_platform"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/flaky_platform.tscn" id="14_flaky"]
+[ext_resource type="PackedScene" uid="uid://bqx7stair" path="res://scenes/blocks/stair.tscn" id="15_stair"]
+[ext_resource type="PackedScene" uid="uid://clayeredblock" path="res://scenes/blocks/layered_block.tscn" id="16_layered_block"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_left"]
 size = Vector2(1440, 96)
@@ -92,6 +94,12 @@ speed = 80.0
 
 [node name="FlakyPlatform" parent="." unique_id=1376064770 instance=ExtResource("14_flaky")]
 position = Vector2(3780, 816)
+
+[node name="Stair" parent="." unique_id=441557413 instance=ExtResource("15_stair")]
+position = Vector2(4302, 914)
+
+[node name="LayeredBlock" parent="." unique_id=1287901170 instance=ExtResource("16_layered_block")]
+position = Vector2(5446, 935)
 
 [node name="GroundRight" type="StaticBody2D" parent="." unique_id=1786352081]
 position = Vector2(5640, 960)
@@ -215,3 +223,12 @@ shape = SubResource("RectangleShape2D_goal")
 [node name="Visual" type="Sprite2D" parent="Goal" unique_id=687208141]
 scale = Vector2(1, 1.875)
 texture = ExtResource("7_goal_tex")
+
+[node name="Stair2" parent="." unique_id=1525845609 instance=ExtResource("15_stair")]
+position = Vector2(6452, 914)
+
+[node name="LayeredBlock2" parent="." unique_id=2114093412 instance=ExtResource("16_layered_block")]
+position = Vector2(6643, 914)
+
+[node name="Stair3" parent="." unique_id=921713397 instance=ExtResource("15_stair")]
+position = Vector2(6642, 721)

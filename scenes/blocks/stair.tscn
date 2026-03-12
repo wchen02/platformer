@@ -1,0 +1,91 @@
+[gd_scene load_steps=10 format=3 uid="uid://bqx7stair"]
+
+[ext_resource type="Texture2D" path="res://assets/art/tiles/stair.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/blocks/stair.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step1"]
+size = Vector2(192, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step2"]
+size = Vector2(144, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step3"]
+size = Vector2(96, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step4"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riser1"]
+size = Vector2(8, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riser2"]
+size = Vector2(8, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riser3"]
+size = Vector2(8, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riser4"]
+size = Vector2(8, 48)
+
+[node name="Stair" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_script")
+
+[node name="CollisionShape2D_step1" type="CollisionShape2D" parent="."]
+one_way_collision = true
+position = Vector2(96, -24)
+shape = SubResource("RectangleShape2D_step1")
+
+[node name="CollisionShape2D_step2" type="CollisionShape2D" parent="."]
+one_way_collision = true
+position = Vector2(120, -72)
+shape = SubResource("RectangleShape2D_step2")
+
+[node name="CollisionShape2D_step3" type="CollisionShape2D" parent="."]
+one_way_collision = true
+position = Vector2(144, -120)
+shape = SubResource("RectangleShape2D_step3")
+
+[node name="CollisionShape2D_step4" type="CollisionShape2D" parent="."]
+one_way_collision = true
+position = Vector2(168, -168)
+shape = SubResource("RectangleShape2D_step4")
+
+[node name="CollisionShape2D_riser1" type="CollisionShape2D" parent="."]
+position = Vector2(4, -24)
+shape = SubResource("RectangleShape2D_riser1")
+
+[node name="CollisionShape2D_riser2" type="CollisionShape2D" parent="."]
+position = Vector2(52, -72)
+shape = SubResource("RectangleShape2D_riser2")
+
+[node name="CollisionShape2D_riser3" type="CollisionShape2D" parent="."]
+position = Vector2(100, -120)
+shape = SubResource("RectangleShape2D_riser3")
+
+[node name="CollisionShape2D_riser4" type="CollisionShape2D" parent="."]
+position = Vector2(148, -168)
+shape = SubResource("RectangleShape2D_riser4")
+
+[node name="CollisionShape2D_riser_right1" type="CollisionShape2D" parent="."]
+position = Vector2(188, -24)
+shape = SubResource("RectangleShape2D_riser1")
+
+[node name="CollisionShape2D_riser_right2" type="CollisionShape2D" parent="."]
+position = Vector2(188, -72)
+shape = SubResource("RectangleShape2D_riser2")
+
+[node name="CollisionShape2D_riser_right3" type="CollisionShape2D" parent="."]
+position = Vector2(188, -120)
+shape = SubResource("RectangleShape2D_riser3")
+
+[node name="CollisionShape2D_riser_right4" type="CollisionShape2D" parent="."]
+position = Vector2(188, -168)
+shape = SubResource("RectangleShape2D_riser4")
+
+[node name="Visual" type="Sprite2D" parent="."]
+position = Vector2(0, -192)
+centered = false
+texture = ExtResource("1_tex")
+scale = Vector2(1, 1)
