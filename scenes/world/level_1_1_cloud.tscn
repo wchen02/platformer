@@ -1,73 +1,155 @@
-[gd_scene load_steps=7 format=3 uid="uid://level_1_1_cloud"]
+[gd_scene format=3 uid="uid://bw7xwnwd1o8j0"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/level_background_cloud.tscn" id="1_bg"]
-[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/art/tiles/ground_cloud.png" id="2_ground"]
+[ext_resource type="Script" uid="uid://c22o4a84lf50" path="res://scripts/world/level.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b8tmto5d3ovva" path="res://assets/art/tiles/ground_cloud.png" id="2_ground"]
+[ext_resource type="PackedScene" path="res://scenes/items/coin.tscn" id="3_62wsa"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/beanstalk.tscn" id="3_beanstalk"]
-[ext_resource type="Texture2D" path="res://assets/art/tiles/goal_flag.png" id="4_goal_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_left"]
-size = Vector2(200, 96)
+size = Vector2(1144, 96)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_right"]
-size = Vector2(920, 96)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
-size = Vector2(96, 360)
-
-[node name="Level_1_1_cloud" type="Node2D"]
+[node name="Level_1_1_cloud" type="Node2D" unique_id=1832410357]
 script = ExtResource("1_script")
 limit_right = 1200
-limit_bottom = 720
 kill_y = 800.0
 
-[node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
+[node name="LevelBackground" parent="." unique_id=1145027391 instance=ExtResource("1_bg")]
 
-[node name="GroundLeft" type="StaticBody2D" parent="."]
+[node name="Coin" parent="LevelBackground" unique_id=203576653 instance=ExtResource("3_62wsa")]
+position = Vector2(222, 524)
+
+[node name="Coin2" parent="LevelBackground" unique_id=1251074874 instance=ExtResource("3_62wsa")]
+position = Vector2(523, 530)
+
+[node name="Coin3" parent="LevelBackground" unique_id=1885446889 instance=ExtResource("3_62wsa")]
+position = Vector2(625, 531)
+
+[node name="Coin4" parent="LevelBackground" unique_id=1414848121 instance=ExtResource("3_62wsa")]
+position = Vector2(729, 529)
+
+[node name="Coin5" parent="LevelBackground" unique_id=825477912 instance=ExtResource("3_62wsa")]
+position = Vector2(835, 529)
+
+[node name="Coin6" parent="LevelBackground" unique_id=869974333 instance=ExtResource("3_62wsa")]
+position = Vector2(943, 534)
+
+[node name="Coin7" parent="LevelBackground" unique_id=2061069615 instance=ExtResource("3_62wsa")]
+position = Vector2(272, 474)
+
+[node name="Coin8" parent="LevelBackground" unique_id=2082156066 instance=ExtResource("3_62wsa")]
+position = Vector2(372, 476)
+
+[node name="Coin9" parent="LevelBackground" unique_id=2036232173 instance=ExtResource("3_62wsa")]
+position = Vector2(474, 480)
+
+[node name="Coin10" parent="LevelBackground" unique_id=1397954608 instance=ExtResource("3_62wsa")]
+position = Vector2(577, 484)
+
+[node name="Coin11" parent="LevelBackground" unique_id=1854374548 instance=ExtResource("3_62wsa")]
+position = Vector2(676, 488)
+
+[node name="Coin12" parent="LevelBackground" unique_id=942922227 instance=ExtResource("3_62wsa")]
+position = Vector2(790, 487)
+
+[node name="Coin13" parent="LevelBackground" unique_id=240858433 instance=ExtResource("3_62wsa")]
+position = Vector2(890, 489)
+
+[node name="Coin14" parent="LevelBackground" unique_id=1351168065 instance=ExtResource("3_62wsa")]
+position = Vector2(324, 425)
+
+[node name="Coin15" parent="LevelBackground" unique_id=1822605477 instance=ExtResource("3_62wsa")]
+position = Vector2(428, 430)
+
+[node name="Coin16" parent="LevelBackground" unique_id=806475677 instance=ExtResource("3_62wsa")]
+position = Vector2(531, 433)
+
+[node name="Coin" parent="LevelBackground/Coin16" unique_id=2003911838 instance=ExtResource("3_62wsa")]
+position = Vector2(-138, -59)
+
+[node name="Coin7" parent="LevelBackground/Coin16" unique_id=528105539 instance=ExtResource("3_62wsa")]
+position = Vector2(-88, -109)
+
+[node name="Coin8" parent="LevelBackground/Coin16" unique_id=1792101589 instance=ExtResource("3_62wsa")]
+position = Vector2(12, -107)
+
+[node name="Coin9" parent="LevelBackground/Coin16" unique_id=633676385 instance=ExtResource("3_62wsa")]
+position = Vector2(114, -103)
+
+[node name="Coin14" parent="LevelBackground/Coin16" unique_id=5505805 instance=ExtResource("3_62wsa")]
+position = Vector2(-36, -158)
+
+[node name="Coin15" parent="LevelBackground/Coin16" unique_id=171196303 instance=ExtResource("3_62wsa")]
+position = Vector2(68, -153)
+
+[node name="Coin16" parent="LevelBackground/Coin16" unique_id=1931855172 instance=ExtResource("3_62wsa")]
+position = Vector2(171, -150)
+
+[node name="Coin2" parent="LevelBackground/Coin16" unique_id=1531112726 instance=ExtResource("3_62wsa")]
+position = Vector2(-41, -57)
+
+[node name="Coin" parent="LevelBackground/Coin16/Coin2" unique_id=331391340 instance=ExtResource("3_62wsa")]
+position = Vector2(98, 1)
+
+[node name="Coin17" parent="LevelBackground" unique_id=1072067508 instance=ExtResource("3_62wsa")]
+position = Vector2(642, 438)
+
+[node name="Coin18" parent="LevelBackground" unique_id=2010004254 instance=ExtResource("3_62wsa")]
+position = Vector2(692, 388)
+
+[node name="Coin19" parent="LevelBackground" unique_id=1022287140 instance=ExtResource("3_62wsa")]
+position = Vector2(792, 390)
+
+[node name="Coin20" parent="LevelBackground" unique_id=526151314 instance=ExtResource("3_62wsa")]
+position = Vector2(653, 232)
+
+[node name="Coin21" parent="LevelBackground" unique_id=1163562722 instance=ExtResource("3_62wsa")]
+position = Vector2(744, 339)
+
+[node name="Coin22" parent="LevelBackground" unique_id=273138474 instance=ExtResource("3_62wsa")]
+position = Vector2(601, 180)
+
+[node name="Coin23" parent="LevelBackground" unique_id=493977038 instance=ExtResource("3_62wsa")]
+position = Vector2(546, 228)
+
+[node name="Coin24" parent="LevelBackground" unique_id=488665667 instance=ExtResource("3_62wsa")]
+position = Vector2(739, 440)
+
+[node name="Coin" parent="LevelBackground/Coin24" unique_id=189650227 instance=ExtResource("3_62wsa")]
+position = Vector2(98, 1)
+
+[node name="GroundLeft" type="StaticBody2D" parent="." unique_id=878261796]
 position = Vector2(100, 600)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundLeft"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundLeft" unique_id=288063565]
+position = Vector2(472, 0)
 shape = SubResource("RectangleShape2D_ground_left")
 
-[node name="Visual" type="Sprite2D" parent="GroundLeft"]
-scale = Vector2(2.08333, 1)
+[node name="Visual" type="Sprite2D" parent="GroundLeft" unique_id=695983139]
+position = Vector2(470.50006, 0)
+scale = Vector2(11.885414, 1)
 texture = ExtResource("2_ground")
-centered = true
 
-[node name="GroundRight" type="StaticBody2D" parent="."]
-position = Vector2(740, 600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundRight"]
-shape = SubResource("RectangleShape2D_ground_right")
-
-[node name="Visual" type="Sprite2D" parent="GroundRight"]
-scale = Vector2(9.58333, 1)
-texture = ExtResource("2_ground")
-centered = true
-
-[node name="Spawn" type="Marker2D" parent="."]
+[node name="Spawn" type="Marker2D" parent="." unique_id=1328545583]
 position = Vector2(80, 456)
 
-[node name="ExitBeanstalk" parent="." instance=ExtResource("3_beanstalk")]
+[node name="Coin" parent="." unique_id=887119424 instance=ExtResource("3_62wsa")]
+position = Vector2(319, 526)
+
+[node name="Coin" parent="Coin" unique_id=1700640450 instance=ExtResource("3_62wsa")]
+position = Vector2(98, 1)
+
+[node name="ExitBeanstalk" parent="." unique_id=683881706 instance=ExtResource("3_beanstalk")]
 position = Vector2(80, 552)
 vine_height = 96.0
 
-[node name="ExitDownBeanstalk" parent="." instance=ExtResource("3_beanstalk")]
-position = Vector2(240, 744)
-vine_height = 304.0
+[node name="ExitDownBeanstalk" parent="." unique_id=2098959288 instance=ExtResource("3_beanstalk")]
+position = Vector2(1208, 714)
 is_exit_only = true
+vine_height = 304.0
 
-[node name="Goal" type="Area2D" parent="."]
+[node name="Goal" type="Area2D" parent="." unique_id=2039319040]
 position = Vector2(1104, 420)
 collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
-shape = SubResource("RectangleShape2D_goal")
-
-[node name="Visual" type="Sprite2D" parent="Goal"]
-scale = Vector2(1, 1.875)
-texture = ExtResource("4_goal_tex")

@@ -1,37 +1,91 @@
-[gd_scene load_steps=6 format=3 uid="uid://level_1_1_underground"]
+[gd_scene format=3 uid="uid://7vrsjud57wm3"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/level_background_underground.tscn" id="1_bg"]
-[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/art/tiles/ground_underground.png" id="2_ground"]
+[ext_resource type="Script" uid="uid://c22o4a84lf50" path="res://scripts/world/level.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b8dnm8pnu6j4y" path="res://assets/art/tiles/ground_underground.png" id="2_ground"]
+[ext_resource type="PackedScene" path="res://scenes/items/coin.tscn" id="3_4dcdj"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/warp_pipe.tscn" id="3_warp_pipe"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/hidden_block.tscn" id="6_o5s7s"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/brick.tscn" id="7_afolp"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/question_block.tscn" id="8_mjnq4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1200, 96)
 
-[node name="Level_1_1_underground" type="Node2D"]
+[node name="Level_1_1_underground" type="Node2D" unique_id=667702795]
 script = ExtResource("1_script")
 limit_right = 1200
-limit_bottom = 720
 kill_y = 600.0
 
-[node name="LevelBackground" parent="." instance=ExtResource("1_bg")]
+[node name="LevelBackground" parent="." unique_id=1396296536 instance=ExtResource("1_bg")]
+position = Vector2(258.90637, 74.393555)
 
-[node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(600, 600)
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1828677069]
+position = Vector2(600, 600.1522)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1398034977]
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="Visual" type="Sprite2D" parent="Ground"]
+[node name="Visual" type="Sprite2D" parent="Ground" unique_id=102242143]
 scale = Vector2(12.5, 1)
 texture = ExtResource("2_ground")
-centered = true
 
-[node name="Spawn" type="Marker2D" parent="."]
+[node name="Spawn" type="Marker2D" parent="." unique_id=1494297301]
 position = Vector2(192, 552)
 
-[node name="ExitPipe" parent="." instance=ExtResource("3_warp_pipe")]
-position = Vector2(900, 360)
+[node name="ExitPipe" parent="." unique_id=210108534 instance=ExtResource("3_warp_pipe")]
+position = Vector2(1070, 453)
 is_exit_pipe = true
+
+[node name="Coin9" parent="." unique_id=1500435875 instance=ExtResource("3_4dcdj")]
+position = Vector2(586, 331)
+
+[node name="Coin10" parent="." unique_id=192842327 instance=ExtResource("3_4dcdj")]
+position = Vector2(776, 331.15222)
+
+[node name="Coin5" parent="." unique_id=724711369 instance=ExtResource("3_4dcdj")]
+position = Vector2(525, 331)
+
+[node name="Coin6" parent="." unique_id=1042992548 instance=ExtResource("3_4dcdj")]
+position = Vector2(713, 331)
+
+[node name="Coin7" parent="." unique_id=598231673 instance=ExtResource("3_4dcdj")]
+position = Vector2(648, 331)
+
+[node name="Coin" parent="." unique_id=571311194 instance=ExtResource("3_4dcdj")]
+position = Vector2(275, 331)
+
+[node name="Coin2" parent="." unique_id=412107848 instance=ExtResource("3_4dcdj")]
+position = Vector2(463, 331)
+
+[node name="Coin3" parent="." unique_id=1977445384 instance=ExtResource("3_4dcdj")]
+position = Vector2(336, 331)
+
+[node name="Coin4" parent="." unique_id=652793775 instance=ExtResource("3_4dcdj")]
+position = Vector2(399, 331)
+
+[node name="HiddenBlock" parent="." unique_id=1637615480 instance=ExtResource("6_o5s7s")]
+position = Vector2(1015, 403)
+spawn_item = "one_up"
+
+[node name="Brick" parent="." unique_id=476534292 instance=ExtResource("7_afolp")]
+position = Vector2(760, 403)
+variant = 0
+
+[node name="Brick2" parent="." unique_id=1574233038 instance=ExtResource("7_afolp")]
+position = Vector2(664, 403)
+variant = 1
+
+[node name="QuestionBlock" parent="." unique_id=1829071656 instance=ExtResource("8_mjnq4")]
+position = Vector2(568, 403)
+
+[node name="QuestionBlock2" parent="." unique_id=2051567053 instance=ExtResource("8_mjnq4")]
+position = Vector2(472, 403)
+
+[node name="QuestionBlock3" parent="." unique_id=504212837 instance=ExtResource("8_mjnq4")]
+position = Vector2(376, 403)
+
+[node name="QuestionBlock4" parent="." unique_id=1048450660 instance=ExtResource("8_mjnq4")]
+position = Vector2(280, 403)

@@ -49,6 +49,9 @@ func _process(delta: float) -> void:
 		return
 
 	if is_exit_pipe:
+		# Exit pipe: require crouch (same as entrance) to leave subworld.
+		if not player.has_method("is_crouching") or not player.is_crouching():
+			return
 		_do_exit()
 		return
 	# Pipes with no target (e.g. overworld exit pipe) cannot be entered.
