@@ -54,6 +54,16 @@ When implementing or changing gameplay, **read the relevant spec first** and imp
 - **Run the game** → **/run-game** or open in Godot and press F5.
 - **Quality audit / pre-release check** → Use **quality-gate-game-director** (or "run quality gate") to get the full checklist and fix list.
 
+## Team Documentation
+
+For team collaboration, see the `docs/` folder:
+
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** — Branching, PRs, code style, spec-first workflow
+- **[docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md)** — Setup, project structure, autoloads, common tasks
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Scene flow, signals, data flow, system diagrams
+- **[docs/TESTING.md](docs/TESTING.md)** — Headless tests, level validation, acceptance criteria, manual checklist
+- **[docs/STYLE_GUIDE.md](docs/STYLE_GUIDE.md)** — GDScript conventions, naming, scene patterns
+
 ## Tech stack
 
 - **Engine**: Godot 4.x (4.2+)
